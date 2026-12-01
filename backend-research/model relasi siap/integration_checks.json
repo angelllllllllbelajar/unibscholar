@@ -1,0 +1,29 @@
+{
+  "csv_json_graph_equivalent": true,
+  "csv_identity_fields_preserved": true,
+  "sql_import_and_foreign_keys": true,
+  "sql_projection_matches": true,
+  "cache_mutation_isolated": true,
+  "strict_verified_edges": 0,
+  "compound_initials_match": true,
+  "api_evidence_matches_weight": true,
+  "extra_fields_to_preserve_outside_core_schema": {
+    "institutions": [],
+    "authors": [
+      "portal_researcher_id"
+    ],
+    "works": [
+      "authors_truncated",
+      "journal_raw",
+      "portal_publication_ids",
+      "raw_authors",
+      "sdgs",
+      "source_csv_record",
+      "source_page",
+      "topics"
+    ],
+    "authorships": [],
+    "affiliations": []
+  },
+  "note": "Core SQL checks do not prove real-world authorship or identity; preserve extra fields and dataset metadata in backend storage."
+}

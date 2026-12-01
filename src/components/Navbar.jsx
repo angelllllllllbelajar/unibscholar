@@ -5,8 +5,8 @@ const navItems = [
   { label: "Home",         to: "/"             },
   { label: "Researchers",  to: "/researchers"  },
   { label: "Publications", to: "/publications" },
-  { label: "Study Center", to: "/study-center" },
   { label: "Projects",     to: "/projects"     },
+  { label: "Intellectual Property", to: "/intellectual-property" },
 ];
 
 export default function Navbar() {

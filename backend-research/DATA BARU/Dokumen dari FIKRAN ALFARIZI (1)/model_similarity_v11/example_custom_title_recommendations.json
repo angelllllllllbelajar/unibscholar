@@ -1,0 +1,189 @@
+{
+  "recommendations": [
+    {
+      "item_id": "project:9dc2bf4c35d883ee611a",
+      "title": "PENGARUH PEMBERIAN PROBIOTIK LACTOBACILLUS PLANTARUM BL21 TERHADAP KADAR GLUKOSA DARAH DAN HISTOPATOLOGI ORGAN HEPAR DAN PANKREAS TIKUS (RATTUS NORVEGICUS) DENGAN DIABETES MELITUS TIPE-2",
+      "item_type": "project",
+      "year": 2024,
+      "venue": "FKIK UNIB - PENELITIAN UNGGULAN",
+      "contributors": [
+        "MARDHATILLAH SARIYANTI"
+      ],
+      "source_refs": [
+        {
+          "source": "research",
+          "source_key": "research:no:1062"
+        }
+      ],
+      "research_topic": "KEDOKTERAN",
+      "keywords": "",
+      "similarity_score": 0.726228,
+      "similarity_percent": 72.6,
+      "title_similarity": 0.707057,
+      "research_topic_to_title_similarity": 0.0,
+      "keyword_to_title_similarity": 0.61654,
+      "metadata_to_title_similarity": 0.61654,
+      "metadata_similarity": 0.666667,
+      "latent_semantic_similarity": 0.976045,
+      "keyword_similarity": 0.666667,
+      "shared_terms": [
+        "darah",
+        "diabetes",
+        "glukosa",
+        "kadar",
+        "kedokteran",
+        "lactobacillus",
+        "melitus",
+        "pemberian"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "project:2ea5581e3febaed5d60c",
+      "title": "ANALISIS EKSPRESI GEN TUMOR NECROSIS FACTOR- ALPHA, INTERLEUKIN-1 BETA, DAN INTERLEUKIN-6 PADA TIKUS (RATTUS NORVEGICUS) DENGAN DIABETES MELITUS YANG DIBERIKAN PROBIOTIK LACTOBACILLUS SP. DIISOLASI DARI MAKANAN TRADISIONAL “LEMEA”",
+      "item_type": "project",
+      "year": 2023,
+      "venue": "FKIK UNIB - PENELITIAN UNGGULAN",
+      "contributors": [
+        "MARDHATILLAH SARIYANTI"
+      ],
+      "source_refs": [
+        {
+          "source": "research",
+          "source_key": "research:no:1268"
+        }
+      ],
+      "research_topic": "KEDOKTERAN",
+      "keywords": "",
+      "similarity_score": 0.478133,
+      "similarity_percent": 47.8,
+      "title_similarity": 0.318551,
+      "research_topic_to_title_similarity": 0.0,
+      "keyword_to_title_similarity": 0.441236,
+      "metadata_to_title_similarity": 0.441236,
+      "metadata_similarity": 0.666667,
+      "latent_semantic_similarity": 0.841011,
+      "keyword_similarity": 0.666667,
+      "shared_terms": [
+        "diabetes",
+        "kedokteran",
+        "lactobacillus",
+        "melitus",
+        "probiotik",
+        "tikus"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:6b67ff15a6623edff845",
+      "title": "Air Rebusan Daun Akasia Menurunkan Kadar Glukosa Darah Penderita Diabetes Melitus",
+      "item_type": "publication",
+      "year": 2023,
+      "venue": "Journal of Telenursing (JOTING) 5 (1), 590-600, 2023",
+      "contributors": [
+        "T Tedi, Y Yunike, I Kusumawaty, F Suzalin"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:8776"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.465055,
+      "similarity_percent": 46.5,
+      "title_similarity": 0.446249,
+      "research_topic_to_title_similarity": 0.0,
+      "keyword_to_title_similarity": 0.23733,
+      "metadata_to_title_similarity": 0.23733,
+      "metadata_similarity": 0.0,
+      "latent_semantic_similarity": 0.880947,
+      "keyword_similarity": 0.0,
+      "shared_terms": [
+        "darah",
+        "diabetes",
+        "glukosa",
+        "kadar",
+        "melitus"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:657d9c10851506e1c4eb",
+      "title": "Hubungan Lama Menderita Penyakit dan Kadar Glukosa Darah Terhadap Kejadian Kandidiasis Oral Pada Penderita Diabetes Melitus Tipe 2 Di Rumah Sakit Harapan dan Doa (RSHD) Kota …",
+      "item_type": "publication",
+      "year": 2022,
+      "venue": "Jurnal Kedokteran Raflesia 8 (2), 66-75, 2022",
+      "contributors": [
+        "T Bayu, A Kurniati, RH Wibowo"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:13963"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.403785,
+      "similarity_percent": 40.4,
+      "title_similarity": 0.361635,
+      "research_topic_to_title_similarity": 0.0,
+      "keyword_to_title_similarity": 0.20387,
+      "metadata_to_title_similarity": 0.20387,
+      "metadata_similarity": 0.0,
+      "latent_semantic_similarity": 0.838755,
+      "keyword_similarity": 0.0,
+      "shared_terms": [
+        "darah",
+        "diabetes",
+        "glukosa",
+        "kadar",
+        "melitus"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:0cd3533363f16c16a518",
+      "title": "Hubungan olahraga dengan kadar gula darah pada pasien diabetes melitus tipe II",
+      "item_type": "publication",
+      "year": 2022,
+      "venue": "KOLONI 1 (1), 550-555, 2022",
+      "contributors": [
+        "M Sutrisna, H Hanifah, N Triana, FN Sasmita",
+        "Universitas Pahlawan Tuanku Tambusai"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:13989"
+        },
+        {
+          "source": "garuda",
+          "source_key": "garuda:doi:DOI: 10.31004/koloni.v1i1.439"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.392962,
+      "similarity_percent": 39.3,
+      "title_similarity": 0.312277,
+      "research_topic_to_title_similarity": 0.0,
+      "keyword_to_title_similarity": 0.260499,
+      "metadata_to_title_similarity": 0.260499,
+      "metadata_similarity": 0.0,
+      "latent_semantic_similarity": 0.916745,
+      "keyword_similarity": 0.0,
+      "shared_terms": [
+        "darah",
+        "diabetes",
+        "kadar",
+        "melitus"
+      ],
+      "status": "candidate_recommendation"
+    }
+  ],
+  "count": 5,
+  "score_note": "Ranking combines title with research topic and keywords when supplied; scores are not probability or accuracy."
+}

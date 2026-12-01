@@ -1,0 +1,175 @@
+{
+  "recommendations": [
+    {
+      "item_id": "publication:c6d499dfd72e28c13aba",
+      "title": "Long Range Flood Detection sebagai Antisipasi Dini dan Mitigasi Risiko Bencana Banjir di Provinsi Bengkulu",
+      "item_type": "publication",
+      "year": 2024,
+      "venue": "Science and Physics Education Journal (SPEJ 7 (2), 57-62, 2024",
+      "contributors": [
+        "NW Syahputri, H Santosa, N Daratha"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:6352"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.572638,
+      "similarity_percent": 57.3,
+      "title_similarity": 0.527841,
+      "research_topic_to_title_similarity": null,
+      "keyword_to_title_similarity": null,
+      "metadata_to_title_similarity": null,
+      "metadata_similarity": null,
+      "latent_semantic_similarity": 0.294946,
+      "keyword_similarity": null,
+      "shared_terms": [
+        "banjir",
+        "bengkulu",
+        "provinsi"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:7dff18ef730b583a30f4",
+      "title": "Pendidikan Kesehatan tentang Pencegahan Diare di Daerah Rawan Banjir Kota Bengkulu",
+      "item_type": "publication",
+      "year": 2022,
+      "venue": "Karya Kesehatan Siwalima 1 (2), 74-78, 2022",
+      "contributors": [
+        "GM Sari, M Sutrisna, D Fikhri",
+        "Lembaga Penerbitan Fakultas Kesehatan, Universitas Kristen Indonesia Maluku"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:15055"
+        },
+        {
+          "source": "garuda",
+          "source_key": "garuda:doi:DOI: 10.54639/kks.v1i2.825"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.5692,
+      "similarity_percent": 56.9,
+      "title_similarity": 0.539541,
+      "research_topic_to_title_similarity": null,
+      "keyword_to_title_similarity": null,
+      "metadata_to_title_similarity": null,
+      "metadata_similarity": null,
+      "latent_semantic_similarity": 0.0965,
+      "keyword_similarity": null,
+      "shared_terms": [
+        "banjir",
+        "bengkulu"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:c91a08d062bd37195424",
+      "title": "Livestock Evacuation and Emergency Preparedness During Floods: Evakuasi Ternak Selama Bencana Banjir",
+      "item_type": "publication",
+      "year": 2025,
+      "venue": "Buletin Peternakan Tropis 6 (1), 101-110, 2025",
+      "contributors": [
+        "N Nurmeiliasari, Y Fenita, W Bilyaro, AR Azis, K Hermansyah",
+        "BPFP Universitas Bengkulu"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:2934"
+        },
+        {
+          "source": "garuda",
+          "source_key": "garuda:doi:DOI: 10.31186/bpt.6.1.101-110"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.56802,
+      "similarity_percent": 56.8,
+      "title_similarity": 0.514853,
+      "research_topic_to_title_similarity": null,
+      "keyword_to_title_similarity": null,
+      "metadata_to_title_similarity": null,
+      "metadata_similarity": null,
+      "latent_semantic_similarity": 0.376084,
+      "keyword_similarity": null,
+      "shared_terms": [
+        "banjir"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "publication:54a90f26eae99909637f",
+      "title": "Pengaruh modal sosial terhadap kesiapsiagaan masyarakat dalam menghadapi bencana banjir",
+      "item_type": "publication",
+      "year": 2023,
+      "venue": "Jurnal Keperawatan'Aisyiyah 10 (1), 73-80, 2023",
+      "contributors": [
+        "NR Meyda, J Budhiana, I Permana, M Yulianti"
+      ],
+      "source_refs": [
+        {
+          "source": "google_scholar",
+          "source_key": "google_scholar:no:11401"
+        }
+      ],
+      "research_topic": "",
+      "keywords": "",
+      "similarity_score": 0.564593,
+      "similarity_percent": 56.5,
+      "title_similarity": 0.518956,
+      "research_topic_to_title_similarity": null,
+      "keyword_to_title_similarity": null,
+      "metadata_to_title_similarity": null,
+      "metadata_similarity": null,
+      "latent_semantic_similarity": 0.239684,
+      "keyword_similarity": null,
+      "shared_terms": [
+        "banjir"
+      ],
+      "status": "candidate_recommendation"
+    },
+    {
+      "item_id": "project:dba6858b64dc0219d95f",
+      "title": "SISTEM INFORMASI BENCANA DAN PERINGATAN DINI DALAM MODEL KESIAPSIAGAAN MASYARAKAT RAWAN BENCANA BANJIR DI KOTA BENGKULU",
+      "item_type": "project",
+      "year": 2024,
+      "venue": "FISIP UNIB - PENELITIAN AMANAH RISET",
+      "contributors": [
+        "NOVI HENDRIKA JAYA PUTRA"
+      ],
+      "source_refs": [
+        {
+          "source": "research",
+          "source_key": "research:no:1204"
+        }
+      ],
+      "research_topic": "KESEJAHTERAAN SOSIAL",
+      "keywords": "",
+      "similarity_score": 0.533594,
+      "similarity_percent": 53.4,
+      "title_similarity": 0.480413,
+      "research_topic_to_title_similarity": null,
+      "keyword_to_title_similarity": null,
+      "metadata_to_title_similarity": null,
+      "metadata_similarity": null,
+      "latent_semantic_similarity": 0.201553,
+      "keyword_similarity": null,
+      "shared_terms": [
+        "banjir",
+        "bengkulu"
+      ],
+      "status": "candidate_recommendation"
+    }
+  ],
+  "count": 5,
+  "score_note": "Ranking combines title with research topic and keywords when supplied; scores are not probability or accuracy."
+}

@@ -1,0 +1,288 @@
+[
+  {
+    "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+    "csv_record": 23871,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf",
+    "source_locator": "Publisher PDF page 159, author and affiliation lines",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Aina Fatkhil Haque",
+        "institutions": [
+          {
+            "id": "alfatah",
+            "label": "Sekolah Tinggi Kesehatan Al-Fatah Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "Betna Dewi",
+        "institutions": [
+          {
+            "id": "alfatah",
+            "label": "Sekolah Tinggi Kesehatan Al-Fatah Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Cindy Clara",
+        "institutions": [
+          {
+            "id": "alfatah",
+            "label": "Sekolah Tinggi Kesehatan Al-Fatah Bengkulu"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  },
+  {
+    "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+    "csv_record": 54944,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/",
+    "source_locator": "Publisher byline / PDF author line",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Arwin",
+        "institutions": [
+          {
+            "id": "cendana",
+            "label": "Politeknik Cendana"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "Yuliana",
+        "institutions": [
+          {
+            "id": "cendana",
+            "label": "Politeknik Cendana"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Weny",
+        "institutions": [
+          {
+            "id": "cendana",
+            "label": "Politeknik Cendana"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  },
+  {
+    "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+    "csv_record": 14376,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681",
+    "source_locator": "Publisher Authors section; 2018 issue",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Mas Agus Firmansyah",
+        "institutions": [
+          {
+            "id": "unib",
+            "label": "Universitas Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "Dedy Mulyana",
+        "institutions": [
+          {
+            "id": "unpad",
+            "label": "Universitas Padjadjaran"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Siti Karlinah",
+        "institutions": [
+          {
+            "id": "unpad",
+            "label": "Universitas Padjadjaran"
+          }
+        ]
+      },
+      {
+        "byline_position": 4,
+        "source_author": "Suwandi Sumartias",
+        "institutions": [
+          {
+            "id": "unpad",
+            "label": "Universitas Padjadjaran"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  },
+  {
+    "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+    "csv_record": 53415,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL",
+    "source_locator": "Author-uploaded article full text, page 31; DOI 10.47354/jaes.v5i1.135",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Indarwati",
+        "institutions": [
+          {
+            "id": "unhas",
+            "label": "Universitas Hasanuddin"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "Nurhayati",
+        "institutions": [
+          {
+            "id": "unhas",
+            "label": "Universitas Hasanuddin"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Lukman",
+        "institutions": [
+          {
+            "id": "unhas",
+            "label": "Universitas Hasanuddin"
+          }
+        ]
+      },
+      {
+        "byline_position": 4,
+        "source_author": "Harlina Sahib",
+        "institutions": [
+          {
+            "id": "unhas",
+            "label": "Universitas Hasanuddin"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  },
+  {
+    "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+    "csv_record": 45154,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant",
+    "source_locator": "Author-uploaded IOP article, page 1; DOI 10.1088/1757-899X/1034/1/012008",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Y. Suhartini",
+        "institutions": [
+          {
+            "id": "unib",
+            "label": "Universitas Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "A. Indriani",
+        "institutions": [
+          {
+            "id": "unib",
+            "label": "Universitas Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Hendra",
+        "institutions": [
+          {
+            "id": "untirta",
+            "label": "Universitas Sultan Ageng Tirtayasa"
+          }
+        ]
+      },
+      {
+        "byline_position": 4,
+        "source_author": "Rispandi",
+        "institutions": [
+          {
+            "id": "unib",
+            "label": "Universitas Bengkulu"
+          }
+        ]
+      },
+      {
+        "byline_position": 5,
+        "source_author": "Hernadewita",
+        "institutions": [
+          {
+            "id": "mercubuana",
+            "label": "Universitas Mercu Buana"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  },
+  {
+    "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+    "csv_record": 47488,
+    "scope": "within_work_only",
+    "human_verified": false,
+    "source_url": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611",
+    "source_locator": "Publisher PDF first-page byline via search index; direct fetch unavailable",
+    "authors": [
+      {
+        "byline_position": 1,
+        "source_author": "Dhimas Enggal Prayoga",
+        "institutions": [
+          {
+            "id": "unisma",
+            "label": "Universitas Islam Malang"
+          }
+        ]
+      },
+      {
+        "byline_position": 2,
+        "source_author": "Jeni Susyanti",
+        "institutions": [
+          {
+            "id": "unisma",
+            "label": "Universitas Islam Malang"
+          }
+        ]
+      },
+      {
+        "byline_position": 3,
+        "source_author": "Satria Putra Utama",
+        "institutions": [
+          {
+            "id": "unisma",
+            "label": "Universitas Islam Malang"
+          }
+        ]
+      }
+    ],
+    "note": "Affiliation stated in article, not current employment or verified SINTA identity."
+  }
+]

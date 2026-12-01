@@ -4,15 +4,13 @@ import AdminTopbar from "../components/admin/AdminTopbar";
 import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import ProjectFormModal from "../components/admin/ProjectFormModal";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
+import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import { SDG_LABELS, SDG_STYLES } from "../data/adminPublicationsData";
 import {
-  PROJECT_TOTAL,
   projectStats,
-  PROJECT_YEAR_OPTIONS,
   PROJECT_SCHEME_OPTIONS,
-  PROJECT_STATUS_OPTIONS,
   facultyAbbrev,
 } from "../data/adminProjectsData";
 import "../styles/pages/admin-dashboard.css";
@@ -33,18 +31,6 @@ const ChevronDown = () => (
 const PlusIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-  </svg>
-);
-
-const UploadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V4m0 0l-4 4m4-4l4 4" />
-  </svg>
-);
-
-const DownloadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
   </svg>
 );
 
@@ -105,6 +91,7 @@ const ChevronRight = () => (
 const STAT_ICONS = { flask: FlaskIcon, card: CardIcon, doc: DocIcon, book: BookIcon };
 
 const SDG_STYLE_FALLBACK = { bg: "#e2e8f0", border: "#cbd5e1", text: "#334155", dot: "#64748b" };
+const PAGE_SIZE = 50;
 
 const statusSlug = (status) => status.toLowerCase().replace(/\s+/g, "");
 
@@ -130,20 +117,19 @@ const yearRange = (start, end) => {
 };
 
 export default function AdminProjectsManagementPage() {
-  const { isOperator, isAdmin, user } = useAdminAuth();
-  const { records, submit } = useAdminData();
+  const { isOperator, isAdmin } = useAdminAuth();
+  const { records, submit, submitMany, loading, error: dataError } = useAdminData();
   const rows = records.projects;
 
   const [query, setQuery] = useState("");
-  const [year, setYear] = useState("2026");
+  const [year, setYear] = useState("All");
+  const [page, setPage] = useState(1);
   const [scheme, setScheme] = useState("All");
   const [status, setStatus] = useState("All");
   const [formModal, setFormModal] = useState(null);
+  const [feedback, setFeedback] = useState("");
   // null | { type: "save", form } | { type: "delete", row }
   const [confirm, setConfirm] = useState(null);
-
-  const filtersActive =
-    query.trim() !== "" || year !== "2026" || scheme !== "All" || status !== "All";
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -152,14 +138,22 @@ export default function AdminProjectsManagementPage() {
         const haystack = [row.title, row.code, row.pi.name].join(" ").toLowerCase();
         if (!haystack.includes(q)) return false;
       }
-      if (!row.activeYears.includes(Number(year))) return false;
+      if (year !== "All" && !row.activeYears.includes(Number(year))) return false;
       if (scheme !== "All" && row.scheme !== scheme) return false;
       if (status !== "All" && row.status !== status) return false;
       return true;
     });
   }, [rows, query, year, scheme, status]);
 
-  const displayTotal = filtersActive ? filtered.length : PROJECT_TOTAL;
+  const displayTotal = filtered.length;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const firstResult = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const lastResult = Math.min(currentPage * PAGE_SIZE, filtered.length);
+  const yearOptions = [...new Set(rows.flatMap((row) => row.activeYears))].sort((a, b) => b - a);
+  const schemeOptions = [...new Set(rows.map((row) => row.scheme).filter(Boolean))].sort();
+  const statusOptions = [...new Set(rows.map((row) => row.status).filter(Boolean))].sort();
 
   const requestDelete = (row) => setConfirm({ type: "delete", row });
   const requestSave = (form) => setConfirm({ type: "save", form });
@@ -200,26 +194,30 @@ export default function AdminProjectsManagementPage() {
     };
   };
 
-  const handleConfirm = () => {
-    if (confirm?.type === "save") {
-      const payload = buildPayload(confirm.form);
-      const isEdit = formModal?.mode === "edit";
-      submit("projects", isEdit ? "edit" : "add", {
-        targetId: isEdit ? formModal.id : null,
-        payload,
-        label: payload.title,
-        by: user?.name,
-      });
-      setFormModal(null);
+  const handleConfirm = async () => {
+    try {
+      if (confirm?.type === "save") {
+        const payload = buildPayload(confirm.form);
+        const isEdit = formModal?.mode === "edit";
+        await submit("projects", isEdit ? "edit" : "add", {
+          targetId: isEdit ? formModal.id : null,
+          payload,
+          label: payload.title,
+        });
+        setFormModal(null);
+        setFeedback("Usulan proyek dikirim ke antrean persetujuan Admin.");
+      }
+      if (confirm?.type === "delete") {
+        await submit("projects", "delete", {
+          targetId: confirm.row.id,
+          label: confirm.row.title,
+        });
+        setFeedback("Usulan penghapusan proyek dikirim ke antrean persetujuan Admin.");
+      }
+      setConfirm(null);
+    } catch (requestError) {
+      setFeedback(`Gagal mengirim usulan: ${requestError.message}`);
     }
-    if (confirm?.type === "delete") {
-      submit("projects", "delete", {
-        targetId: confirm.row.id,
-        label: confirm.row.title,
-        by: user?.name,
-      });
-    }
-    setConfirm(null);
   };
 
   if (isAdmin) {
@@ -227,7 +225,7 @@ export default function AdminProjectsManagementPage() {
       <ApprovalDashboard
         entity="projects"
         title="Projects Dashboard"
-        tableTitle="Pending Projects & Grants for Approval"
+        tableTitle="Project & Grant Approval Requests"
         searchPlaceholder="Search project title, grant code, PI name, funder, or operator..."
       />
     );
@@ -251,14 +249,12 @@ export default function AdminProjectsManagementPage() {
                 </p>
               </div>
               <div className="rp-headactions">
-                <button type="button" className="ad-export">
-                  <UploadIcon />
-                  Export List (CSV)
-                </button>
-                <button type="button" className="ad-export">
-                  <DownloadIcon />
-                  Import List (CSV)
-                </button>
+                <OperatorDataTransfer
+                  entity="projects"
+                  records={rows}
+                  submitMany={submitMany}
+                  disabled={loading}
+                />
                 {isOperator && (
                   <button
                     type="button"
@@ -275,6 +271,11 @@ export default function AdminProjectsManagementPage() {
             {isOperator && (
               <p className="rp-rolenote">
                 Operator mode: additions, edits, and deletions are queued for Admin approval.
+              </p>
+            )}
+            {(dataError || feedback) && (
+              <p className="rp-rolenote" role={dataError ? "alert" : "status"}>
+                {dataError || feedback}
               </p>
             )}
 
@@ -307,7 +308,10 @@ export default function AdminProjectsManagementPage() {
                   type="text"
                   placeholder="Search project title, grant code, or PI..."
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
+                  }}
                 />
               </div>
 
@@ -317,10 +321,14 @@ export default function AdminProjectsManagementPage() {
                     <select
                       className="rp-select"
                       value={year}
-                      onChange={(e) => setYear(e.target.value)}
+                      onChange={(e) => {
+                        setYear(e.target.value);
+                        setPage(1);
+                      }}
                       aria-label="Filter by year"
                     >
-                      {PROJECT_YEAR_OPTIONS.map((y) => (
+                      <option value="All">All Years</option>
+                      {yearOptions.map((y) => (
                         <option key={y} value={y}>Year: {y}</option>
                       ))}
                     </select>
@@ -331,11 +339,14 @@ export default function AdminProjectsManagementPage() {
                     <select
                       className="rp-select"
                       value={scheme}
-                      onChange={(e) => setScheme(e.target.value)}
+                      onChange={(e) => {
+                        setScheme(e.target.value);
+                        setPage(1);
+                      }}
                       aria-label="Filter by scheme"
                     >
                       <option value="All">All Schemes (iTB PPMI, Kemdiktisaintek, LPDP)</option>
-                      {PROJECT_SCHEME_OPTIONS.map((s) => (
+                      {schemeOptions.map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
                     </select>
@@ -348,11 +359,14 @@ export default function AdminProjectsManagementPage() {
                     <select
                       className="rp-select"
                       value={status}
-                      onChange={(e) => setStatus(e.target.value)}
+                      onChange={(e) => {
+                        setStatus(e.target.value);
+                        setPage(1);
+                      }}
                       aria-label="Filter by status"
                     >
                       <option value="All">All Statuses (Ongoing, Pending Review, Completed)</option>
-                      {PROJECT_STATUS_OPTIONS.map((s) => (
+                      {statusOptions.map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
                     </select>
@@ -378,7 +392,7 @@ export default function AdminProjectsManagementPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {filtered.map((row) => (
+                    {pageRows.map((row) => (
                       <tr key={row.id}>
                         <td>
                           <span className="rp-code">{row.code}</span>
@@ -475,18 +489,26 @@ export default function AdminProjectsManagementPage() {
             <div className="rp-footcard">
               <div className="ad-tablefoot">
                 <p className="ad-tablefoot__info">
-                  Showing <strong>1-{filtered.length}</strong> of{" "}
-                  <strong>{displayTotal}</strong> research grants
+                  Showing <strong>{firstResult}-{lastResult}</strong> of{" "}
+                  <strong>{displayTotal}</strong> research activities
                 </p>
                 <div className="ad-tablefoot__nav">
-                  <button type="button" className="ad-pagebtn" disabled aria-label="Previous page">
+                  <button
+                    type="button"
+                    className="ad-pagebtn"
+                    disabled={currentPage === 1}
+                    onClick={() => setPage(currentPage - 1)}
+                    aria-label="Previous page"
+                  >
                     <ChevronLeft />
                   </button>
-                  <button type="button" className="ad-pagebtn rp-pagebtn--active">1</button>
-                  <button type="button" className="ad-pagebtn ad-pagebtn--plain">2</button>
-                  <button type="button" className="ad-pagebtn ad-pagebtn--plain">3</button>
-                  <span className="rp-ellipsis">…</span>
-                  <button type="button" className="ad-pagebtn">
+                  <span>{currentPage} / {pageCount}</span>
+                  <button
+                    type="button"
+                    className="ad-pagebtn"
+                    disabled={currentPage === pageCount}
+                    onClick={() => setPage(currentPage + 1)}
+                  >
                     Next
                     <ChevronRight />
                   </button>

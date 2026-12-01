@@ -3,6 +3,9 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { useAdminAuth } from "../context/adminAuthContext";
 import "../styles/pages/admin-login.css";
 
+const LOGIN_ROLE_KEY = "unib_admin_login_role";
+const usernameKey = (role) => `unib_admin_username_${role}`;
+
 const PersonIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -47,27 +50,47 @@ const ExtIcon = () => (
 );
 
 export default function AdminLoginPage() {
-  const { isAuthed, login } = useAdminAuth();
+  const { isAuthed, role, loading: authLoading, error: authError, login } = useAdminAuth();
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [selectedRole, setSelectedRole] = useState(() => {
+    const savedRole = localStorage.getItem(LOGIN_ROLE_KEY);
+    return savedRole === "operator" ? "operator" : "admin";
+  });
+  const [username, setUsername] = useState(
+    () => localStorage.getItem(usernameKey(localStorage.getItem(LOGIN_ROLE_KEY) || "admin")) ?? ""
+  );
   const [remember, setRemember] = useState(true);
-  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [requestError, setRequestError] = useState("");
 
-  if (isAuthed) return <Navigate to="/admin" replace />;
+  if (!authLoading && isAuthed) {
+    return <Navigate to={role === "operator" ? "/operator" : "/admin"} replace />;
+  }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const key = username.trim().toLowerCase();
-    const role = key === "admin" ? "admin" : key === "operator" ? "operator" : null;
-    if (!role) {
-      setError("Unknown username. Sign in as “operator” or “admin”.");
-      return;
+    const formData = new FormData(e.currentTarget);
+    const submittedUsername = String(formData.get("username") ?? "").trim();
+    const submittedPassword = String(formData.get("password") ?? "");
+    setSubmitting(true);
+    setRequestError("");
+    try {
+      const signedInUser = await login(submittedUsername, submittedPassword, selectedRole);
+      localStorage.setItem(usernameKey(selectedRole), submittedUsername);
+      navigate(signedInUser.role === "operator" ? "/operator" : "/admin");
+    } catch (error) {
+      setRequestError(error.message);
+    } finally {
+      setSubmitting(false);
     }
-    setError("");
-    login(role);
-    navigate("/admin");
+  };
+
+  const handleRoleSelect = (role) => {
+    setSelectedRole(role);
+    localStorage.setItem(LOGIN_ROLE_KEY, role);
+    setUsername(localStorage.getItem(usernameKey(role)) ?? "");
+    setRequestError("");
   };
 
   return (
@@ -104,21 +127,33 @@ export default function AdminLoginPage() {
 
           <h1 className="al-card__title">UNIB Scholar Portal</h1>
           <p className="al-card__sub">
-            Enter your Username and Password to access administrative services.
+            Select your role and enter your credentials to access administrative services.
           </p>
-
-          <p className="al-accounts">
-            Demo accounts — username <strong>operator</strong> (add / edit / delete) or{" "}
-            <strong>admin</strong> (approve / reject).
-          </p>
-
-          {error && (
-            <p className="al-error" role="alert">
-              {error}
-            </p>
+          {(requestError || authError) && (
+            <p className="al-card__sub" role="alert">{requestError || authError}</p>
           )}
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} autoComplete="on">
+            <div className="al-role">
+              <span className="al-field__label">Sign in as</span>
+              <div className="al-role__options" role="group" aria-label="Select account role">
+                {[
+                  { value: "admin", label: "Admin" },
+                  { value: "operator", label: "Operator" },
+                ].map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`al-role__option ${selectedRole === option.value ? "al-role__option--active" : ""}`}
+                    aria-pressed={selectedRole === option.value}
+                    onClick={() => handleRoleSelect(option.value)}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="al-field">
               <div className="al-field__labelrow">
                 <label htmlFor="al-username" className="al-field__label">Username</label>
@@ -128,9 +163,12 @@ export default function AdminLoginPage() {
                 <PersonIcon />
                 <input
                   id="al-username"
+                  name="username"
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
+                  autoComplete="username"
+                  required
                 />
               </div>
             </div>
@@ -146,9 +184,10 @@ export default function AdminLoginPage() {
                 <LockIcon />
                 <input
                   id="al-password"
+                  name="password"
                   type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  required
                 />
                 <EyeIcon />
               </div>
@@ -180,9 +219,9 @@ export default function AdminLoginPage() {
               </span>
             </div>
 
-            <button type="submit" className="al-submit">
+            <button type="submit" className="al-submit" disabled={submitting || authLoading}>
               <LoginIcon />
-              Sign In
+              {submitting ? "Signing In…" : "Sign In"}
             </button>
           </form>
 

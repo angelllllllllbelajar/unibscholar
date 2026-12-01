@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "dataset_label": "Jejaring institusi — subset 6 artikel bersumber",
+  "is_demo": false,
+  "metadata": {
+    "provisional": true,
+    "accuracy": null,
+    "human_verified": false,
+    "default_level": "institution",
+    "default_institution_id": "unib",
+    "sample_rows": 6,
+    "identity_scope": "within_work_only",
+    "notice": "Subset 6 artikel dengan afiliasi yang diperiksa AI; belum disahkan manusia. Bukan jaringan lengkap UNIB. Afiliasi berlaku pada artikel, bukan pekerjaan saat ini.",
+    "accuracy_status": "not_evaluated"
+  },
+  "level": "institution",
+  "nodes": [
+    {
+      "id": "mercubuana",
+      "label": "Universitas Mercu Buana",
+      "type": "institution",
+      "faculty": "",
+      "department": "",
+      "identity_status": "unspecified",
+      "identity_scope": "unspecified",
+      "source_work_id": "",
+      "work_count": 1,
+      "degree": 2,
+      "strength": 2,
+      "degree_centrality": 0.2857142857142857,
+      "component": "mercubuana",
+      "is_focal": false,
+      "hop": 1
+    },
+    {
+      "id": "unib",
+      "label": "Universitas Bengkulu",
+      "type": "institution",
+      "faculty": "",
+      "department": "",
+      "identity_status": "unspecified",
+      "identity_scope": "unspecified",
+      "source_work_id": "",
+      "work_count": 2,
+      "degree": 3,
+      "strength": 3,
+      "degree_centrality": 0.42857142857142855,
+      "component": "mercubuana",
+      "is_focal": true,
+      "hop": 0
+    },
+    {
+      "id": "unpad",
+      "label": "Universitas Padjadjaran",
+      "type": "institution",
+      "faculty": "",
+      "department": "",
+      "identity_status": "unspecified",
+      "identity_scope": "unspecified",
+      "source_work_id": "",
+      "work_count": 1,
+      "degree": 1,
+      "strength": 1,
+      "degree_centrality": 0.14285714285714285,
+      "component": "mercubuana",
+      "is_focal": false,
+      "hop": 1
+    },
+    {
+      "id": "untirta",
+      "label": "Universitas Sultan Ageng Tirtayasa",
+      "type": "institution",
+      "faculty": "",
+      "department": "",
+      "identity_status": "unspecified",
+      "identity_scope": "unspecified",
+      "source_work_id": "",
+      "work_count": 1,
+      "degree": 2,
+      "strength": 2,
+      "degree_centrality": 0.2857142857142857,
+      "component": "mercubuana",
+      "is_focal": false,
+      "hop": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "mercubuana",
+      "target": "unib",
+      "weight": 1,
+      "distance": 1.0,
+      "work_ids": [
+        "gs-work:4f872e2792ea46e0d2f24912"
+      ],
+      "is_focal": true
+    },
+    {
+      "source": "mercubuana",
+      "target": "untirta",
+      "weight": 1,
+      "distance": 1.0,
+      "work_ids": [
+        "gs-work:4f872e2792ea46e0d2f24912"
+      ],
+      "is_focal": false
+    },
+    {
+      "source": "unib",
+      "target": "unpad",
+      "weight": 1,
+      "distance": 1.0,
+      "work_ids": [
+        "gs-work:7b027b7d86375dd7c65fee30"
+      ],
+      "is_focal": true
+    },
+    {
+      "source": "unib",
+      "target": "untirta",
+      "weight": 1,
+      "distance": 1.0,
+      "work_ids": [
+        "gs-work:4f872e2792ea46e0d2f24912"
+      ],
+      "is_focal": true
+    }
+  ],
+  "warnings": [],
+  "eligibility": {
+    "scope": "candidate",
+    "eligible_works_before_filters": 6,
+    "excluded_or_unverified_works": 0,
+    "total_works": 6
+  },
+  "filters": {
+    "year_from": null,
+    "year_to": null,
+    "kind": null,
+    "topic": null,
+    "sdg": null,
+    "min_weight": 1,
+    "evidence_scope": "candidate"
+  },
+  "stats": {
+    "nodes": 8,
+    "edges": 4,
+    "components": 5,
+    "isolates": 4,
+    "density": 0.14285714285714285
+  },
+  "focal_id": "unib",
+  "depth": 1,
+  "truncated": false,
+  "eligible_nodes": 4,
+  "displayed_nodes": 4,
+  "displayed_edges": 4
+}

@@ -1,0 +1,948 @@
+{
+  "scope": "within_work_source_byline",
+  "annotation_kind": "AI_source_audit_provisional",
+  "sample_kind": "frozen_positions_31_50_followup_same_sample_no_corrections",
+  "evidence_scope": "candidate",
+  "selected_works": 20,
+  "source_checked_works": 17,
+  "pending_works": [
+    {
+      "work_id": "gs-work:7535a64ae744f56f85e42d7e",
+      "csv_record": 57139,
+      "status": "primary_source_pending"
+    },
+    {
+      "work_id": "gs-work:2bf5a5cd18ff62d4b5e23f49",
+      "csv_record": 20661,
+      "status": "primary_source_pending"
+    },
+    {
+      "work_id": "gs-work:6986c54bdd8bccad7d498ef0",
+      "csv_record": 34487,
+      "status": "primary_source_pending"
+    }
+  ],
+  "source_coverage": 0.85,
+  "metrics": {
+    "predicted_work_pairs": 77,
+    "expected_work_pairs": 77,
+    "confirmed_true_positive_pairs": 77,
+    "unresolved_predicted_pairs": 0,
+    "confirmed_false_positive_pairs": 0,
+    "false_negative_lower": 0,
+    "false_negative_upper": 0,
+    "precision_lower": 1.0,
+    "precision_upper": 1.0,
+    "recall_lower": 1.0,
+    "recall_upper": 1.0,
+    "f1_lower": 1.0,
+    "f1_upper": 1.0
+  },
+  "per_work": [
+    {
+      "predicted_work_pairs": 6,
+      "expected_work_pairs": 6,
+      "confirmed_true_positive_pairs": 6,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:6b1a74b48ca73a1077ba7c10",
+      "csv_record": 59118,
+      "title": "Stay Or Leave: Antecedents Of Turnover Intention Among Public Sector Employees In Bengkulu Province",
+      "source_url": "https://conference.unib.ac.id/index.php/BICEMBA/article/download/176/229/1108",
+      "source_authors": [
+        "Heldi Sahputra",
+        "Slamet Widodo",
+        "Willy Abdillah",
+        "Praningrum"
+      ],
+      "raw_model_author_count": 4,
+      "label_resolution": {
+        "P Praningrum": 4,
+        "H Sahputra": 1,
+        "S Widodo": 2,
+        "W Abdillah": 3
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 1,
+      "expected_work_pairs": 1,
+      "confirmed_true_positive_pairs": 1,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:4c9b12fc8011ae1ee6f7a934",
+      "csv_record": 13626,
+      "title": "Workshop Penerapan Model Team Games Tournament Berbantuan Aplikasi Kahoot bagi Guru MGMP SMA Bengkulu",
+      "source_url": "https://ejournal.unib.ac.id/jacom/article/download/30089/13321/91122",
+      "source_authors": [
+        "Elwan Stiadi",
+        "Ratnah Lestary"
+      ],
+      "raw_model_author_count": 2,
+      "label_resolution": {
+        "R Lestary": 2,
+        "E Stiadi": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:a61a18c549f8cfc7f790294d",
+      "csv_record": 11270,
+      "title": "Formulasi dan Evaluasi Fisik Sediaan Tablet Kunyah Minyak Atsiri Jeruk Kalamansi (Citrus macrocarpa Bunge) dengan Variasi Pemanis Laktosa",
+      "source_url": "https://journal.ummat.ac.id/index.php/farmasi/article/download/11620/pdf",
+      "source_authors": [
+        "Aina Fatkhil Haque",
+        "Densi Selpia Sopianti",
+        "Tri Mayuri Brutu"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "AF Haque": 1,
+        "TM Brutu": 3,
+        "DS Sopianti": 2
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:cf438393a571dd52c30b9acf",
+      "csv_record": 11348,
+      "title": "The Relationship between the Character of Curiosity and the learning Outcomes of students in Class V Science Materials in Al-Falah Cibinong Bogor",
+      "source_url": "https://www.easpublisher.com/get-articles/939",
+      "source_authors": [
+        "Kokom Komariah",
+        "Chodidjah Makarim",
+        "Irfan Supriatna"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "I Supriatna": 3,
+        "C Makarim": 2,
+        "K Komariah": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+      "csv_record": 23871,
+      "title": "PADAT MINYAK ATSIRI JERUK KALAMANSI (Citrus microcarpa) TERHADAP BAKTERI Propionibacterium acnes",
+      "source_url": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf",
+      "source_authors": [
+        "Aina Fatkhil Haque",
+        "Betna Dewi",
+        "Cindy Clara"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "C Clara": 3,
+        "B Dewi": 2,
+        "AF Haque": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+      "csv_record": 54944,
+      "title": "Upaya Peningkatan Penjualan Pada UMKM Liang Teh Gwek An Melalui Stategi Pemasaran",
+      "source_url": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/",
+      "source_authors": [
+        "Arwin",
+        "Yuliana",
+        "Weny"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "Y Yuliana": 2,
+        "W Weny": 3,
+        "A Arwin": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:ad2cfaf86bb8dc06ee81fca1",
+      "csv_record": 32776,
+      "title": "Konversi citra kartu nama ke teks menggunakan teknik OCR dan Jaro-Winkler distance",
+      "source_url": "https://ejurnal.teknokrat.ac.id/index.php/teknoinfo/article/download/35/31",
+      "source_authors": [
+        "Dewinta Zulhida Putri",
+        "Diyah Puspitaningrum",
+        "Yudi Setiawan"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "Y Setiawan": 3,
+        "DZ Putri": 1,
+        "D Puspitaningrum": 2
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:ab9b44b2144f96389f971e14",
+      "csv_record": 47027,
+      "title": "Growth, Yield and Uptake of P Four Variety Soybeans on Biocomposted Coastal Lands",
+      "source_url": "https://ejournal.unib.ac.id/terrajournal/article/view/35236",
+      "source_authors": [
+        "Dewi Septi Yani",
+        "Yudhi Harini Bertham",
+        "Zainal Arifin"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "DS Yani": 1,
+        "Z Arifin": 3,
+        "YH Bertham": 2
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 6,
+      "expected_work_pairs": 6,
+      "confirmed_true_positive_pairs": 6,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+      "csv_record": 14376,
+      "title": "Kontestasi Pesan Politik dalam Kampanye Pilpres 2014 di Twitter: Dari Kultwit Hingga Twitwar",
+      "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681",
+      "source_authors": [
+        "Mas Agus Firmansyah",
+        "Dedy Mulyana",
+        "Siti Karlinah",
+        "Suwandi Sumartias"
+      ],
+      "raw_model_author_count": 4,
+      "label_resolution": {
+        "S Sumartias": 4,
+        "MA Firmansyah": 1,
+        "S Karlinah": 3,
+        "D Mulyana": 2
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:82d1d1334f3c0db2e13456d9",
+      "csv_record": 15119,
+      "title": "Integrated Landslide Mitigation Model in Physics Concept of Environmental Pollution and Alternative Energy",
+      "source_url": "https://journalfkipunipa.org/index.php/kpej/article/view/526",
+      "source_authors": [
+        "Y. Maulana",
+        "A. N. Shabrina",
+        "B. Karyadi"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "AN Shabrina": 2,
+        "Y Maulana": 1,
+        "B Karyadi": 3
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 10,
+      "expected_work_pairs": 10,
+      "confirmed_true_positive_pairs": 10,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:c8e7fdd94acdf2f5963852e9",
+      "csv_record": 61286,
+      "title": "THE EFFECT OF INTERACTIVE LEARNING MEDIA ON STUDENTâ€TM S CONCEPTUAL UNDERSTANDING",
+      "source_url": "https://journal.uinsgd.ac.id/index.php/jtlp/article/view/27705",
+      "source_authors": [
+        "Dewi Sriyani",
+        "Irwan Koto",
+        "Aprina Defianti",
+        "Indra Sakti",
+        "Mellyta Uliyandari"
+      ],
+      "raw_model_author_count": 5,
+      "label_resolution": {
+        "I Sakti": 4,
+        "D Sriyani": 1,
+        "I Koto": 2,
+        "M Uliyandari": 5,
+        "A Defianti": 3
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:97b013359e1d5f8b1694a310",
+      "csv_record": 47773,
+      "title": "Pengembangan Media Pembelajaran Interaktif Berbasis Adobe Flash untuk Meningkatkan Hasil Belajar Siswa SMA Kelas XI pada Materi Vektor. Amplitudo: Jurnal Ilmu Pembelajaran",
+      "source_url": "https://ejournal.unib.ac.id/jipf/article/download/38342/15628/120686",
+      "source_authors": [
+        "Rizki Tri Saputra",
+        "Rosane Medriati",
+        "Iwan Setiawan"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "I Setiawan": 3,
+        "R Medriati": 2,
+        "RT Saputra": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 1,
+      "expected_work_pairs": 1,
+      "confirmed_true_positive_pairs": 1,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:d1999fdf8b5a7f431a670e55",
+      "csv_record": 50564,
+      "title": "Diaphragm breathing exercise influence on bronchial asthma attacks in bengkulu city",
+      "source_url": "https://ejournal.unib.ac.id/JurnalVokasiKeperawatan/article/download/19727/9203",
+      "source_authors": [
+        "Kiki Oktaviani",
+        "Marlin Sutrisna"
+      ],
+      "raw_model_author_count": 2,
+      "label_resolution": {
+        "M Sutrisna": 2,
+        "K Oktaviani": 1
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 6,
+      "expected_work_pairs": 6,
+      "confirmed_true_positive_pairs": 6,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+      "csv_record": 53415,
+      "title": "The Language Attitude of Gantarang Community Towards Konjo Language: A Case Study in the Realm of Family and School",
+      "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL",
+      "source_authors": [
+        "Indarwati",
+        "Nurhayati",
+        "Lukman",
+        "Harlina Sahib"
+      ],
+      "raw_model_author_count": 4,
+      "label_resolution": {
+        "N Nurhayati": 2,
+        "H Sahib": 4,
+        "I Indarwati": 1,
+        "L Lukman": 3
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 10,
+      "expected_work_pairs": 10,
+      "confirmed_true_positive_pairs": 10,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+      "csv_record": 45154,
+      "title": "Finite element method for stress analysis in the frame holder of generator translation and rotation motion on vertical direction mechanism for sea wave power plant",
+      "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant",
+      "source_authors": [
+        "Y. Suhartini",
+        "A. Indriani",
+        "Hendra",
+        "Rispandi",
+        "Hernadewita"
+      ],
+      "raw_model_author_count": 5,
+      "label_resolution": {
+        "Y Suhartini": 1,
+        "A Indriani": 2,
+        "Hendra": 3,
+        "Hernadewita": 5,
+        "Rispandi": 4
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 3,
+      "expected_work_pairs": 3,
+      "confirmed_true_positive_pairs": 3,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+      "csv_record": 47488,
+      "title": "Pengaruh Kompetensi, Pengembangan Karir, Budaya Organisasi Dan Keadilan Organisasi Terhadap Kinerja Karyawan (PT Blue Ocean Heart Kantor Cabang Kediri)",
+      "source_url": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611",
+      "source_authors": [
+        "Dhimas Enggal Prayoga",
+        "Jeni Susyanti",
+        "Satria Putra Utama"
+      ],
+      "raw_model_author_count": 3,
+      "label_resolution": {
+        "DE Prayoga": 1,
+        "SP Utama": 3,
+        "J Susyanti": 2
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    },
+    {
+      "predicted_work_pairs": 10,
+      "expected_work_pairs": 10,
+      "confirmed_true_positive_pairs": 10,
+      "unresolved_predicted_pairs": 0,
+      "confirmed_false_positive_pairs": 0,
+      "false_negative_lower": 0,
+      "false_negative_upper": 0,
+      "precision_lower": 1.0,
+      "precision_upper": 1.0,
+      "recall_lower": 1.0,
+      "recall_upper": 1.0,
+      "f1_lower": 1.0,
+      "f1_upper": 1.0,
+      "work_id": "gs-work:4b34b297a5dcf207456e73c3",
+      "csv_record": 1891,
+      "title": "Implementasi Metode Demonstrasi Media Video Anime Dalam Meningkatkan Hasil Belajar Siswa Materi Permainan Bola Voli",
+      "source_url": "https://jurnal.unsil.ac.id/index.php/sport/article/view/11553",
+      "source_authors": [
+        "Andika Prabowo",
+        "Septian Raibowo",
+        "Oddie Barnanda Riszky",
+        "Andes Permadi",
+        "Muhammad Taufik"
+      ],
+      "raw_model_author_count": 5,
+      "label_resolution": {
+        "S Raibowo": 2,
+        "OB Riszky": 3,
+        "A Permadi": 4,
+        "A Prabowo": 1,
+        "M Taufik": 5
+      },
+      "confirmed_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "uncertain_pairs": [],
+      "false_pairs": []
+    }
+  ],
+  "global_identity_accuracy": null,
+  "population_accuracy": null,
+  "human_verified": false,
+  "meets_99_percent_population": null,
+  "note": "Batas bawah/atas akibat ambiguitas anotasi, bukan confidence interval statistik. Hanya pasangan penulis per karya pada sumber yang terbaca; tidak mengesahkan identitas antar-karya atau akurasi populasi."
+}

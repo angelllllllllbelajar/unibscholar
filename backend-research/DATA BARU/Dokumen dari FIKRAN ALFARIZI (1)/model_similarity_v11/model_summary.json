@@ -1,0 +1,543 @@
+{
+  "format": "unib-content-similarity-11",
+  "model_file": "similarity_model.joblib",
+  "model_sha256": "3c42db69be21f0736dcc648c559245050f2174c837fc6bad1ba9b6483e6390a1",
+  "model_bytes": 110813025,
+  "catalog_file": "catalog.json",
+  "items": 19665,
+  "items_by_type": {
+    "project": 2337,
+    "publication": 17328
+  },
+  "items_with_research_topic": 2302,
+  "items_with_explicit_keywords": 0,
+  "items_with_topic_or_keyword": 2302,
+  "semantic_dimensions": 192,
+  "ppmi_word_embedding_vocab": 9109,
+  "ppmi_word_embedding_dim": 192,
+  "explained_variance_ratio_sum": 0.14101776979405817,
+  "weights": {
+    "stage1_title_content_bm25": 0.16,
+    "stage1_title_concept_bm25": 0.22,
+    "stage1_title_specific_bm25": 0.2,
+    "stage1_title_concept_tfidf": 0.18,
+    "stage1_title_func_bm25": 0.07,
+    "stage1_title_char_3_5": 0.1,
+    "stage1_semantic_lsa_192": 0.07,
+    "stage1_rm3_feedback": 0.06,
+    "topic_only_base": 0.88,
+    "topic_only_gated_metadata": 0.12,
+    "topic_gate_threshold": 0.1,
+    "cross_topic_conflict_multiplier": 0.8,
+    "keywords_to_title": 0.3,
+    "stage2_maxsim": 0.14,
+    "stage2_maxsim_symmetry_d2q": 0.2
+  },
+  "source_files": {
+    "export_scopus_publication_lengkap.xlsx": "15dc7fdb28876255079707bd22a012ec3bd9e94fc44252aa015ecee360420404",
+    "export_google_publication_lengkap.xlsx": "879278c527cfd40c029a0f1fc8658319edb83a7547ebe1ef8010e36264309ac1",
+    "export_garuda_publication_lengkap.xlsx": "b1e98ed0cb698bd33eaae0f12d99ae4534ba807d4679cafb58874d3c72917c0d",
+    "export_wos_publication_lengkap.xlsx": "b589716cc096833c11d23d9ae46fda54dbed9ebc5c91708f02363b4c77a762d8",
+    "export_research_lengkap.xlsx": "80dc5f09a3bf9c7d1ea9a80f066414917f949d742c66bd13b37433b2a869611d"
+  },
+  "human_relevance_labels_used_for_training": 0,
+  "offline_fixed_pool_diagnostics": {
+    "scope_note": "Fixed-pool reranking diagnostic only over candidates already present in prior audits (with tightened v6-v10 strict AI re-audit labels). Cannot discover new items outside the pool.",
+    "datasets": {
+      "human_review1_16q": {
+        "v3_baseline": {
+          "queries": 16,
+          "precision_at_5": 0.225,
+          "hit_rate_at_5": 0.5625,
+          "ndcg_at_5": 0.9113130265225636
+        },
+        "v4_candidate": {
+          "queries": 16,
+          "precision_at_5": 0.1875,
+          "hit_rate_at_5": 0.5,
+          "ndcg_at_5": 0.9341426281607643
+        },
+        "v11_fixed_pool": {
+          "queries": 16,
+          "precision_at_5": 0.225,
+          "hit_rate_at_5": 0.5625,
+          "ndcg_at_5": 0.9292201892238215
+        }
+      },
+      "human_holdout_v5_29_complete_q": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 29,
+            "precision_at_5": 0.1310344827586207,
+            "hit_rate_at_5": 0.4482758620689655,
+            "ndcg_at_5": 0.7101814188413488
+          },
+          "v5_candidate": {
+            "queries": 29,
+            "precision_at_5": 0.13793103448275862,
+            "hit_rate_at_5": 0.4482758620689655,
+            "ndcg_at_5": 0.7289062223306848
+          },
+          "v11_fixed_pool": {
+            "queries": 29,
+            "precision_at_5": 0.13793103448275862,
+            "hit_rate_at_5": 0.4482758620689655,
+            "ndcg_at_5": 0.7515918414700008
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 14,
+            "precision_at_5": 0.17142857142857143,
+            "hit_rate_at_5": 0.5714285714285714,
+            "ndcg_at_5": 0.863335379967538
+          },
+          "v5_candidate": {
+            "queries": 14,
+            "precision_at_5": 0.18571428571428572,
+            "hit_rate_at_5": 0.5714285714285714,
+            "ndcg_at_5": 0.905158578181887
+          },
+          "v11_fixed_pool": {
+            "queries": 14,
+            "precision_at_5": 0.18571428571428572,
+            "hit_rate_at_5": 0.5714285714285714,
+            "ndcg_at_5": 0.8804137193401564
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.09333333333333334,
+            "hit_rate_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5672377217902388
+          },
+          "v5_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.09333333333333334,
+            "hit_rate_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5644040235362296
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.09333333333333334,
+            "hit_rate_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.6313580887911888
+          }
+        }
+      },
+      "ai_draft_v6_vs_v3_30q_strict_reaudit": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 30,
+            "precision_at_5": 0.4733333333333334,
+            "hit_rate_at_5": 0.9,
+            "ndcg_at_5": 0.8216980842694415
+          },
+          "v6_candidate": {
+            "queries": 30,
+            "precision_at_5": 0.5466666666666666,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.870236271549992
+          },
+          "v11_fixed_pool": {
+            "queries": 30,
+            "precision_at_5": 0.62,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9204122519219897
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.6133333333333333,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.8649291576989757
+          },
+          "v6_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.5733333333333334,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.8630255383993094
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.6533333333333334,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9102586817263953
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.3333333333333333,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.7784670108399073
+          },
+          "v6_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.52,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.8774470047006747
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.5866666666666667,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9305658221175842
+          }
+        }
+      },
+      "ai_draft_v7_vs_v3_30q_strict_reaudit": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 30,
+            "precision_at_5": 0.38,
+            "hit_rate_at_5": 0.7666666666666667,
+            "ndcg_at_5": 0.7816252376409719
+          },
+          "v7_candidate": {
+            "queries": 30,
+            "precision_at_5": 0.5666666666666667,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.9029199169028264
+          },
+          "v11_fixed_pool": {
+            "queries": 30,
+            "precision_at_5": 0.6066666666666667,
+            "hit_rate_at_5": 0.9666666666666667,
+            "ndcg_at_5": 0.9574649728911907
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.4266666666666667,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8860451574751574
+          },
+          "v7_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.5066666666666667,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.9397476199614575
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.5466666666666666,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.9722264729412502
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.3333333333333333,
+            "hit_rate_at_5": 0.6666666666666666,
+            "ndcg_at_5": 0.6772053178067864
+          },
+          "v7_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.6266666666666667,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.8660922138441953
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.6666666666666666,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.942703472841131
+          }
+        }
+      },
+      "ai_draft_v9_vs_v3_30q_strict_reaudit": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 30,
+            "precision_at_5": 0.48000000000000004,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8257657442607792
+          },
+          "v9_candidate": {
+            "queries": 30,
+            "precision_at_5": 0.6066666666666667,
+            "hit_rate_at_5": 0.9666666666666667,
+            "ndcg_at_5": 0.8755492346611086
+          },
+          "v11_fixed_pool": {
+            "queries": 30,
+            "precision_at_5": 0.6799999999999999,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9131409793106663
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.5066666666666667,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.7806677334937908
+          },
+          "v9_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.5866666666666667,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.880031677459134
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.6799999999999999,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.909106051456248
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.4533333333333333,
+            "hit_rate_at_5": 0.8,
+            "ndcg_at_5": 0.8708637550277676
+          },
+          "v9_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.6266666666666667,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.8710667918630832
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.6799999999999999,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9171759071650845
+          }
+        }
+      },
+      "ai_draft_v10_vs_v3_30q_strict_reaudit": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 30,
+            "precision_at_5": 0.42,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8026911843190175
+          },
+          "v10_candidate": {
+            "queries": 30,
+            "precision_at_5": 0.5866666666666667,
+            "hit_rate_at_5": 0.9,
+            "ndcg_at_5": 0.8316784468866413
+          },
+          "v11_fixed_pool": {
+            "queries": 30,
+            "precision_at_5": 0.6,
+            "hit_rate_at_5": 0.9666666666666667,
+            "ndcg_at_5": 0.8823730362831435
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.48000000000000004,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8012351395551278
+          },
+          "v10_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.5066666666666666,
+            "hit_rate_at_5": 0.8,
+            "ndcg_at_5": 0.7920169222045403
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.5333333333333333,
+            "hit_rate_at_5": 0.9333333333333333,
+            "ndcg_at_5": 0.8615043723997194
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 15,
+            "precision_at_5": 0.36000000000000004,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8041472290829073
+          },
+          "v10_candidate": {
+            "queries": 15,
+            "precision_at_5": 0.6666666666666666,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.8713399715687422
+          },
+          "v11_fixed_pool": {
+            "queries": 15,
+            "precision_at_5": 0.6666666666666666,
+            "hit_rate_at_5": 1.0,
+            "ndcg_at_5": 0.9032417001665677
+          }
+        }
+      },
+      "combined_all_judged_holdouts_149q": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 149,
+            "precision_at_5": 0.37852348993288587,
+            "hit_rate_at_5": 0.7718120805369127,
+            "ndcg_at_5": 0.788917239336278
+          },
+          "v11_fixed_pool": {
+            "queries": 149,
+            "precision_at_5": 0.5315436241610738,
+            "hit_rate_at_5": 0.8791946308724832,
+            "ndcg_at_5": 0.8858919504351659
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 74,
+            "precision_at_5": 0.4432432432432433,
+            "hit_rate_at_5": 0.8378378378378378,
+            "ndcg_at_5": 0.8389169343633961
+          },
+          "v11_fixed_pool": {
+            "queries": 74,
+            "precision_at_5": 0.5243243243243243,
+            "hit_rate_at_5": 0.8918918918918919,
+            "ndcg_at_5": 0.9070571047110323
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 75,
+            "precision_at_5": 0.3146666666666667,
+            "hit_rate_at_5": 0.7066666666666667,
+            "ndcg_at_5": 0.7395842069095214
+          },
+          "v11_fixed_pool": {
+            "queries": 75,
+            "precision_at_5": 0.5386666666666666,
+            "hit_rate_at_5": 0.8666666666666667,
+            "ndcg_at_5": 0.8650089982163112
+          }
+        }
+      },
+      "combined_all_judged_165q": {
+        "overall": {
+          "v3_baseline": {
+            "queries": 165,
+            "precision_at_5": 0.36363636363636365,
+            "hit_rate_at_5": 0.7515151515151515,
+            "ndcg_at_5": 0.8007859217300995
+          },
+          "v11_fixed_pool": {
+            "queries": 165,
+            "precision_at_5": 0.5018181818181818,
+            "hit_rate_at_5": 0.8484848484848485,
+            "ndcg_at_5": 0.8900934766207325
+          }
+        },
+        "publication": {
+          "v3_baseline": {
+            "queries": 89,
+            "precision_at_5": 0.4067415730337079,
+            "hit_rate_at_5": 0.7865168539325843,
+            "ndcg_at_5": 0.8529064600939514
+          },
+          "v11_fixed_pool": {
+            "queries": 89,
+            "precision_at_5": 0.47415730337078654,
+            "hit_rate_at_5": 0.8314606741573034,
+            "ndcg_at_5": 0.9099971772606464
+          }
+        },
+        "project": {
+          "v3_baseline": {
+            "queries": 76,
+            "precision_at_5": 0.31315789473684214,
+            "hit_rate_at_5": 0.7105263157894737,
+            "ndcg_at_5": 0.7397500281197994
+          },
+          "v11_fixed_pool": {
+            "queries": 76,
+            "precision_at_5": 0.5342105263157895,
+            "hit_rate_at_5": 0.868421052631579,
+            "ndcg_at_5": 0.8667851956082018
+          }
+        }
+      }
+    }
+  },
+  "note": "Candidate only. Active model remains similarity_model.joblib (v3). Requires independent blind holdout evaluation before promotion.",
+  "independent_holdout_v11_vs_v3_ai_draft": {
+    "active_model_format": "unib-content-similarity-11",
+    "baseline_model_format": "unib-content-similarity-3",
+    "system_mapping": {
+      "system_a": "PPMI-SVD MaxSim + RM3 + Strict Subject Coordination Similar v11 candidate",
+      "system_b": "Current Similar v3"
+    },
+    "evaluation_coverage": {
+      "partial_mode": false,
+      "total_queries": 30,
+      "fully_judged_queries_used": 30,
+      "queries_excluded": 0,
+      "candidate_judgments_completed": 232,
+      "candidate_judgments_total": 232,
+      "candidate_judgment_coverage": 1.0
+    },
+    "human_relevance_metrics": {
+      "top_k": 5,
+      "by_system": {
+        "system_a": {
+          "queries": 30,
+          "precision_at_k": 0.5800000000000001,
+          "hit_rate_at_k": 0.9333333333333333,
+          "ndcg_at_k": 0.8509331764790872
+        },
+        "system_b": {
+          "queries": 30,
+          "precision_at_k": 0.44000000000000006,
+          "hit_rate_at_k": 0.7666666666666667,
+          "ndcg_at_k": 0.805553046270834
+        }
+      },
+      "by_query_type": {
+        "publication": {
+          "system_a": {
+            "queries": 15,
+            "precision_at_k": 0.6,
+            "hit_rate_at_k": 1.0,
+            "ndcg_at_k": 0.9303093855442265
+          },
+          "system_b": {
+            "queries": 15,
+            "precision_at_k": 0.49333333333333335,
+            "hit_rate_at_k": 0.8,
+            "ndcg_at_k": 0.8044293884928299
+          }
+        },
+        "project": {
+          "system_a": {
+            "queries": 15,
+            "precision_at_k": 0.56,
+            "hit_rate_at_k": 0.8666666666666667,
+            "ndcg_at_k": 0.771556967413948
+          },
+          "system_b": {
+            "queries": 15,
+            "precision_at_k": 0.38666666666666666,
+            "hit_rate_at_k": 0.7333333333333333,
+            "ndcg_at_k": 0.8066767040488382
+          }
+        }
+      }
+    },
+    "comparison_delta_system_a_minus_system_b": {
+      "precision_at_k": 0.14,
+      "hit_rate_at_k": 0.16666666666666663,
+      "ndcg_at_k": 0.045380130208253155
+    },
+    "definitions": {
+      "precision_at_k": "Proporsi hasil pada K teratas yang diberi relevansi 2 atau 3.",
+      "hit_rate_at_k": "Proporsi query yang memiliki minimal satu hasil relevan di K teratas.",
+      "ndcg_at_k": "Kualitas urutan dengan tingkat relevansi 0–3; makin tinggi makin baik."
+    },
+    "note": "Metrik ini mengukur kecocokan penilaian reviewer pada query yang dipakai; bukan akurasi klasifikasi atau jaminan untuk seluruh katalog. Dalam partial mode, hanya query dengan semua kandidat berlabel yang dihitung."
+  }
+}

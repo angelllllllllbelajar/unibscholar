@@ -1,0 +1,22 @@
+{
+  "package": "model_similarity_v11",
+  "created_date": "2026-11-25",
+  "model_format": "unib-content-similarity-11",
+  "files": {
+    "catalog.json": "6dc53fab7c290d5a7fd2d62d67525215c8e0952bf530281e766c6353b0f09954",
+    "example_custom_title_query.json": "2486adc0dadf7fe2b426bca0298f10510844492f9f2506fd8effc54393fac939",
+    "example_custom_title_recommendations.json": "94fddad7258eddee6f59ed7d35fb06380fd5e06b4a0b1b52eba154e444e4af16",
+    "example_project_query.json": "06faddd723906bbd2725ccd4109fb91ca6a15d88829a763245357f6f8f27f501",
+    "example_project_recommendations.json": "64a0e66c10b1d7bda06e71cdbd9e58e15ee8e9b505f74beea8ca7048970cd008",
+    "example_publication_query.json": "47203199f8702c439b4e3a0da36ddcf45e735bcdf7d914afb48abbe8db868e66",
+    "example_publication_recommendations.json": "589927f5a70170bf113a5d905662bf0d9b7f7ab18eb31180ac36f0b4b8ab89d3",
+    "MODEL_CARD.md": "0457c7e32723d5655355094150ec33397b11b686ecf500c04f9146b855abda83",
+    "model_summary.json": "725a0c3d6d5b6aaf8b641c0b32e52ada3573439a9ffc30cd6bfbf0c7bf5e4a89",
+    "README_BACKEND.md": "a9b06369a98f79bc5483d43d66fc2442aef5133d7feb40ba83b8fd455402fcec",
+    "requirements.txt": "6fc261baeeed21ff07149bd8130d11e92c40dc9c824a5cf2d4966850c6c24793",
+    "service_adapter.py": "7920a226e3798d95856fee06b32181f87691685434d3f92d015f5657abc81591",
+    "similarity_model.joblib": "3c42db69be21f0736dcc648c559245050f2174c837fc6bad1ba9b6483e6390a1",
+    "similarity_model.py": "abaeb9624f34b81ce531707ba08b4e3a21ec6a20cacdad59f6c0fa21acba91f6",
+    "verify_package.py": "a0043c5ed06bbf66126d404da353fa5bd195672de3849e29610aeeb78c8ac0be"
+  }
+}

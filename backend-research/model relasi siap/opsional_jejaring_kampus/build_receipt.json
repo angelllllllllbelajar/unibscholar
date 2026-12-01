@@ -1,0 +1,13 @@
+{
+  "source_files": {
+    "E:\\Coding\\Data Sinta\\Model Network\\artifacts\\google_scholar_continued_20261031\\model.json": "609736f5e43b4f14eba3576ec1cf20544f74dddbada56660ce3dd6d879f01b2f",
+    "E:\\Coding\\Data Sinta\\Model Network\\artifacts\\google_scholar_next20_followup_v2_20261031\\annotations.json": "660b18ffb1f832fb9ba791bc44325ab67625824302ef45552f69d20ee3e7c993",
+    "E:\\Coding\\Data Sinta\\Model Network\\artifacts\\google_scholar_next20_followup_v2_20261031\\affiliation_evidence.json": "01010f0723beb9c8c41d8491989e1a8b7176a8f3d287323946356d5aea118da1"
+  },
+  "output_sha256": "e9c9eefd90a802254655672d3ea61c213e0290d6a659a467163e34a25e7a2fdc",
+  "works": 6,
+  "author_occurrences": 22,
+  "institutions": 8,
+  "edges": 4,
+  "projection_matches": true
+}

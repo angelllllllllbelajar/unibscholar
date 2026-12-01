@@ -1,18 +1,12 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import UnitMemberCard from "../components/studycenter/UnitMemberCard";
-import { units } from "../data/studyCenterData";
+import { units as studyCenterUnits } from "../data/studyCenterData";
 import "../styles/pages/study-center.css";
 
 const BackIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-  </svg>
-);
-
-const ShareIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
   </svg>
 );
 
@@ -46,66 +40,92 @@ const PersonIcon = () => (
   </svg>
 );
 
-const GlobeIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
-const TopicIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-  </svg>
-);
-
 const MembersIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a3 3 0 11-3-3" />
   </svg>
 );
 
-const SearchMiniIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
-
-function TrendChart({ stroke, fill, points }) {
-  const line = points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x},${y}`).join(" ");
-  const area = `${line} L100,40 L0,40 Z`;
-  return (
-    <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d={area} fill={fill} />
-      <path d={line} fill="none" stroke={stroke} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
-    </svg>
-  );
-}
-
 export default function StudyCenterProfilePage() {
   const { id } = useParams();
-  const unit = units.find((u) => u.id === Number(id)) || units[0];
+  const [topicsExpanded, setTopicsExpanded] = useState(false);
+  const unit = useMemo(() => {
+    const center = studyCenterUnits.find((item) => String(item.id) === id);
+    if (!center) return null;
 
-  const [memberSearch, setMemberSearch] = useState("");
+    return {
+      ...center,
+      name: center.title,
+      institution: center.facultyFull || "",
+      website: center.detailUrl || center.url || "",
+      head_name: center.kepalaFull || center.kepala || "",
+      head_email: center.detailEmail || center.email || "",
+      publication_count: Number(center.stats?.publications ?? center.pubs) || 0,
+      project_count: Number(center.stats?.projects ?? center.projects) || 0,
+      publication_year_range: center.pubYears || [],
+      project_year_range: center.projYears || [],
+      sdgs: center.sdgIds || [],
+      members: (center.members || []).map((member) => ({
+        ...member,
+        full_name: member.full_name || member.name || "",
+        name: member.name || member.full_name || "",
+        role: member.role || String(member.academic_rank || "Researcher").replace(/_/g, " "),
+        hindex: Number(member.hindex ?? member.h_index ?? 0),
+        department: member.department || member.institution || center.facultyFull || "",
+      })),
+    };
+  }, [id]);
 
-  const members = unit.members.filter((m) =>
-    m.name.toLowerCase().includes(memberSearch.toLowerCase())
-  );
+  const members = unit?.members || [];
+  const sdgs = useMemo(() => {
+    const raw = unit?.sdgs || unit?.sdgIds || unit?.sdg_ids || [];
+    if (!Array.isArray(raw)) return [];
+    return [...new Set(raw.map((sdg) => {
+      if (typeof sdg === "object" && sdg !== null) {
+        return Number(sdg.num ?? sdg.id ?? sdg.sdg_id);
+      }
+      return Number(sdg);
+    }).filter((goal) => Number.isInteger(goal) && goal >= 1 && goal <= 17))];
+  }, [unit]);
+  const topics = useMemo(() => {
+    const raw = unit?.researchTopics || unit?.research_topics || [];
+    if (!Array.isArray(raw)) return [];
+    return raw.map((topic) => typeof topic === "string"
+      ? { title: topic, description: "" }
+      : {
+        title: topic.title || topic.name || topic.topic || "",
+        description: topic.description || topic.desc || "",
+      }).filter((topic) => topic.title);
+  }, [unit]);
+  const trendData = {
+    publications: Array.isArray(unit?.publication_trend) ? unit.publication_trend : [],
+    projects: Array.isArray(unit?.project_trend) ? unit.project_trend : [],
+  };
+  const websiteUrl = unit?.website
+    ? (unit.website.toLowerCase().startsWith("http") ? unit.website : `https://${unit.website}`)
+    : "";
+
+  if (!unit) {
+    return (
+      <div className="page-container py-12 text-center">
+        <p role="alert" className="mb-4 text-red-600">Pusat studi tidak ditemukan.</p>
+        <Link to="/study-center" className="scp-back">
+          <BackIcon />
+          Back to Study Center
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="page-root">
       <div className="page-container">
-        {/* Top bar */}
         <div className="scp-topbar">
           <Link to="/study-center" className="scp-back">
             <BackIcon />
             Back to Study Center
           </Link>
-          <button type="button" className="scp-share">
-            <ShareIcon />
-            Share Unit Profile
-          </button>
         </div>
-
         {/* Header card */}
         <div className="scp-header">
           <div className="scp-header__row">
@@ -114,95 +134,132 @@ export default function StudyCenterProfilePage() {
                 <BuildingIcon />
               </div>
               <div>
-                <h1 className="scp-header__title">{unit.title}</h1>
+                <h1 className="scp-header__title">{unit.name}</h1>
+                {unit.institution && (
+                  <p className="scp-header__faculty">{unit.institution}</p>
+                )}
               </div>
             </div>
-            <button type="button" className="scp-contact-btn">
+            <a
+              className="scp-contact-btn"
+              href={unit.head_email ? `mailto:${unit.head_email}` : (websiteUrl || undefined)}
+            >
               <SendIcon />
               Contact Unit Administration
-            </button>
+            </a>
           </div>
 
+          {unit.description && <p className="mt-4 text-sm leading-relaxed text-slate-600">{unit.description}</p>}
+
           <div className="scp-header__bar">
-            <span className="scp-bar-item">
-              <MailIcon />
-              <span className="scp-bar-link">{unit.detailEmail}</span>
-            </span>
-            <span className="scp-bar-item">
-              <LinkIcon />
-              <span className="scp-bar-link">{unit.detailUrl}</span>
-            </span>
-            <span className="scp-bar-item scp-bar-item--person">
-              <PersonIcon />
-              <span className="scp-bar-text">Kepala Pusat Studi: {unit.kepalaFull}</span>
-            </span>
+            {unit.head_email && (
+              <span className="scp-bar-item">
+                <MailIcon />
+                <span className="scp-bar-link">{unit.head_email}</span>
+              </span>
+            )}
+            {unit.website && (
+              <span className="scp-bar-item">
+                <LinkIcon />
+                <a className="scp-bar-link" href={websiteUrl} target="_blank" rel="noreferrer">
+                  {unit.website}
+                </a>
+              </span>
+            )}
+            {unit.head_name && (
+              <span className="scp-bar-item scp-bar-item--person">
+                <PersonIcon />
+                <span className="scp-bar-text">Kepala Pusat Studi: {unit.head_name}</span>
+              </span>
+            )}
           </div>
         </div>
 
         {/* Stat cards */}
         <div className="scp-stats">
-          <div className="scp-stat scp-stat--pubs">
-            <p className="scp-stat__label">Publications</p>
-            <p className="scp-stat__value">{unit.pubs}</p>
-            <div className="scp-stat__chart">
-              <TrendChart
-                stroke="#2563eb"
-                fill="#bfdbfe"
-                points={[[0, 34], [20, 30], [40, 24], [60, 18], [80, 12], [100, 8]]}
-              />
-            </div>
-            <div className="scp-stat__years">
-              <span>{unit.pubYears[0]}</span>
-              <span>{unit.pubYears[1]}</span>
-            </div>
+          {[
+            { key: "publications", label: "Publications", value: unit.publication_count, years: unit.publication_year_range },
+            { key: "projects", label: "Projects", value: unit.project_count, years: unit.project_year_range },
+          ].map((stat) => (
+          <div className={`scp-stat scp-stat--${stat.key === "publications" ? "pubs" : "projects"}`} key={stat.key}>
+            <p className="scp-stat__label">{stat.label}</p>
+            <p className="scp-stat__value">{Number(stat.value || 0).toLocaleString()}</p>
+            {trendData[stat.key].length > 1 && (
+              <div className="scp-stat__chart">
+                <svg viewBox="0 0 400 72" role="img" aria-label={`${stat.label} trend`}>
+                  <polyline
+                    points={trendData[stat.key].map((point, index) => {
+                      const x = index * (400 / (trendData[stat.key].length - 1));
+                      const max = Math.max(...trendData[stat.key].map((item) => Number(item.value ?? item) || 0), 1);
+                      const y = 64 - ((Number(point.value ?? point) || 0) / max) * 56;
+                      return `${x},${y}`;
+                    }).join(" ")}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </div>
+            )}
+            {Array.isArray(stat.years) && stat.years.length >= 2 && (
+              <div className="scp-stat__years">
+                <span>{stat.years[0]}</span><span>{stat.years[stat.years.length - 1]}</span>
+              </div>
+            )}
           </div>
-
-          <div className="scp-stat scp-stat--projects">
-            <p className="scp-stat__label">Projects</p>
-            <p className="scp-stat__value">{unit.projects}</p>
-            <div className="scp-stat__chart">
-              <TrendChart
-                stroke="#10b981"
-                fill="#a7f3d0"
-                points={[[0, 34], [20, 26], [40, 20], [60, 17], [80, 15], [100, 12]]}
-              />
-            </div>
-            <div className="scp-stat__years">
-              <span>{unit.projYears[0]}</span>
-              <span>{unit.projYears[1]}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* SDG alignment */}
-        <div className="scp-sdg">
-          <div className="scp-sdg__header">
-            <GlobeIcon />
-            Sustainable Development Goals (SDG) Alignment
-          </div>
-          <div className="scp-sdg__grid">
-            {unit.sdgIds.map((g) => (
-              <img key={g} src={encodeURI(`/sdg-image/GOAL${g}.png`)} alt={`SDG Goal ${g}`} />
-            ))}
-          </div>
-        </div>
-
-        {/* Research topics */}
-        <div className="scp-section-header">
-          <h2 className="scp-section-title">
-            <TopicIcon />
-            Research Topics
-          </h2>
-          <button type="button" className="scp-link">Show More</button>
-        </div>
-        <div className="scp-topics">
-          {unit.researchTopics.map((t) => (
-            <div key={t.title} className="scp-topic">
-              <h3 className="scp-topic__title">{t.title}</h3>
-              <p className="scp-topic__desc">{t.desc}</p>
-            </div>
           ))}
         </div>
+
+        <section className="scp-sdg">
+          <h2 className="scp-sdg__header">
+            <span aria-hidden="true">◎</span>
+            Sustainable Development Goals (SDG) Alignment
+          </h2>
+          {sdgs.length > 0 ? (
+            <div className="scp-sdg__grid">
+              {sdgs.map((goal) => (
+                <img
+                  key={goal}
+                  src={`/sdg-image/GOAL${goal}.png`}
+                  alt={`Sustainable Development Goal ${goal}`}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="scp-empty">Belum ada SDG yang dipetakan untuk pusat studi ini.</p>
+          )}
+        </section>
+
+        <section className="scp-topics-section">
+          <div className="scp-section-header">
+            <h2 className="scp-section-title">
+              <span aria-hidden="true">✣</span>
+              Research Topics
+            </h2>
+            {topics.length > 3 && (
+              <button
+                type="button"
+                className="scp-link"
+                onClick={() => setTopicsExpanded((expanded) => !expanded)}
+              >
+                {topicsExpanded ? "Show Less" : "Show More"}
+              </button>
+            )}
+          </div>
+          {topics.length > 0 ? (
+            <div className="scp-topics">
+              {topics.slice(0, topicsExpanded ? topics.length : 3).map((topic, index) => (
+                <article className="scp-topic" key={`${topic.title}-${index}`}>
+                  <h3 className="scp-topic__title">{topic.title}</h3>
+                  {topic.description && <p className="scp-topic__desc">{topic.description}</p>}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="scp-empty">Belum ada topik penelitian yang terdaftar.</p>
+          )}
+        </section>
 
         {/* Members */}
         <div className="scp-section-header">
@@ -211,11 +268,15 @@ export default function StudyCenterProfilePage() {
             Members ({unit.members.length} Researchers)
           </h2>
         </div>
-        <div className="scp-members">
-          {members.map((m) => (
-            <UnitMemberCard key={m.id} member={m} />
-          ))}
-        </div>
+        {members.length > 0 ? (
+          <div className="scp-members">
+            {members.map((member) => (
+              <UnitMemberCard key={member.id} member={member} />
+            ))}
+          </div>
+        ) : (
+          <p className="py-8 text-center text-gray-500">Belum ada anggota terdaftar.</p>
+        )}
       </div>
     </div>
   );

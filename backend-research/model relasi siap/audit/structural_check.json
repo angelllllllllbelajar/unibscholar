@@ -1,0 +1,8 @@
+{
+  "expected_edges": 4006,
+  "actual_edges": 4006,
+  "mismatches": [],
+  "duplicate_edge_count": 0,
+  "self_loops": 0,
+  "claim": "Input projection correctness only; not real-world accuracy"
+}

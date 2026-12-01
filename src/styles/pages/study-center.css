@@ -1,32 +1,130 @@
 /* Study Center listing + unit profile styles */
 
+/* ── Listing: search and card layout ── */
+.sc-listing-page .search-bar-wrap {
+  padding-top: 1rem;
+  padding-bottom: 0;
+}
+
+.sc-listing-page .search-bar {
+  gap: 0.75rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sc-listing-page .search-bar__field {
+  background: #f1f3f5;
+  border-radius: 0.625rem;
+}
+
+.sc-listing-page .search-bar__button {
+  border-radius: 0.625rem;
+  padding-inline: 1.75rem;
+}
+
+.sc-listing-page .page-body {
+  padding-top: 1.25rem;
+}
+
+.sc-faculty-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sc-faculty-filters__label {
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.sc-faculty-filter {
+  border: 1px solid #dce1e8;
+  border-radius: 9999px;
+  background: #fff;
+  color: #4b5563;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.375rem 0.75rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sc-faculty-filter:hover,
+.sc-faculty-filter--active {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: #fff;
+}
+
+.sc-card__faculty {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 /* ── Listing: masonry card grid ── */
 .sc-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 1rem;
   margin-bottom: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(6.5rem, auto);
+    align-items: stretch;
+  }
+
   .sc-card--featured { grid-row: span 2; }
 }
 
 .sc-card {
   background: #fff;
-  border: 1px solid #f3f4f6;
-  border-radius: 1rem;
+  border: 1px solid #edf0f4;
+  border-radius: 0.875rem;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  padding: 1.5rem;
+  padding: 1.125rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
   transition: box-shadow 0.2s ease;
 }
 
 .sc-card:hover {
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.sc-card--compact {
+  gap: 0.5rem;
+  padding: 0.875rem;
+}
+
+.sc-card--compact .sc-card__title {
+  font-size: 0.875rem;
+}
+
+.sc-card--compact .sc-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sc-card--compact .sc-card__title a:hover {
+  text-decoration: underline;
+}
+
+.sc-card--compact .sc-contact {
+  padding: 0.5rem 0.625rem;
+  gap: 0.25rem;
+}
+
+.sc-card--compact .sc-contact__row {
+  font-size: 0.625rem;
 }
 
 .sc-badge {
@@ -50,16 +148,16 @@
 .sc-card__title {
   color: var(--color-navy);
   font-weight: 800;
-  font-size: 1.25rem;
-  line-height: 1.35;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .sc-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background: #f1f3f5;
-  border-radius: 0.75rem;
-  padding: 1rem 0;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0;
   text-align: center;
 }
 
@@ -70,35 +168,42 @@
 .sc-stat__value {
   color: #2563eb;
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 
 .sc-stat__label {
   color: #6b7280;
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   margin-top: 0.125rem;
 }
 
 .sc-contact {
   background: #f1f3f5;
-  border-radius: 0.75rem;
-  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.75rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.375rem;
 }
 
 .sc-contact__row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   min-width: 0;
 }
 
+.sc-contact__row a {
+  min-width: 0;
+  text-decoration: none;
+}
+
+.sc-contact__row a:hover { text-decoration: underline; }
+
 .sc-contact__row svg {
-  width: 1rem;
-  height: 1rem;
+  width: 0.875rem;
+  height: 0.875rem;
   color: #2563eb;
   flex-shrink: 0;
 }
@@ -123,19 +228,27 @@
   margin-bottom: 0.625rem;
 }
 
+.sc-members {
+  min-width: 0;
+}
+
 .sc-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.375rem;
 }
 
 .sc-chip {
   background: #e9ecef;
   color: #374151;
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   font-weight: 600;
-  padding: 0.375rem 0.875rem;
+  padding: 0.3rem 0.625rem;
   border-radius: 9999px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sc-chip--more {
@@ -151,9 +264,9 @@
   background: var(--color-navy);
   color: #fff;
   font-weight: 600;
-  font-size: 0.875rem;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.375rem;
   margin-top: auto;
   transition: background-color 0.15s ease;
 }
@@ -264,10 +377,10 @@
 /* ── Profile: header card ── */
 .scp-header {
   background: #fff;
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  padding: 1.125rem;
+  margin: 1.25rem 0 1rem;
 }
 
 .scp-header__row {
@@ -285,8 +398,8 @@
 }
 
 .scp-header__icon {
-  width: 4rem;
-  height: 4rem;
+  width: 3rem;
+  height: 3rem;
   border-radius: 0.75rem;
   background: #f3e8ff;
   color: #9333ea;
@@ -296,12 +409,12 @@
   flex-shrink: 0;
 }
 
-.scp-header__icon svg { width: 2rem; height: 2rem; }
+.scp-header__icon svg { width: 1.5rem; height: 1.5rem; }
 
 .scp-header__title {
   color: #111827;
   font-weight: 800;
-  font-size: 1.75rem;
+  font-size: 1.375rem;
   line-height: 1.2;
 }
 
@@ -323,6 +436,7 @@
   padding: 0.625rem 1.25rem;
   border-radius: 0.5rem;
   transition: background-color 0.15s ease;
+  text-decoration: none;
 }
 
 .scp-contact-btn:hover { background: var(--color-navy-dark); }
@@ -330,21 +444,21 @@
 .scp-contact-btn svg { width: 1rem; height: 1rem; }
 
 .scp-header__bar {
-  margin-top: 1.5rem;
+  margin-top: 0.75rem;
   background: #f1f3f5;
-  border-radius: 0.75rem;
-  padding: 1rem 1.25rem;
+  border-radius: 0.625rem;
+  padding: 0.625rem 0.75rem;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .scp-bar-item {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.6875rem;
 }
 
 .scp-bar-item svg { width: 1rem; height: 1rem; color: #2563eb; flex-shrink: 0; }
@@ -354,6 +468,10 @@
 .scp-bar-link { color: #2563eb; }
 
 .scp-bar-text { color: #111827; font-weight: 500; }
+
+.scp-header > p {
+  margin-top: 0.5rem;
+}
 
 /* ── Profile: stat cards with trend charts ── */
 .scp-stats {
@@ -369,7 +487,7 @@
 
 .scp-stat {
   border-radius: 1rem;
-  padding: 1.5rem;
+  padding: 1.125rem;
 }
 
 .scp-stat--pubs     { background: #eff6ff; }
@@ -388,14 +506,14 @@
 .scp-stat__value {
   color: #111827;
   font-weight: 800;
-  font-size: 2rem;
-  margin: 0.25rem 0 0.75rem;
+  font-size: 1.625rem;
+  margin: 0.125rem 0 0.5rem;
 }
 
 .scp-stat__chart svg {
   display: block;
   width: 100%;
-  height: 5rem;
+  height: 3rem;
 }
 
 .scp-stat__years {
@@ -403,8 +521,11 @@
   justify-content: space-between;
   color: #6b7280;
   font-size: 0.8125rem;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
+
+.scp-stat--pubs .scp-stat__chart { color: #93c5fd; }
+.scp-stat--projects .scp-stat__chart { color: #6ee7b7; }
 
 /* ── Profile: SDG alignment ── */
 .scp-sdg {
@@ -421,16 +542,21 @@
   gap: 0.5rem;
   color: #111827;
   font-weight: 700;
-  font-size: 1.125rem;
-  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  margin-bottom: 0.75rem;
 }
 
-.scp-sdg__header svg { width: 1.25rem; height: 1.25rem; color: #2563eb; }
+.scp-sdg__header svg { width: 1.125rem; height: 1.125rem; color: #2563eb; }
+
+.scp-sdg__header span {
+  color: #2563eb;
+  font-size: 1.125rem;
+}
 
 .scp-sdg__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.875rem;
+  gap: 0.5rem;
 }
 
 @media (min-width: 768px) {
@@ -441,7 +567,16 @@
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.scp-empty {
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.scp-topics-section {
+  margin-bottom: 1.75rem;
 }
 
 /* ── Profile: section headers ── */
@@ -460,15 +595,20 @@
   gap: 0.5rem;
   color: #111827;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1rem;
 }
 
-.scp-section-title svg { width: 1.25rem; height: 1.25rem; color: #2563eb; }
+.scp-section-title svg { width: 1.125rem; height: 1.125rem; color: #2563eb; }
+
+.scp-section-title span {
+  color: #2563eb;
+  font-size: 1.125rem;
+}
 
 .scp-link {
   color: #2563eb;
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
 }
 
 .scp-link:hover { text-decoration: underline; }
@@ -477,8 +617,8 @@
 .scp-topics {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
@@ -486,24 +626,23 @@
 }
 
 .scp-topic {
-  background: #fff;
-  border: 1px solid #f3f4f6;
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  padding: 1.25rem;
+  background: #f1f3f5;
+  border: 1px solid #edf0f4;
+  border-radius: 0.625rem;
+  padding: 0.875rem;
 }
 
 .scp-topic__title {
   color: #111827;
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   margin-bottom: 0.5rem;
 }
 
 .scp-topic__desc {
   color: #6b7280;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 

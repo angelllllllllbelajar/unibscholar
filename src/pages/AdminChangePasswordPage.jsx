@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAdminAuth } from "../context/adminAuthContext";
+import { adminApi } from "../utils/adminApi";
 import "../styles/pages/admin-change-password.css";
 
 const LockIcon = () => (
@@ -58,19 +60,22 @@ const ExtIcon = () => (
 );
 
 export default function AdminChangePasswordPage() {
-  const [current, setCurrent] = useState("unibSecure2025#");
+  const { isOperator, token } = useAdminAuth();
+  const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [confirm, setConfirm] = useState("");
   const [visible, setVisible] = useState({ current: false, next: false, confirm: false });
   const [attempted, setAttempted] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [serverError, setServerError] = useState("");
 
   const rules = [
     { label: "At least 8 characters", ok: next.length >= 8 },
     { label: "At least one number", ok: /[0-9]/.test(next) },
     { label: "At least one symbol", ok: /[^A-Za-z0-9]/.test(next) },
   ];
-  const rulesOk = rules.every((r) => r.ok);
+  const rulesOk = rules.every((r) => r.ok) && next.length <= 128;
   const confirmOk = confirm.length > 0 && confirm === next;
 
   const errors = {
@@ -82,19 +87,31 @@ export default function AdminChangePasswordPage() {
 
   const toggleVisible = (key) => setVisible((v) => ({ ...v, [key]: !v[key] }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formOk) {
+    setServerError("");
+    setSuccess(false);
+    if (!formOk || saving) {
       setAttempted(true);
-      setSuccess(false);
       return;
     }
-    setAttempted(false);
-    setSuccess(true);
-    setCurrent("");
-    setNext("");
-    setConfirm("");
-    setVisible({ current: false, next: false, confirm: false });
+    setSaving(true);
+    try {
+      await adminApi("/auth/change-password", {
+        method: "POST",
+        body: JSON.stringify({ currentPassword: current, newPassword: next }),
+      }, token);
+      setAttempted(false);
+      setSuccess(true);
+      setCurrent("");
+      setNext("");
+      setConfirm("");
+      setVisible({ current: false, next: false, confirm: false });
+    } catch (error) {
+      setServerError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setSaving(false);
+    }
   };
 
   const eyeButton = (key, label) => (
@@ -115,7 +132,9 @@ export default function AdminChangePasswordPage() {
             <span className="cp-brandtext__name">BENGKULU</span>
           </span>
         </div>
-        <span className="cp-topbar__title">ScholarCore Admin</span>
+        <span className="cp-topbar__title">
+          {isOperator ? "ScholarCore Operator" : "ScholarCore Admin"}
+        </span>
       </div>
 
       {/* Centered change password card */}
@@ -137,22 +156,30 @@ export default function AdminChangePasswordPage() {
 
           <h1 className="cp-card__title">Change Password</h1>
           <p className="cp-card__sub">
-            Update your administrator password. Choose a strong password you
-            haven't used on this account before.
+            Update your {isOperator ? "operator" : "administrator"} account password.
+            Choose a strong password that meets the requirements below.
           </p>
 
           {success && (
             <div className="cp-success" role="status">
               <SuccessIcon />
-              Password updated successfully. You can return to Researchers.
+              Password updated successfully. You can return to your dashboard.
             </div>
+          )}
+
+          {serverError && (
+            <p className="cp-error cp-server-error" role="alert">
+              {serverError}
+            </p>
           )}
 
           <form onSubmit={handleSubmit} noValidate>
             <div className="cp-field">
               <div className="cp-field__labelrow">
                 <label htmlFor="cp-current" className="cp-field__label">Current Password</label>
-                <span className="cp-field__hint">Staff account</span>
+                <span className="cp-field__hint">
+                  {isOperator ? "Operator account" : "Admin account"}
+                </span>
               </div>
               <div className={`cp-input ${attempted && errors.current ? "cp-input--error" : ""}`}>
                 <LockIcon />
@@ -160,7 +187,12 @@ export default function AdminChangePasswordPage() {
                   id="cp-current"
                   type={visible.current ? "text" : "password"}
                   value={current}
-                  onChange={(e) => setCurrent(e.target.value)}
+                  maxLength={1024}
+                  onChange={(e) => {
+                    setCurrent(e.target.value);
+                    setServerError("");
+                    setSuccess(false);
+                  }}
                   autoComplete="current-password"
                 />
                 {eyeButton("current", "Toggle current password visibility")}
@@ -171,7 +203,7 @@ export default function AdminChangePasswordPage() {
             <div className="cp-field">
               <div className="cp-field__labelrow">
                 <label htmlFor="cp-next" className="cp-field__label">New Password</label>
-                <span className="cp-field__hint">Min. 8 characters</span>
+                <span className="cp-field__hint">8-128 characters</span>
               </div>
               <div className={`cp-input ${attempted && errors.next ? "cp-input--error" : ""}`}>
                 <KeyIcon />
@@ -179,7 +211,12 @@ export default function AdminChangePasswordPage() {
                   id="cp-next"
                   type={visible.next ? "text" : "password"}
                   value={next}
-                  onChange={(e) => setNext(e.target.value)}
+                  maxLength={128}
+                  onChange={(e) => {
+                    setNext(e.target.value);
+                    setServerError("");
+                    setSuccess(false);
+                  }}
                   autoComplete="new-password"
                 />
                 {eyeButton("next", "Toggle new password visibility")}
@@ -213,7 +250,12 @@ export default function AdminChangePasswordPage() {
                   id="cp-confirm"
                   type={visible.confirm ? "text" : "password"}
                   value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
+                  maxLength={128}
+                  onChange={(e) => {
+                    setConfirm(e.target.value);
+                    setServerError("");
+                    setSuccess(false);
+                  }}
                   autoComplete="new-password"
                 />
                 {eyeButton("confirm", "Toggle confirmation password visibility")}
@@ -222,9 +264,9 @@ export default function AdminChangePasswordPage() {
             </div>
 
             <div className="cp-row">
-              <Link to="/admin/researchers" className="cp-back">
+              <Link to={isOperator ? "/operator" : "/admin"} className="cp-back">
                 <BackIcon />
-                Back to Researchers
+                Back to Dashboard
               </Link>
               <span className="cp-ssl">
                 <ShieldIcon />
@@ -232,9 +274,9 @@ export default function AdminChangePasswordPage() {
               </span>
             </div>
 
-            <button type="submit" className="cp-submit">
+            <button type="submit" className="cp-submit" disabled={saving} aria-busy={saving}>
               <KeyIcon />
-              Update Password
+              {saving ? "Updating..." : "Update Password"}
             </button>
           </form>
 

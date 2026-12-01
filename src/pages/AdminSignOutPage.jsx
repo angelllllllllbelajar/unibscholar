@@ -1,4 +1,4 @@
-import React, { startTransition } from "react";
+import React, { startTransition, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAdminAuth } from "../context/adminAuthContext";
 import "../styles/pages/admin-sign-out.css";
@@ -39,16 +39,22 @@ const ExtIcon = () => (
 );
 
 export default function AdminSignOutPage() {
-  const { logout, user } = useAdminAuth();
+  const { logout, user, isOperator } = useAdminAuth();
   const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleConfirm = () => {
-    // Batch both updates in one transition so RequireAdmin never renders
-    // its login redirect between the logout and the navigation.
-    startTransition(() => {
-      logout();
-      navigate("/");
-    });
+  const handleConfirm = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      await logout();
+      startTransition(() => navigate("/"));
+    } catch (logoutError) {
+      setError(logoutError instanceof Error ? logoutError.message : String(logoutError));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const initials = user ? initialsOf(user.name) : "";
@@ -108,14 +114,20 @@ export default function AdminSignOutPage() {
             </div>
           </div>
 
-          <button type="button" className="so-confirm" onClick={handleConfirm}>
+          {error && <p className="so-help" role="alert">Sign out failed: {error}</p>}
+
+          <button type="button" className="so-confirm" disabled={busy} onClick={handleConfirm}>
             <SignOutIcon />
-            Confirm &amp; Log Out
+            {busy ? "Signing Out…" : "Confirm & Log Out"}
           </button>
 
-          <button type="button" className="so-cancel" onClick={() => navigate("/admin/researchers")}>
+          <button
+            type="button"
+            className="so-cancel"
+            onClick={() => navigate(isOperator ? "/operator/researchers" : "/admin")}
+          >
             <BackIcon />
-            Cancel &amp; Return to Researchers
+            Cancel &amp; Return to Dashboard
           </button>
 
           <div className="so-divider" />

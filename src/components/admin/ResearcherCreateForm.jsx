@@ -46,7 +46,7 @@ const XIcon = () => (
   </svg>
 );
 
-function SelectField({ label, required, options, placeholder }) {
+function SelectField({ label, name, required, options, placeholder }) {
   return (
     <div className="ar-field">
       <label className="ar-field__label">
@@ -54,7 +54,7 @@ function SelectField({ label, required, options, placeholder }) {
         {required && <span className="ar-req"> *</span>}
       </label>
       <div className="ar-selectwrap">
-        <select className="ar-input ar-select" defaultValue="">
+        <select className="ar-input ar-select" name={name} defaultValue="" required={required}>
           <option value="">{placeholder}</option>
           {options.map(o => <option key={o} value={o}>{o}</option>)}
         </select>
@@ -92,14 +92,16 @@ function ProfileCard() {
             </label>
             <input
               type="text"
+              name={f.key}
               placeholder={f.placeholder}
               className={`ar-input ${f.mono ? "ar-input--mono" : ""}`}
+              required={f.required}
             />
           </div>
         ))}
 
-        <SelectField label="Academic Title / Rank" required options={rankOptions} placeholder="Select rank..." />
-        <SelectField label="Faculty" required options={facultyOptions} placeholder="Select faculty..." />
+        <SelectField label="Academic Title / Rank" name="rank" required options={rankOptions} placeholder="Select rank..." />
+        <SelectField label="Faculty" name="faculty" required options={facultyOptions} placeholder="Select faculty..." />
 
         <hr className="ar-divider" />
 
@@ -108,7 +110,12 @@ function ProfileCard() {
         {createExternalIds.map(f => (
           <div key={f.key} className="ar-field">
             <label className="ar-field__label">{f.label}</label>
-            <input type="text" placeholder={f.placeholder} className="ar-input ar-input--mono" />
+            <input
+              type="text"
+              name={f.key}
+              placeholder={f.placeholder}
+              className="ar-input ar-input--mono"
+            />
           </div>
         ))}
       </div>
@@ -135,6 +142,7 @@ function TopicsCard() {
       </header>
 
       <div className="ar-card__body">
+        <input type="hidden" name="topics" value={topics.join(", ")} readOnly />
         {topics.length === 0 ? (
           <p className="ar-empty">No research topics added yet.</p>
         ) : (
@@ -197,6 +205,7 @@ function SdgCard() {
       </header>
 
       <div className="ar-card__body">
+        <input type="hidden" name="sdgs" value={sdgs.map((goal) => goal.num).join(", ")} readOnly />
         {sdgs.length === 0 ? (
           <p className="ar-empty">No SDG goals mapped yet.</p>
         ) : (

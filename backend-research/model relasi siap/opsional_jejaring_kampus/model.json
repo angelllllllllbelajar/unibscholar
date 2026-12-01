@@ -1,0 +1,642 @@
+{
+  "schema_version": "1.0",
+  "dataset_label": "Jejaring institusi — subset 6 artikel bersumber",
+  "is_demo": false,
+  "tables": {
+    "institutions": [
+      {
+        "institution_id": "alfatah",
+        "name": "Sekolah Tinggi Kesehatan Al-Fatah Bengkulu"
+      },
+      {
+        "institution_id": "cendana",
+        "name": "Politeknik Cendana"
+      },
+      {
+        "institution_id": "mercubuana",
+        "name": "Universitas Mercu Buana"
+      },
+      {
+        "institution_id": "unhas",
+        "name": "Universitas Hasanuddin"
+      },
+      {
+        "institution_id": "unib",
+        "name": "Universitas Bengkulu"
+      },
+      {
+        "institution_id": "unisma",
+        "name": "Universitas Islam Malang"
+      },
+      {
+        "institution_id": "unpad",
+        "name": "Universitas Padjadjaran"
+      },
+      {
+        "institution_id": "untirta",
+        "name": "Universitas Sultan Ageng Tirtayasa"
+      }
+    ],
+    "authors": [
+      {
+        "author_id": "byline-occurrence:de3683df2af177d88bed0443",
+        "name": "Aina Fatkhil Haque",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "source_byline_position": 1,
+        "source_url": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf"
+      },
+      {
+        "author_id": "byline-occurrence:718e479ab92e875b688c80db",
+        "name": "Betna Dewi",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "source_byline_position": 2,
+        "source_url": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf"
+      },
+      {
+        "author_id": "byline-occurrence:6b5d2af054b282168e22fd5d",
+        "name": "Cindy Clara",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "source_byline_position": 3,
+        "source_url": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf"
+      },
+      {
+        "author_id": "byline-occurrence:4eaa1f2cd12d7067e654deed",
+        "name": "Arwin",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "source_byline_position": 1,
+        "source_url": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/"
+      },
+      {
+        "author_id": "byline-occurrence:b7e25ad8765eb7b0e0545cee",
+        "name": "Yuliana",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "source_byline_position": 2,
+        "source_url": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/"
+      },
+      {
+        "author_id": "byline-occurrence:ad0fe15098cbe5854f3cbe47",
+        "name": "Weny",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "source_byline_position": 3,
+        "source_url": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/"
+      },
+      {
+        "author_id": "byline-occurrence:38af0e98cc1b81d2dcca89b7",
+        "name": "Mas Agus Firmansyah",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "source_byline_position": 1,
+        "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681"
+      },
+      {
+        "author_id": "byline-occurrence:4121cf13d8ee1fd9fb884d65",
+        "name": "Dedy Mulyana",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "source_byline_position": 2,
+        "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681"
+      },
+      {
+        "author_id": "byline-occurrence:0f0ded6b25ba2e4bce14888d",
+        "name": "Siti Karlinah",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "source_byline_position": 3,
+        "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681"
+      },
+      {
+        "author_id": "byline-occurrence:f17ba0c2fbe5ab804aa00a99",
+        "name": "Suwandi Sumartias",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "source_byline_position": 4,
+        "source_url": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681"
+      },
+      {
+        "author_id": "byline-occurrence:c8c2f687b6bc946409f716f9",
+        "name": "Indarwati",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "source_byline_position": 1,
+        "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL"
+      },
+      {
+        "author_id": "byline-occurrence:804a5b9e94d7a2f974224f7d",
+        "name": "Nurhayati",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "source_byline_position": 2,
+        "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL"
+      },
+      {
+        "author_id": "byline-occurrence:b05bb583a7a4cf0f36306b0e",
+        "name": "Lukman",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "source_byline_position": 3,
+        "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL"
+      },
+      {
+        "author_id": "byline-occurrence:66f0654a9685803a1a745d49",
+        "name": "Harlina Sahib",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "source_byline_position": 4,
+        "source_url": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL"
+      },
+      {
+        "author_id": "byline-occurrence:39e951a7dfb4c8ec091a042d",
+        "name": "Y. Suhartini",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "source_byline_position": 1,
+        "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant"
+      },
+      {
+        "author_id": "byline-occurrence:dac44935a6642d0144fa9a3d",
+        "name": "A. Indriani",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "source_byline_position": 2,
+        "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant"
+      },
+      {
+        "author_id": "byline-occurrence:a08da246bec46261d8f8048e",
+        "name": "Hendra",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "source_byline_position": 3,
+        "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant"
+      },
+      {
+        "author_id": "byline-occurrence:f3100c60a00ae556f8ca866e",
+        "name": "Rispandi",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "source_byline_position": 4,
+        "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant"
+      },
+      {
+        "author_id": "byline-occurrence:60eb6db9539a14ba206b7bc7",
+        "name": "Hernadewita",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "source_byline_position": 5,
+        "source_url": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant"
+      },
+      {
+        "author_id": "byline-occurrence:c84fb4b83a54bff48ec410e7",
+        "name": "Dhimas Enggal Prayoga",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "source_byline_position": 1,
+        "source_url": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611"
+      },
+      {
+        "author_id": "byline-occurrence:68e043e0d30e12adc68dfb77",
+        "name": "Jeni Susyanti",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "source_byline_position": 2,
+        "source_url": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611"
+      },
+      {
+        "author_id": "byline-occurrence:ece674465387f6d745625e9c",
+        "name": "Satria Putra Utama",
+        "sinta_id": "",
+        "faculty": "",
+        "department": "",
+        "identity_status": "unverified_author_label",
+        "identity_scope": "work_only",
+        "source_work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "source_byline_position": 3,
+        "source_url": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611"
+      }
+    ],
+    "works": [
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "title": "PADAT MINYAK ATSIRI JERUK KALAMANSI (Citrus microcarpa) TERHADAP BAKTERI Propionibacterium acnes",
+        "year": 2023,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "c8f44fa6d452672f2faacbf7",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Aina Fatkhil Haque; Betna Dewi; Cindy Clara",
+        "source_csv_record": "23871",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=1657&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "Jurnal Ilmiah Pharmacy 10 (2), 2023",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf",
+        "affiliation_evidence": "https://jurnal.stikesalfatah.ac.id/index.php/jiphar/article/download/508/pdf",
+        "evidence_locator": "Publisher PDF page 159, author and affiliation lines"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "title": "Upaya Peningkatan Penjualan Pada UMKM Liang Teh Gwek An Melalui Stategi Pemasaran",
+        "year": 2024,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "c5bb6f4d8ebb67aaf01df61f",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Arwin; Yuliana; Weny",
+        "source_csv_record": "54944",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=791&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "KHIDMAH: Jurnal Pengabdian Kepada Masyarakat 1 (2), 56-62, 2024",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/",
+        "affiliation_evidence": "https://ejournal.isnjbengkalis.ac.id/index.php/khidmah/article/download/2173/442/",
+        "evidence_locator": "Publisher byline / PDF author line"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "title": "Kontestasi Pesan Politik dalam Kampanye Pilpres 2014 di Twitter: Dari Kultwit Hingga Twitwar",
+        "year": 2018,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "7b027b7d86375dd7c65fee30",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Mas Agus Firmansyah; Dedy Mulyana; Siti Karlinah; Suwandi Sumartias",
+        "source_csv_record": "14376",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=3956&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "Jurnal Ilmu Komunikasi 16 (1), 42-53, 2018",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681",
+        "affiliation_evidence": "https://jurnal.upnyk.ac.id/index.php/komunikasi/article/view/2681",
+        "evidence_locator": "Publisher Authors section; 2018 issue"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "title": "The Language Attitude of Gantarang Community Towards Konjo Language: A Case Study in the Realm of Family and School",
+        "year": 2022,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "29ca9f47c3e0ce6ef57326ac",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Indarwati; Nurhayati; Lukman; Harlina Sahib",
+        "source_csv_record": "53415",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=1966&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "Journal of Advanced English Studies 5 (1), 31-36, 2022",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL",
+        "affiliation_evidence": "https://www.researchgate.net/publication/367597784_THE_LANGUAGE_ATTITUDE_OF_GANTARANG_COMMUNITY_TOWARDS_KONJO_LANGUAGE_A_CASE_STUDY_IN_THE_REALM_OF_FAMILY_AND_SCHOOL",
+        "evidence_locator": "Author-uploaded article full text, page 31; DOI 10.47354/jaes.v5i1.135"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "title": "Finite element method for stress analysis in the frame holder of generator translation and rotation motion on vertical direction mechanism for sea wave power plant",
+        "year": 2021,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "4f872e2792ea46e0d2f24912",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Y. Suhartini; A. Indriani; Hendra; Rispandi; Hernadewita",
+        "source_csv_record": "45154",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=2422&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "IOP Conference Series: Materials Science and Engineering 1034 (1), 012008, 2021",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant",
+        "affiliation_evidence": "https://www.researchgate.net/publication/350161414_Finite_element_method_for_stress_analysis_in_the_frame_holder_of_generator_translation_and_rotation_motion_on_vertical_direction_mechanism_for_sea_wave_power_plant",
+        "evidence_locator": "Author-uploaded IOP article, page 1; DOI 10.1088/1757-899X/1034/1/012008"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "title": "Pengaruh Kompetensi, Pengembangan Karir, Budaya Organisasi Dan Keadilan Organisasi Terhadap Kinerja Karyawan (PT Blue Ocean Heart Kantor Cabang Kediri)",
+        "year": 2024,
+        "kind": "publication",
+        "doi": "",
+        "source": "Google Scholar via SINTA",
+        "source_record_id": "ad7c616a4ea8ffe1915ce91e",
+        "topics": [],
+        "sdgs": [],
+        "raw_authors": "Dhimas Enggal Prayoga; Jeni Susyanti; Satria Putra Utama",
+        "source_csv_record": "47488",
+        "source_page": "https://sinta.kemdiktisaintek.go.id/affiliations/profile/402/?page=984&view=googlescholar",
+        "authors_truncated": "no",
+        "journal_raw": "E-JRM: Elektronik Jurnal Riset Manajemen 12 (02), 2024",
+        "collaboration_status": "unverified",
+        "authorship_evidence": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611",
+        "affiliation_evidence": "https://jim.unisma.ac.id/index.php/jrm/article/viewFile/23546/17611",
+        "evidence_locator": "Publisher PDF first-page byline via search index; direct fetch unavailable"
+      }
+    ],
+    "authorships": [
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:de3683df2af177d88bed0443"
+      },
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:718e479ab92e875b688c80db"
+      },
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:6b5d2af054b282168e22fd5d"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:4eaa1f2cd12d7067e654deed"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:b7e25ad8765eb7b0e0545cee"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:ad0fe15098cbe5854f3cbe47"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:38af0e98cc1b81d2dcca89b7"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:4121cf13d8ee1fd9fb884d65"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:0f0ded6b25ba2e4bce14888d"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:f17ba0c2fbe5ab804aa00a99"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:c8c2f687b6bc946409f716f9"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:804a5b9e94d7a2f974224f7d"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:b05bb583a7a4cf0f36306b0e"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:66f0654a9685803a1a745d49"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:39e951a7dfb4c8ec091a042d"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:dac44935a6642d0144fa9a3d"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:a08da246bec46261d8f8048e"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:f3100c60a00ae556f8ca866e"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:60eb6db9539a14ba206b7bc7"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:c84fb4b83a54bff48ec410e7"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:68e043e0d30e12adc68dfb77"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:ece674465387f6d745625e9c"
+      }
+    ],
+    "affiliations": [
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:de3683df2af177d88bed0443",
+        "institution_id": "alfatah"
+      },
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:718e479ab92e875b688c80db",
+        "institution_id": "alfatah"
+      },
+      {
+        "work_id": "gs-work:c8f44fa6d452672f2faacbf7",
+        "author_id": "byline-occurrence:6b5d2af054b282168e22fd5d",
+        "institution_id": "alfatah"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:4eaa1f2cd12d7067e654deed",
+        "institution_id": "cendana"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:b7e25ad8765eb7b0e0545cee",
+        "institution_id": "cendana"
+      },
+      {
+        "work_id": "gs-work:c5bb6f4d8ebb67aaf01df61f",
+        "author_id": "byline-occurrence:ad0fe15098cbe5854f3cbe47",
+        "institution_id": "cendana"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:38af0e98cc1b81d2dcca89b7",
+        "institution_id": "unib"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:4121cf13d8ee1fd9fb884d65",
+        "institution_id": "unpad"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:0f0ded6b25ba2e4bce14888d",
+        "institution_id": "unpad"
+      },
+      {
+        "work_id": "gs-work:7b027b7d86375dd7c65fee30",
+        "author_id": "byline-occurrence:f17ba0c2fbe5ab804aa00a99",
+        "institution_id": "unpad"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:c8c2f687b6bc946409f716f9",
+        "institution_id": "unhas"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:804a5b9e94d7a2f974224f7d",
+        "institution_id": "unhas"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:b05bb583a7a4cf0f36306b0e",
+        "institution_id": "unhas"
+      },
+      {
+        "work_id": "gs-work:29ca9f47c3e0ce6ef57326ac",
+        "author_id": "byline-occurrence:66f0654a9685803a1a745d49",
+        "institution_id": "unhas"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:39e951a7dfb4c8ec091a042d",
+        "institution_id": "unib"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:dac44935a6642d0144fa9a3d",
+        "institution_id": "unib"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:a08da246bec46261d8f8048e",
+        "institution_id": "untirta"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:f3100c60a00ae556f8ca866e",
+        "institution_id": "unib"
+      },
+      {
+        "work_id": "gs-work:4f872e2792ea46e0d2f24912",
+        "author_id": "byline-occurrence:60eb6db9539a14ba206b7bc7",
+        "institution_id": "mercubuana"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:c84fb4b83a54bff48ec410e7",
+        "institution_id": "unisma"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:68e043e0d30e12adc68dfb77",
+        "institution_id": "unisma"
+      },
+      {
+        "work_id": "gs-work:ad7c616a4ea8ffe1915ce91e",
+        "author_id": "byline-occurrence:ece674465387f6d745625e9c",
+        "institution_id": "unisma"
+      }
+    ]
+  },
+  "metadata": {
+    "provisional": true,
+    "accuracy": null,
+    "human_verified": false,
+    "default_level": "institution",
+    "default_institution_id": "unib",
+    "sample_rows": 6,
+    "identity_scope": "within_work_only",
+    "notice": "Subset 6 artikel dengan afiliasi yang diperiksa AI; belum disahkan manusia. Bukan jaringan lengkap UNIB. Afiliasi berlaku pada artikel, bukan pekerjaan saat ini.",
+    "accuracy_status": "not_evaluated"
+  }
+}

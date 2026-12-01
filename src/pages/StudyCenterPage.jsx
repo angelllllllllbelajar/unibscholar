@@ -1,13 +1,17 @@
 import React, { useState } from "react";
 import SearchBar from "../components/shared/SearchBar";
 import UnitCard from "../components/studycenter/UnitCard";
-import {
-  SC_SHOWN,
-  SC_TOTAL,
-  SC_PAGES,
-  units,
-} from "../data/studyCenterData";
+import { units as studyCenterUnits } from "../data/studyCenterData";
 import "../styles/pages/study-center.css";
+
+const PAGE_SIZE = 7;
+const FACULTIES = [
+  { code: "FEB", label: "FEB" },
+  { code: "FAPERTA", label: "FAPERTA" },
+  { code: "FT", label: "FT" },
+  { code: "FH", label: "FH" },
+];
+const FACULTY_FILTERS = [{ code: "All", label: "Semua" }, ...FACULTIES];
 
 const ChevronLeft = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,30 +28,84 @@ const ChevronRight = () => (
 export default function StudyCenterPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [facultyFilter, setFacultyFilter] = useState("All");
+  const units = studyCenterUnits.map((center) => {
+    const facultyCode = center.facultyFull?.match(/\(([^)]+)\)$/)?.[1] || "";
+    return {
+      ...center,
+      facultyCode,
+      members: center.memberChips || [],
+      stats: center.stats || {
+        members: center.memberChips?.length || 0,
+        publications: Number(center.pubs) || 0,
+        projects: Number(center.projects) || 0,
+      },
+    };
+  }).filter((center) => FACULTIES.some((faculty) => faculty.code === center.facultyCode));
 
-  const visibleUnits = units.slice(0, SC_SHOWN);
+  const filteredUnits = units.filter((unit) =>
+    (facultyFilter === "All" || unit.facultyCode === facultyFilter) &&
+    [unit.title, unit.facultyFull, unit.kepala]
+      .some((value) => value.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+  );
+  const totalPages = Math.max(1, Math.ceil(filteredUnits.length / PAGE_SIZE));
+  const visibleUnits = filteredUnits.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const firstItem = filteredUnits.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const lastItem = Math.min(currentPage * PAGE_SIZE, filteredUnits.length);
+  const facultyCount = (code) => code === "All"
+    ? units.length
+    : units.filter((unit) => unit.facultyCode === code).length;
 
   return (
-    <div className="page-root">
-      <SearchBar value={searchQuery} onChange={setSearchQuery} placeholder="Search study center..." />
+    <div className="page-root sc-listing-page">
+      <SearchBar
+        value={searchQuery}
+        onChange={(value) => { setSearchQuery(value); setCurrentPage(1); }}
+        placeholder="Search study center..."
+      />
 
       <div className="page-container page-body">
         <div className="page-main">
-          <div className="sc-grid">
-            {visibleUnits.map((u) => (
-              <UnitCard key={u.id} unit={u} />
+          <div className="sc-faculty-filters" role="group" aria-label="Filter by faculty">
+            <span className="sc-faculty-filters__label">Fakultas:</span>
+            {FACULTY_FILTERS.map((faculty) => (
+              <button
+                type="button"
+                key={faculty.code}
+                className={`sc-faculty-filter${facultyFilter === faculty.code ? " sc-faculty-filter--active" : ""}`}
+                aria-pressed={facultyFilter === faculty.code}
+                onClick={() => { setFacultyFilter(faculty.code); setCurrentPage(1); }}
+              >
+                {faculty.label} <span>({facultyCount(faculty.code)})</span>
+              </button>
             ))}
           </div>
+          {visibleUnits.length === 0 && (
+            <p className="py-12 text-center text-gray-500">
+              {searchQuery
+                ? "Tidak ada pusat studi yang cocok dengan pencarian."
+                : facultyFilter !== "All"
+                  ? `Belum ada pusat studi terdata untuk fakultas ${facultyFilter}.`
+                  : "Belum ada data pusat studi."}
+            </p>
+          )}
+          {visibleUnits.length > 0 && (
+            <div className="sc-grid">
+              {visibleUnits.map((unit, index) => (
+                <UnitCard key={unit.id} unit={unit} featured={index === 0} />
+              ))}
+            </div>
+          )}
 
           <div className="sc-pagination">
             <p className="sc-pagination__info">
-              Showing <strong>1 - {SC_SHOWN}</strong> of <strong>{SC_TOTAL}</strong> study center
+              Showing <strong>{firstItem} - {lastItem}</strong> of <strong>{filteredUnits.length}</strong> study centers
             </p>
 
             <div className="sc-pagination__nav">
               <button
                 type="button"
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
                 disabled={currentPage === 1}
                 className="sc-page-btn"
               >
@@ -55,7 +113,7 @@ export default function StudyCenterPage() {
                 Previous
               </button>
 
-              {[1, 2].map((p) => (
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((p) => (
                 <button
                   type="button"
                   key={p}
@@ -68,8 +126,8 @@ export default function StudyCenterPage() {
 
               <button
                 type="button"
-                onClick={() => setCurrentPage((p) => Math.min(SC_PAGES, p + 1))}
-                disabled={currentPage === SC_PAGES}
+                onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                disabled={currentPage === totalPages}
                 className="sc-page-btn sc-page-btn--box"
               >
                 Next

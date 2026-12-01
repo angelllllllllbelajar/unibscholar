@@ -1,0 +1,9 @@
+{
+  "tests_run": 114,
+  "failures": 0,
+  "errors": 0,
+  "localhost_access_required": true,
+  "resource_warnings_present": true,
+  "new_tests": "Independent SQL audit catches wrong weight, wrong evidence, missing and duplicate edges",
+  "population_accuracy": null
+}

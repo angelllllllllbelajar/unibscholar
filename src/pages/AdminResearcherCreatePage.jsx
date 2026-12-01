@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import ResearcherCreateForm from "../components/admin/ResearcherCreateForm";
 import { useAdminAuth } from "../context/adminAuthContext";
+import { useAdminData } from "../context/adminDataContext";
 import "../styles/pages/admin-dashboard.css";
 import "../styles/pages/admin-researcher.css";
 
@@ -40,8 +41,23 @@ const SaveIcon = () => (
 
 export default function AdminResearcherCreatePage() {
   const navigate = useNavigate();
-  const { user } = useAdminAuth();
-  const goBack = () => navigate("/admin/researchers");
+  const { isOperator } = useAdminAuth();
+  const { submit } = useAdminData();
+  const [error, setError] = React.useState("");
+  const goBack = () => navigate(isOperator ? "/operator/researchers" : "/admin/researchers");
+
+  const handleCreate = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const payload = Object.fromEntries(formData.entries());
+    const label = String(payload.name || "").trim();
+    try {
+      await submit("researchers", "add", { payload, label });
+      goBack();
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  };
 
   return (
     <div className="ad-root">
@@ -84,7 +100,10 @@ export default function AdminResearcherCreatePage() {
               </button>
             </div>
 
-            <ResearcherCreateForm />
+            <form id="researcher-create-form" onSubmit={handleCreate}>
+              <ResearcherCreateForm />
+            </form>
+            {error && <p className="ar-rolenote" role="alert">{error}</p>}
 
             {/* Save bar */}
             <div className="ar-savebar">
@@ -94,7 +113,7 @@ export default function AdminResearcherCreatePage() {
               </p>
               <div className="ar-savebar__actions">
                 <button type="button" className="ar-cancel" onClick={goBack}>Cancel</button>
-                <button type="button" className="ar-saveall" onClick={goBack}>
+                <button type="submit" form="researcher-create-form" className="ar-saveall">
                   <SaveIcon />
                   Create Researcher
                 </button>

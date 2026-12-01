@@ -1,0 +1,17 @@
+{
+  "checked_works_in_full_model": 17,
+  "total_works": 1000,
+  "checked_fraction": 0.017,
+  "candidate_edges": 4006,
+  "edges_with_any_checked_work": 77,
+  "edges_with_all_works_checked": 69,
+  "strict_verified_edges": 0,
+  "unverified_labels": 2252,
+  "unverified_labels_reused_across_works": 436,
+  "edges_touching_reused_unverified_labels": 2585,
+  "population_accuracy": null,
+  "global_identity_accuracy": null,
+  "human_verified": false,
+  "model_sha256": "609736f5e43b4f14eba3576ec1cf20544f74dddbada56660ce3dd6d879f01b2f",
+  "source_scores_reproduced": true
+}

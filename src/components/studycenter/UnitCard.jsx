@@ -28,67 +28,88 @@ const ArrowIcon = () => (
 function ContactBox({ unit }) {
   return (
     <div className="sc-contact">
-      <div className="sc-contact__row">
-        <MailIcon />
-        <span className="sc-contact__mono sc-contact__email">{unit.email}</span>
-      </div>
-      <div className="sc-contact__row">
-        <ExtIcon />
-        <span className="sc-contact__mono sc-contact__link">{unit.url}</span>
-      </div>
-      <div className="sc-contact__row">
-        <PersonIcon />
-        <span className="sc-contact__text">Kepala: {unit.kepala}</span>
-      </div>
+      {unit.email && (
+        <div className="sc-contact__row">
+          <MailIcon />
+          <a className="sc-contact__mono sc-contact__email" href={`mailto:${unit.email}`}>
+            {unit.email}
+          </a>
+        </div>
+      )}
+      {unit.url && (
+        <div className="sc-contact__row">
+          <ExtIcon />
+          <a
+            className="sc-contact__mono sc-contact__link"
+            href={unit.url.toLowerCase().startsWith("http") ? unit.url : `https://${unit.url}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {unit.url}
+          </a>
+        </div>
+      )}
+      {unit.kepala && (
+        <div className="sc-contact__row">
+          <PersonIcon />
+          <span className="sc-contact__text">Kepala: {unit.kepala}</span>
+        </div>
+      )}
     </div>
   );
 }
 
-export default function UnitCard({ unit }) {
-  if (!unit.featured) {
-    return (
-      <Link to={`/study-center/${unit.id}`} className="sc-card">
-        <h3 className="sc-card__title">{unit.title}</h3>
-        <ContactBox unit={unit} />
-      </Link>
-    );
-  }
-
+export default function UnitCard({ unit, featured = false }) {
   return (
-    <div className="sc-card sc-card--featured">
-      <h3 className="sc-card__title">{unit.title}</h3>
+    <article className={`sc-card ${featured ? "sc-card--featured" : "sc-card--compact"}`}>
+      <h3 className="sc-card__title">
+        {featured
+          ? unit.title
+          : <Link to={`/study-center/${unit.id}`}>{unit.title}</Link>}
+      </h3>
+      <p className="sc-card__faculty">{unit.facultyFull}</p>
 
-      <div className="sc-stats">
-        <div className="sc-stat">
-          <p className="sc-stat__value">{unit.stats.members}</p>
-          <p className="sc-stat__label">Members</p>
+      {featured && (
+        <div className="sc-stats">
+          <div className="sc-stat">
+            <p className="sc-stat__value">{unit.stats.members}</p>
+            <p className="sc-stat__label">Members</p>
+          </div>
+          <div className="sc-stat">
+            <p className="sc-stat__value">{unit.stats.publications}</p>
+            <p className="sc-stat__label">Publications</p>
+          </div>
+          <div className="sc-stat">
+            <p className="sc-stat__value">{unit.stats.projects}</p>
+            <p className="sc-stat__label">Projects</p>
+          </div>
         </div>
-        <div className="sc-stat">
-          <p className="sc-stat__value">{unit.stats.publications}</p>
-          <p className="sc-stat__label">Publications</p>
-        </div>
-        <div className="sc-stat">
-          <p className="sc-stat__value">{unit.stats.projects}</p>
-          <p className="sc-stat__label">Projects</p>
-        </div>
-      </div>
+      )}
 
       <ContactBox unit={unit} />
 
-      <div>
-        <p className="sc-members-label">Members &amp; Principal Investigators:</p>
-        <div className="sc-chips">
-          {unit.memberChips.map((m) => (
-            <span key={m} className="sc-chip">{m}</span>
-          ))}
-          <span className="sc-chip sc-chip--more">+{unit.moreCount} more</span>
+      {featured && unit.members?.length > 0 && (
+        <div className="sc-members">
+          <p className="sc-members-label">Members &amp; Principal Investigators</p>
+          <div className="sc-chips">
+            {unit.members.slice(0, 5).map((name) => (
+              <span className="sc-chip" key={name}>{name}</span>
+            ))}
+            {(unit.moreCount || unit.members.length > 5) && (
+              <span className="sc-chip sc-chip--more">
+                +{unit.moreCount || unit.members.length - 5} more
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
-      <Link to={`/study-center/${unit.id}`} className="sc-cta">
-        View Unit Profile
-        <ArrowIcon />
-      </Link>
-    </div>
+      {featured && (
+        <Link to={`/study-center/${unit.id}`} className="sc-cta">
+          View Unit Profile
+          <ArrowIcon />
+        </Link>
+      )}
+    </article>
   );
 }

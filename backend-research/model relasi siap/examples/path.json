@@ -1,0 +1,75 @@
+{
+  "found": true,
+  "path": [
+    "gs-label:00196d16b00e9d895b3ceaf5",
+    "gs-label:5b469dc0f556beebb20a1000"
+  ],
+  "hops": 1,
+  "cost": 1.0,
+  "metadata": {
+    "provisional": true,
+    "identity_basis": "existing_author_labels_plus_work_scoped_occurrences",
+    "notice": "Koreksi byline berbukti sumber oleh AI; belum disahkan manusia. ID source-occurrence hanya berlaku per karya. Jangan gabungkan identitas berdasarkan nama saja.",
+    "sample_rows": 1100,
+    "sampling": "seeded_sample_unique_eligible_titles_excluding_prior_200",
+    "source_file": "E:\\Coding\\Data Sinta\\Data Scraping\\GOOGLE_SCHOLAR.csv",
+    "source_sha256": "4f1f3689a997b281ab280927b000a3756271d7c47e3d325ea7464487dc16ce96",
+    "accuracy": null,
+    "accuracy_status": "not_evaluated",
+    "institution_network_available": false,
+    "default_focal_id": "gs-label:f359213eb507af3dd1bfc5a6",
+    "seed": 20261029,
+    "source_corrections": {
+      "gs-work:8e10d585260002385e90a039": "732aa34b761f4c0ef6d4707388673fd6bf5fd800fc52ef50153df801f49ccc68",
+      "gs-work:0bd73143f9e12e1ad263e289": "9978f73b8945dbc55d7ad3fdd44051e375a34d2ced1664e5c5786e101f14ffc6",
+      "gs-work:046c6439c4f846ade6424dff": "4cc76a6961bc2f7db049562b0136f46d47f621306e31fe79eb02328086cc904d"
+    },
+    "global_identity_accuracy": null,
+    "supplemental_sources": [
+      {
+        "researcher_id": "1052",
+        "sinta_id": "6997673",
+        "scholar_id": "rNvaEfEAAAAJ",
+        "sinta_profile_url": "https://sinta.kemdiktisaintek.go.id/authors/profile/6997673",
+        "scholar_profile_url": "https://scholar.google.com/citations?user=rNvaEfEAAAAJ&hl=en",
+        "works_added": 5,
+        "checked_at": "2026-11-20",
+        "notice": "Profile bylines are sourced from the SINTA-linked Google Scholar profile; coauthor labels remain unverified."
+      }
+    ],
+    "portal_collaboration_import": {
+      "source": "UNIB Scholar publication_researchers foreign keys",
+      "imported_publications": 96,
+      "profile_mappings": 48,
+      "review_status": "pending records remain unverified",
+      "updated_at": "2026-11-20T07:48:37.862Z"
+    }
+  },
+  "eligibility": {
+    "scope": "candidate",
+    "eligible_works_before_filters": 1100,
+    "excluded_or_unverified_works": 0,
+    "total_works": 1100
+  },
+  "filters": {
+    "year_from": null,
+    "year_to": null,
+    "kind": null,
+    "topic": null,
+    "sdg": null,
+    "min_weight": 1,
+    "evidence_scope": "candidate"
+  },
+  "metric": "hops",
+  "edges": [
+    {
+      "source": "gs-label:00196d16b00e9d895b3ceaf5",
+      "target": "gs-label:5b469dc0f556beebb20a1000",
+      "weight": 1,
+      "distance": 1.0,
+      "work_ids": [
+        "gs-work:8b12ca64a12006c6ab4f1d94"
+      ]
+    }
+  ]
+}

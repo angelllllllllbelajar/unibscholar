@@ -38,14 +38,16 @@ export default function Pagination({
   onChange,
   unitLabel = "publications",
   totalResults: totalResultsProp,
+  compact = false,
 }) {
   const [openSide, setOpenSide] = useState(null); // null | "left" | "right"
   const [dotValue, setDotValue] = useState("");
 
   const pages = buildPages(current, total);
 
-  // Keep the displayed result count consistent with the (demo-capped) page count.
   const totalResults = totalResultsProp ?? perPage * total;
+  const firstResult = totalResults === 0 ? 0 : (current - 1) * perPage + 1;
+  const lastResult = Math.min(current * perPage, totalResults);
 
   const commitJump = () => {
     const n = parseInt(dotValue, 10);
@@ -57,11 +59,13 @@ export default function Pagination({
   let dotCount = 0;
 
   return (
-    <div className="pub-pagination">
-      <p className="pub-pagination__info">
-        Displaying 1 – {perPage} of {totalResults.toLocaleString()} {unitLabel} &nbsp;•&nbsp; Page {current} of{" "}
-        {total.toLocaleString()}
-      </p>
+    <div className={`pub-pagination${compact ? " pub-pagination--compact" : ""}`}>
+      {!compact && (
+        <p className="pub-pagination__info">
+          Displaying {firstResult} – {lastResult} of {totalResults.toLocaleString()} {unitLabel} &nbsp;•&nbsp; Page {current} of{" "}
+          {total.toLocaleString()}
+        </p>
+      )}
 
       <nav className="pub-pagination__nav">
         <button

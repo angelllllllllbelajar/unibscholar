@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import SearchBar from "../components/shared/SearchBar";
 import {
   FilterSidebar,
@@ -11,137 +12,329 @@ import ProjectTimeline from "../components/publications/ProjectTimeline";
 import Pagination from "../components/publications/Pagination";
 import ProjectCard from "../components/projects/ProjectCard";
 import ProjectModal from "../components/projects/ProjectModal";
-import {
-  projects,
-  studyCenters,
-  principalInvestigators,
-  projectTopics,
-  fundingSchemes,
-  projectSdgGoals,
-  SDG_INITIAL_COUNT,
-  PROJECTS_TOTAL,
-  PROJECTS_TOTAL_PAGES,
-  PROJECTS_PER_PAGE,
-  YEAR_MIN,
-  YEAR_MAX,
-} from "../data/projectsData";
-import "../styles/pages/publications.css"; // reuse same page shell styles
+import { PROJECTS_PER_PAGE, YEAR_MIN, YEAR_MAX } from "../data/projectsData";
+import "../styles/pages/publications.css";
+
+const API_URL = "http://localhost:3000";
+const FILTER_INITIAL_COUNT = 4;
+const SDG_GOALS = [
+  "GOAL 1: No Poverty",
+  "GOAL 2: Zero Hunger",
+  "GOAL 3: Good Health and Well-Being",
+  "GOAL 4: Quality Education",
+  "GOAL 5: Gender Equality",
+  "GOAL 6: Clean Water and Sanitation",
+  "GOAL 7: Affordable and Clean Energy",
+  "GOAL 8: Decent Work and Economic Growth",
+  "GOAL 9: Industry, Innovation and Infrastructure",
+  "GOAL 10: Reduced Inequalities",
+  "GOAL 11: Sustainable Cities and Communities",
+  "GOAL 12: Responsible Consumption and Production",
+  "GOAL 13: Climate Action",
+  "GOAL 14: Life Below Water",
+  "GOAL 15: Life on Land",
+  "GOAL 16: Peace, Justice and Strong Institutions",
+  "GOAL 17: Partnerships for the Goals",
+];
+
+function parseSdgNumbers(value) {
+  const values = Array.isArray(value) ? value : String(value || "").split(/[;,|]+/);
+  return [...new Set(values
+    .map((item) => Number(String(item).trim().replace(/^SDG\s*/i, "")))
+    .filter((number) => Number.isInteger(number) && number >= 1 && number <= 17))];
+}
+
+function parseKeywords(value) {
+  const values = Array.isArray(value) ? value : String(value || "").split(/[;,|\r\n]+/);
+  return [...new Set(values.map((item) => String(item).trim()).filter(Boolean))];
+}
+
+function mapProject(record) {
+  const contributors = String(record.members || "")
+    .split(/[;|\r\n]+/)
+    .map((name) => name.trim())
+    .filter((name) => name && name.toLowerCase() !== String(record.leader_name || "").trim().toLowerCase());
+
+  return {
+    id: record.id,
+    sourceId: record.source_id,
+    sourceType: record.source_type,
+    sourceLabel: record.source_label,
+    year: record.year,
+    title: record.title,
+    code: `Record #${record.source_id}`,
+    program: record.scheme || "",
+    abstract: record.summary || "",
+    leadPI: record.leader_name || "Not recorded",
+    contributors,
+    extraCount: Math.max(0, contributors.length - 2),
+    fundingSource: record.funding_source || "",
+    fundingAmount: record.funding_amount,
+    location: record.location || "",
+    detailUrl: record.detail_url || "",
+    sdgs: parseSdgNumbers(record.sdg_numbers),
+    keywords: parseKeywords(record.keywords),
+    topics: parseKeywords(record.topics),
+    similarityPercent: Number(record.similarity_percent) || 0,
+  };
+}
 
 export default function ProjectsPage() {
-  const [query,        setQuery]        = useState("");
-  const [page,         setPage]         = useState(1);
-  const [yearStart,    setYearStart]    = useState(YEAR_MIN);
-  const [yearEnd,      setYearEnd]      = useState(YEAR_MAX);
-  const [topicsSearch, setTopicsSearch] = useState("");
-  const [piSearch,     setPiSearch]     = useState("");
-  const [sdgExpanded,  setSdgExpanded]  = useState(false);
+  const [searchParams] = useSearchParams();
+  const researcherId = searchParams.get("researcherId") || "";
+  const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
+  const [page, setPage] = useState(1);
+  const [yearStart, setYearStart] = useState(YEAR_MIN);
+  const [yearEnd, setYearEnd] = useState(YEAR_MAX);
+  const [piSearch, setPiSearch] = useState("");
+  const [schemeSearch, setSchemeSearch] = useState("");
+  const [topicSearch, setTopicSearch] = useState("");
+  const [projects, setProjects] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [filters, setFilters] = useState({ sources: [], investigators: [], schemes: [], topics: [] });
   const [selectedProject, setSelectedProject] = useState(null);
-
-  const [checkedCenters, setCheckedCenters] = useState(() =>
-    Object.fromEntries(studyCenters.map((s) => [s.name, !!s.checked]))
-  );
-  const [checkedTopics,  setCheckedTopics]  = useState({});
-  const [checkedPis,     setCheckedPis]     = useState({});
-  const [checkedSchemes, setCheckedSchemes] = useState(() =>
-    Object.fromEntries(fundingSchemes.map((f) => [f.name, !!f.checked]))
-  );
+  const [expandedFilters, setExpandedFilters] = useState({});
+  const [checkedSources, setCheckedSources] = useState({});
+  const [checkedPis, setCheckedPis] = useState({});
+  const [checkedSchemes, setCheckedSchemes] = useState({});
+  const [checkedTopics, setCheckedTopics] = useState({});
   const [checkedSdgs, setCheckedSdgs] = useState({});
-
-  const [centerOpen,  setCenterOpen]  = useState(true);
-  const [piOpen,      setPiOpen]      = useState(true);
-  const [topicsOpen,  setTopicsOpen]  = useState(true);
+  const [sourceOpen, setSourceOpen] = useState(true);
+  const [piOpen, setPiOpen] = useState(true);
   const [schemesOpen, setSchemesOpen] = useState(true);
-  const [sdgOpen,     setSdgOpen]     = useState(true);
+  const [topicsOpen, setTopicsOpen] = useState(true);
+  const [sdgOpen, setSdgOpen] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [filtersError, setFiltersError] = useState("");
+  const [error, setError] = useState("");
+  const [similarProjects, setSimilarProjects] = useState([]);
+  const [similarProjectsLoading, setSimilarProjectsLoading] = useState(false);
+  const [similarProjectsError, setSimilarProjectsError] = useState("");
+  const selectedProjectId = selectedProject?.id;
 
-  const toggle = (setter, key) => setter((prev) => ({ ...prev, [key]: !prev[key] }));
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      const params = new URLSearchParams();
+      if (piSearch.trim()) params.set("investigatorSearch", piSearch.trim());
+      if (schemeSearch.trim()) params.set("schemeSearch", schemeSearch.trim());
+      const loadFilters = async () => {
+        try {
+          const response = await fetch(`${API_URL}/projects/filters?${params}`, { signal: controller.signal });
+          if (!response.ok) throw new Error(`Server mengembalikan status ${response.status}.`);
+          const result = await response.json();
+          if (!Array.isArray(result.sources) || !Array.isArray(result.investigators) ||
+              !Array.isArray(result.schemes) || !Array.isArray(result.topics)) {
+            throw new Error("Format filter proyek tidak valid.");
+          }
+          setFilters(result);
+          setFiltersError("");
+        } catch (fetchError) {
+          if (fetchError.name === "AbortError") return;
+          console.error("Gagal mengambil filter proyek:", fetchError);
+          setFiltersError("Filter proyek gagal dimuat.");
+        }
+      };
+
+      loadFilters();
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [piSearch, schemeSearch]);
+
+  const selectedSources = Object.keys(checkedSources).filter((value) => checkedSources[value]);
+  const selectedPis = Object.keys(checkedPis).filter((value) => checkedPis[value]);
+  const selectedSchemes = Object.keys(checkedSchemes).filter((value) => checkedSchemes[value]);
+  const selectedTopics = Object.keys(checkedTopics).filter((value) => checkedTopics[value]);
+  const selectedSdgs = Object.keys(checkedSdgs).filter((value) => checkedSdgs[value]);
+  const selectedFilterKey = JSON.stringify({
+    selectedSources,
+    selectedPis,
+    selectedSchemes,
+    selectedTopics,
+    selectedSdgs,
+  });
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const {
+      selectedSources: sourceFilters,
+      selectedPis: investigatorFilters,
+      selectedSchemes: schemeFilters,
+      selectedTopics: topicFilters,
+      selectedSdgs: sdgFilters,
+    } = JSON.parse(selectedFilterKey);
+    const timer = window.setTimeout(async () => {
+      const params = new URLSearchParams({
+        page: String(page),
+        limit: String(PROJECTS_PER_PAGE),
+        sortBy,
+      });
+      if (researcherId) params.set("researcherId", researcherId);
+      if (query.trim()) params.set("search", query.trim());
+      if (/^\d{4}$/.test(String(yearStart))) params.set("yearStart", String(yearStart));
+      if (/^\d{4}$/.test(String(yearEnd))) params.set("yearEnd", String(yearEnd));
+      sourceFilters.forEach((value) => params.append("type", value));
+      investigatorFilters.forEach((value) => params.append("leader", value));
+      schemeFilters.forEach((value) => params.append("scheme", value));
+      topicFilters.forEach((value) => params.append("topic", value));
+      sdgFilters.forEach((value) => params.append("sdg", value));
+
+      try {
+        const response = await fetch(`${API_URL}/projects?${params}`, { signal: controller.signal });
+        if (!response.ok) throw new Error(`Server mengembalikan status ${response.status}.`);
+        const result = await response.json();
+        if (!Array.isArray(result.data) || !result.pagination) {
+          throw new Error("Format daftar proyek tidak valid.");
+        }
+        setProjects(result.data.map(mapProject));
+        setTotal(Number(result.pagination.total) || 0);
+        setTotalPages(Math.max(1, Number(result.pagination.total_pages) || 1));
+        setError("");
+      } catch (fetchError) {
+        if (fetchError.name === "AbortError") return;
+        console.error("Gagal mengambil daftar proyek:", fetchError);
+        setProjects([]);
+        setTotal(0);
+        setTotalPages(1);
+        setError("Data proyek gagal dimuat. Pastikan backend dan database tersedia.");
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }, 200);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [page, query, sortBy, yearStart, yearEnd, selectedFilterKey, researcherId]);
+
+  const openProject = (project) => {
+    setSelectedProject(project);
+    setSimilarProjects([]);
+    setSimilarProjectsLoading(true);
+    setSimilarProjectsError("");
+  };
+
+  useEffect(() => {
+    if (!selectedProjectId) return undefined;
+
+    const controller = new AbortController();
+    const loadSimilarProjects = async () => {
+      try {
+        const response = await fetch(
+          `${API_URL}/projects/${encodeURIComponent(selectedProjectId)}/similar`,
+          { signal: controller.signal }
+        );
+        if (!response.ok) throw new Error(`Server mengembalikan status ${response.status}.`);
+        const result = await response.json();
+        if (!Array.isArray(result.data)) throw new Error("Format proyek serupa tidak valid.");
+        setSimilarProjects(result.data.map(mapProject));
+      } catch (fetchError) {
+        if (fetchError.name === "AbortError") return;
+        console.error("Gagal mengambil proyek serupa:", fetchError);
+        setSimilarProjectsError("Proyek serupa gagal dimuat.");
+      } finally {
+        if (!controller.signal.aborted) setSimilarProjectsLoading(false);
+      }
+    };
+
+    loadSimilarProjects();
+    return () => controller.abort();
+  }, [selectedProjectId]);
 
   const resetFilters = () => {
-    setCheckedCenters(Object.fromEntries(studyCenters.map((s) => [s.name, false])));
-    setCheckedTopics({});
+    const hasProjectFilters =
+      selectedSources.length > 0 ||
+      selectedPis.length > 0 ||
+      selectedSchemes.length > 0 ||
+      selectedTopics.length > 0 ||
+      selectedSdgs.length > 0 ||
+      query.trim() !== "" ||
+      yearStart !== YEAR_MIN ||
+      yearEnd !== YEAR_MAX ||
+      page !== 1;
+    if (hasProjectFilters) setLoading(true);
+    setCheckedSources({});
     setCheckedPis({});
-    setCheckedSchemes(Object.fromEntries(fundingSchemes.map((f) => [f.name, false])));
+    setCheckedSchemes({});
+    setCheckedTopics({});
     setCheckedSdgs({});
-    setTopicsSearch("");
     setPiSearch("");
+    setSchemeSearch("");
+    setTopicSearch("");
     setQuery("");
     setYearStart(YEAR_MIN);
     setYearEnd(YEAR_MAX);
-    setSdgExpanded(false);
+    setExpandedFilters({});
     setPage(1);
   };
 
-  // ── Live search + filter against dummy data ────────────────────────────────
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return projects.filter((proj) => {
-      // Text search: title, lead PI, contributors, code
-      if (q) {
-        const haystack = [
-          proj.title,
-          proj.leadPI,
-          proj.code,
-          ...proj.contributors,
-        ].join(" ").toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      // Study center / faculty filter
-      const anyCenter = Object.values(checkedCenters).some(Boolean);
-      if (anyCenter && !checkedCenters[proj.faculty]) return false;
+  const toggle = (setter, key) => {
+    setLoading(true);
+    setter((previous) => ({ ...previous, [key]: !previous[key] }));
+    setPage(1);
+  };
 
-      // Principal Investigator filter
-      const anyPi = Object.values(checkedPis).some(Boolean);
-      if (anyPi && !checkedPis[proj.leadPI]) return false;
+  const filteredPis = filters.investigators.filter((person) =>
+    person.name.toLowerCase().includes(piSearch.trim().toLowerCase())
+  );
+  const filteredSchemes = filters.schemes.filter((scheme) =>
+    scheme.name.toLowerCase().includes(schemeSearch.trim().toLowerCase())
+  );
+  const filteredTopics = filters.topics.filter((topic) =>
+    topic.name.toLowerCase().includes(topicSearch.trim().toLowerCase())
+  );
+  const visibleOptions = (options, key) =>
+    expandedFilters[key] ? options : options.slice(0, FILTER_INITIAL_COUNT);
+  const renderShowMore = (options, key) => options.length > FILTER_INITIAL_COUNT && (
+    <FilterLink
+      onClick={() => setExpandedFilters((expanded) => ({ ...expanded, [key]: !expanded[key] }))}
+    >
+      {expandedFilters[key] ? "Show Less" : "Show More"}
+    </FilterLink>
+  );
 
-      // Funding scheme filter
-      const anyScheme = Object.values(checkedSchemes).some(Boolean);
-      if (anyScheme && !checkedSchemes[proj.fundingScheme]) return false;
-
-      return true;
-    });
-  }, [query, checkedCenters, checkedPis, checkedSchemes]);
-
-  const visibleProjects = filtered.slice(0, PROJECTS_PER_PAGE);
-
-  const displayTotal = query ||
-    Object.values(checkedCenters).some(Boolean) ||
-    Object.values(checkedPis).some(Boolean) ||
-    Object.values(checkedSchemes).some(Boolean)
-    ? filtered.length
-    : PROJECTS_TOTAL;
-
-  const selectedCenterCount = Object.values(checkedCenters).filter(Boolean).length;
-
-  const visibleSdgs = sdgExpanded
-    ? projectSdgGoals
-    : projectSdgGoals.slice(0, SDG_INITIAL_COUNT);
+  const firstItem = total === 0 ? 0 : (page - 1) * PROJECTS_PER_PAGE + 1;
+  const lastItem = Math.min(page * PROJECTS_PER_PAGE, total);
+  const selectedSourceCount = selectedSources.length;
 
   return (
     <div className="page-root">
-      {/* Hero search bar — same component and style as Publications */}
       <SearchBar
         value={query}
-        onChange={(v) => { setQuery(v); setPage(1); }}
-        onSubmit={() => setPage(1)}
-        placeholder="Search projects by title, PI name, or code..."
+        onChange={(value) => { setLoading(true); setQuery(value); setPage(1); }}
+        onSubmit={() => { if (page !== 1) setLoading(true); setPage(1); }}
+        placeholder="Search projects by title, PI name, or scheme..."
       />
 
       <div className="page-container page-body">
-        {/* ── SIDEBAR — identical CSS classes to Publications ── */}
-        <FilterSidebar onReset={resetFilters}>
-          {/* Project Timeline — same component */}
+        <FilterSidebar sticky onReset={resetFilters}>
           <ProjectTimeline
             yearStart={yearStart}
             yearEnd={yearEnd}
-            setYearStart={setYearStart}
-            setYearEnd={setYearEnd}
+            setYearStart={(value) => {
+              if (value !== yearStart || page !== 1) setLoading(true);
+              setYearStart(value);
+              setPage(1);
+            }}
+            setYearEnd={(value) => {
+              if (value !== yearEnd || page !== 1) setLoading(true);
+              setYearEnd(value);
+              setPage(1);
+            }}
+            onApply={() => { if (page !== 1) setLoading(true); setPage(1); }}
           />
 
-          {/* Study Center */}
           <FilterSection
             title={
               <span className="flex items-center gap-2">
-                Study Center
-                {selectedCenterCount > 0 && (
+                Data Source
+                {selectedSourceCount > 0 && (
                   <span
                     style={{
                       fontSize: "10px",
@@ -152,156 +345,216 @@ export default function ProjectsPage() {
                       borderRadius: "999px",
                     }}
                   >
-                    {selectedCenterCount} selected
+                    {selectedSourceCount} selected
                   </span>
                 )}
               </span>
             }
-            open={centerOpen}
-            onToggle={() => setCenterOpen((v) => !v)}
+            open={sourceOpen}
+            onToggle={() => setSourceOpen((value) => !value)}
           >
-            <div className="filter-list">
-              {studyCenters.map((s) => (
+            <div className="filter-list pr-1">
+              {visibleOptions(filters.sources, "source").map((source) => (
                 <FilterCheckRow
-                  key={s.name}
-                  id={`center-${s.name}`}
-                  label={s.name}
-                  count={s.count}
-                  checked={!!checkedCenters[s.name]}
-                  onChange={() => toggle(setCheckedCenters, s.name)}
+                  key={source.value}
+                  id={`source-${source.value}`}
+                  label={source.name}
+                  count={Number(source.count)}
+                  checked={!!checkedSources[source.value]}
+                  onChange={() => toggle(setCheckedSources, source.value)}
                 />
               ))}
             </div>
+            {renderShowMore(filters.sources, "source")}
           </FilterSection>
 
-          {/* Principal Investigator */}
+          <FilterSection title="Principal Investigator (PI)" open={piOpen} onToggle={() => setPiOpen((value) => !value)}>
+            <FilterSearch value={piSearch} onChange={setPiSearch} placeholder="Search investigator..." />
+            <div className="filter-list pr-1">
+              {visibleOptions(filteredPis, "pi").map((person) => (
+                <FilterCheckRow
+                  key={person.name}
+                  id={`pi-${person.name}`}
+                  label={person.name}
+                  count={Number(person.count)}
+                  checked={!!checkedPis[person.name]}
+                  onChange={() => toggle(setCheckedPis, person.name)}
+                />
+              ))}
+            </div>
+            {renderShowMore(filteredPis, "pi")}
+          </FilterSection>
+
+          <FilterSection title="Funding Schemes" open={schemesOpen} onToggle={() => setSchemesOpen((value) => !value)}>
+            <FilterSearch value={schemeSearch} onChange={setSchemeSearch} placeholder="Search funding scheme..." />
+            <div className="filter-list pr-1">
+              {visibleOptions(filteredSchemes, "schemes").map((scheme) => (
+                <FilterCheckRow
+                  key={scheme.name}
+                  id={`scheme-${scheme.name}`}
+                  label={scheme.name}
+                  count={Number(scheme.count)}
+                  checked={!!checkedSchemes[scheme.name]}
+                  onChange={() => toggle(setCheckedSchemes, scheme.name)}
+                />
+              ))}
+            </div>
+            {renderShowMore(filteredSchemes, "schemes")}
+          </FilterSection>
+
+          <FilterSection title="Topics" open={topicsOpen} onToggle={() => setTopicsOpen((value) => !value)}>
+            <FilterSearch value={topicSearch} onChange={setTopicSearch} placeholder="Search topics..." />
+            <div className="filter-list pr-1">
+              {visibleOptions(filteredTopics, "topics").map((topic) => (
+                <FilterCheckRow
+                  key={topic.name}
+                  id={`topic-${topic.name}`}
+                  label={topic.name}
+                  count={Number(topic.count)}
+                  checked={!!checkedTopics[topic.name]}
+                  onChange={() => toggle(setCheckedTopics, topic.name)}
+                />
+              ))}
+              {filteredTopics.length === 0 && (
+                <p className="px-1 py-1 text-xs text-gray-500">No topics found.</p>
+              )}
+            </div>
+            {renderShowMore(filteredTopics, "topics")}
+          </FilterSection>
+
           <FilterSection
-            title="Principal Investigator (PI)"
-            open={piOpen}
-            onToggle={() => setPiOpen((v) => !v)}
+            title={
+              <span className="flex items-center gap-2">
+                SDG
+                {selectedSdgs.length > 0 && (
+                  <span
+                    style={{
+                      fontSize: "10px",
+                      fontWeight: 700,
+                      background: "var(--color-navy)",
+                      color: "#fff",
+                      padding: "1px 7px",
+                      borderRadius: "999px",
+                    }}
+                  >
+                    {selectedSdgs.length} selected
+                  </span>
+                )}
+              </span>
+            }
+            open={sdgOpen}
+            onToggle={() => setSdgOpen((value) => !value)}
           >
-            <FilterSearch
-              value={piSearch}
-              onChange={setPiSearch}
-              placeholder="Search investigator..."
-            />
-            <div className="filter-list">
-              {principalInvestigators
-                .filter((p) => p.name.toLowerCase().includes(piSearch.toLowerCase()))
-                .map((p) => (
+            <div className="filter-list pr-1">
+              {visibleOptions(SDG_GOALS, "sdg").map((goal, index) => {
+                const sdgNumber = index + 1;
+                return (
                   <FilterCheckRow
-                    key={p.name}
-                    id={`pi-${p.name}`}
-                    label={p.name}
-                    count={p.count}
-                    checked={!!checkedPis[p.name]}
-                    onChange={() => toggle(setCheckedPis, p.name)}
+                    key={goal}
+                    id={`project-sdg-${sdgNumber}`}
+                    label={goal}
+                    checked={!!checkedSdgs[sdgNumber]}
+                    onChange={() => toggle(setCheckedSdgs, sdgNumber)}
                   />
-                ))}
+                );
+              })}
             </div>
-          </FilterSection>
-
-          {/* Topics */}
-          <FilterSection title="Topics" open={topicsOpen} onToggle={() => setTopicsOpen((v) => !v)}>
-            <FilterSearch value={topicsSearch} onChange={setTopicsSearch} />
-            <div className="filter-list">
-              {projectTopics
-                .filter((t) => t.name.toLowerCase().includes(topicsSearch.toLowerCase()))
-                .map((t) => (
-                  <FilterCheckRow
-                    key={t.name}
-                    id={`ptopic-${t.name}`}
-                    label={t.name}
-                    count={t.count}
-                    checked={!!checkedTopics[t.name]}
-                    onChange={() => toggle(setCheckedTopics, t.name)}
-                  />
-                ))}
-            </div>
-          </FilterSection>
-
-          {/* Funding Schemes */}
-          <FilterSection title="Funding Schemes" open={schemesOpen} onToggle={() => setSchemesOpen((v) => !v)}>
-            <div className="filter-list">
-              {fundingSchemes.map((f) => (
-                <FilterCheckRow
-                  key={f.name}
-                  id={`scheme-${f.name}`}
-                  label={f.name}
-                  count={f.count}
-                  checked={!!checkedSchemes[f.name]}
-                  onChange={() => toggle(setCheckedSchemes, f.name)}
-                />
-              ))}
-            </div>
-          </FilterSection>
-
-          {/* SDG */}
-          <FilterSection title="SDG" open={sdgOpen} onToggle={() => setSdgOpen((v) => !v)}>
-            <div className="filter-list">
-              {visibleSdgs.map((s) => (
-                <FilterCheckRow
-                  key={s.name}
-                  id={`psdg-${s.name}`}
-                  label={s.name}
-                  count={s.count}
-                  checked={!!checkedSdgs[s.name]}
-                  onChange={() => toggle(setCheckedSdgs, s.name)}
-                />
-              ))}
-            </div>
-            <FilterLink onClick={() => setSdgExpanded((v) => !v)}>
-              {sdgExpanded ? "Show Less" : "Show More"}
-            </FilterLink>
+            {renderShowMore(SDG_GOALS, "sdg")}
           </FilterSection>
         </FilterSidebar>
 
-        {/* ── MAIN CONTENT ── */}
         <div className="page-main">
-          {/* Results header */}
+          {!loading && (
+            <Pagination
+              compact
+              current={page}
+              total={totalPages}
+              perPage={PROJECTS_PER_PAGE}
+              unitLabel="records"
+              totalResults={total}
+              onChange={(nextPage) => {
+                if (nextPage !== page) setLoading(true);
+                setPage(nextPage);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
+          )}
+
           <div className="pub-results-header">
             <p className="pub-results-text">
               Now showing{" "}
-              <strong>1 – {Math.min(PROJECTS_PER_PAGE, visibleProjects.length)}</strong> of{" "}
-              <strong>{displayTotal.toLocaleString()}</strong> research projects
+              <strong>{firstItem} – {lastItem}</strong> of{" "}
+              <strong>{total.toLocaleString()}</strong> research and community service records
               {query && (
                 <span className="text-gray-400 font-normal">
                   {" "}for "<em>{query}</em>"
                 </span>
               )}
             </p>
+            <div className="pub-results-controls">
+              <div className="pub-sort">
+                <label className="pub-sort__label" htmlFor="projects-sort">Sort by:</label>
+                <div className="pub-sort__wrap">
+                  <select
+                    id="projects-sort"
+                    value={sortBy}
+                    onChange={(event) => {
+                      setSortBy(event.target.value);
+                      setPage(1);
+                      setLoading(true);
+                    }}
+                    className="pub-sort__select"
+                    disabled={loading}
+                  >
+                    <option value="newest">Most Recent</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="title">Title A–Z</option>
+                  </select>
+                  <svg className="pub-sort__chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Cards */}
-          {visibleProjects.length > 0 ? (
+          {filtersError && <p role="alert" className="mb-3 text-sm text-amber-700">{filtersError}</p>}
+          {error && <p role="alert" className="mb-3 text-sm text-red-600">{error}</p>}
+          {loading && <p className="py-4 text-sm text-gray-500">Loading project records...</p>}
+
+          {!loading && !error && projects.length > 0 && (
             <div className="flex flex-col gap-4">
-              {visibleProjects.map((proj) => (
+              {projects.map((project) => (
                 <ProjectCard
-                  key={proj.id}
-                  project={proj}
-                  onOpen={() => setSelectedProject(proj)}
+                  key={project.id}
+                  project={project}
+                  onOpen={() => openProject(project)}
                 />
               ))}
             </div>
-          ) : (
+          )}
+
+          {!loading && !error && projects.length === 0 && (
             <div className="py-16 text-center text-gray-400">
               <p className="text-4xl mb-3">🔍</p>
               <p className="font-semibold" style={{ color: "var(--color-navy)" }}>
-                No projects found
+                {researcherId ? "No project records match this profile and the current filters." : "No project records found"}
               </p>
-              <p className="text-sm mt-1">Try a different keyword or reset the filters.</p>
+              <p className="text-sm mt-1">
+                {researcherId ? "Clear the search or selected filters to broaden the results." : "Try a different keyword or reset the filters."}
+              </p>
             </div>
           )}
 
-          {/* Pagination — identical component to Publications */}
           <Pagination
             current={page}
-            total={PROJECTS_TOTAL_PAGES}
+            total={totalPages}
             perPage={PROJECTS_PER_PAGE}
-            unitLabel="research projects"
-            totalResults={displayTotal}
-            onChange={(p) => {
-              setPage(p);
+            unitLabel="records"
+            totalResults={total}
+            onChange={(nextPage) => {
+              if (nextPage !== page) setLoading(true);
+              setPage(nextPage);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
@@ -312,6 +565,10 @@ export default function ProjectsPage() {
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
+          similarProjects={similarProjects}
+          similarProjectsLoading={similarProjectsLoading}
+          similarProjectsError={similarProjectsError}
+          onSelectSimilarProject={openProject}
         />
       )}
     </div>

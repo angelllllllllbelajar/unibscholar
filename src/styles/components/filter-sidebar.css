@@ -12,6 +12,14 @@
   .filter-aside { width: 20rem; }
 }
 
+@media (min-width: 1024px) {
+  .filter-aside--sticky {
+    position: sticky;
+    top: 1rem;
+    align-self: flex-start;
+  }
+}
+
 .filter-header {
   display: flex;
   align-items: center;
@@ -101,11 +109,26 @@
 }
 
 .filter-check {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   padding-block: 0.125rem;
+  text-align: left;
   cursor: pointer;
+}
+
+.filter-check__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.filter-check:focus-within .filter-check__box {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
 }
 
 .filter-check__left {

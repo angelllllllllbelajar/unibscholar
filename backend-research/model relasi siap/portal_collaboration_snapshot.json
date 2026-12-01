@@ -1,0 +1,2311 @@
+{
+  "schema_version": 1,
+  "source": "UNIB Scholar publication_researchers foreign keys",
+  "retrieved_at": "2026-11-20T07:48:37.902Z",
+  "works": [
+    {
+      "publication_id": "2702",
+      "title": "Volatilitas dan transmisi harga cabai merah keriting pada pasar vertikal di Provinsi Bengkulu",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "789",
+          "author_id": "gs-label:8d260821c806d228749e4668",
+          "name": "PUTRI SUCI ASRIANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "2933",
+      "title": "EDUKATIF: JURNAL ILMU PENDIDIKAN",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "155",
+          "author_id": "portal-researcher:155",
+          "name": "ATIKA SUSANTI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "763",
+          "author_id": "gs-label:6b7a411237a40c36fd2ce8b1",
+          "name": "PANUT SETIONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "3197",
+      "title": "Perceptions and behavior in a variety of slope land conservation and its impact on the production of vegetable farming: a case study in the district of the province of Bengkulu ...",
+      "year": "2011",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "173",
+          "author_id": "gs-label:280ee70488104cbba4cc0164",
+          "name": "BAMBANG SUMANTRI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "3271",
+      "title": "Pelatihan Investasi Saham Bagi Generasi Millenial Di Pasar Kerkap Bengkulu Utara",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "418",
+          "author_id": "portal-researcher:418",
+          "name": "HALIMATUSYADIAH",
+          "author_order": null
+        },
+        {
+          "researcher_id": "492",
+          "author_id": "portal-researcher:492",
+          "name": "INDAH OKTARI WIJAYANTI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "3288",
+      "title": "Parental communication, language and personal social development of preschool children",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "291",
+          "author_id": "portal-researcher:291",
+          "name": "DWI PUSPITA SARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "498",
+          "author_id": "portal-researcher:498",
+          "name": "INNAS TIARA ARDHIANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "3296",
+      "title": "Analisis Front Salinitas Berdasarkan Musim Di Perairan Pantai Barat Sumatera [Analysis of Salinity Front by Season in the Coastal West of Sumatra]",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "972",
+          "author_id": "gs-label:79eef21225a1fd907c8ff746",
+          "name": "SUPIYATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "983",
+          "author_id": "gs-label:237f57d392963bd71c409671",
+          "name": "SUWARSONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "4031",
+      "title": "Analisis fungsi produksi dan efisiensi alokatif usahatani ubi jalar di Kecamatan Hulu Palik Kabupaten Bengkulu Utara",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "946",
+          "author_id": "portal-researcher:946",
+          "name": "SRIYOTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "5171",
+      "title": "Achievement of Mathematics Self-Concept: A Comparison of Learning Effectiveness with the Approaches of Scientific and Reciprocal Teaching",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "743",
+          "author_id": "portal-researcher:743",
+          "name": "NURUL ASTUTY YENSY B",
+          "author_order": null
+        },
+        {
+          "researcher_id": "886",
+          "author_id": "gs-label:d5a1c4f7c37073e07e603084",
+          "name": "SALEH HAJI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "5235",
+      "title": "UPAYA PENINGKATAN HASIL BELAJAR SISWA DENGAN METODE PEMECAHAN MASALAH MODEL SSCS (Searching, Solving, Creating, Sharing) DALAM PEMBELAJARAN FISIKA KONSEP CAHAYA DI KELAS VIII 3 ...",
+      "year": "2009",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "495",
+          "author_id": "portal-researcher:495",
+          "name": "INDRA SAKTI LUBIS",
+          "author_order": null
+        },
+        {
+          "researcher_id": "706",
+          "author_id": "gs-label:11ddc931b93b8440cc098741",
+          "name": "NIRWANA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "5272",
+      "title": "The quality of English coursebook for nursing department student (based on students’, lecturers’, and experts’ perspective)",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "142",
+          "author_id": "portal-researcher:142",
+          "name": "ARONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "882",
+          "author_id": "portal-researcher:882",
+          "name": "SAFNIL",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "6836",
+      "title": "Kajian Pengetahuan Lokal Masyarakat Petani Dalam Pengelolaan Daerah Aliran Sungai (DAS) Ketahun Di Kabupaten Lebong",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "494",
+          "author_id": "gs-label:ff945d408bde1960bfdd6bc4",
+          "name": "INDRA CAHYADINATA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "7165",
+      "title": "a Efektivitas Limbah Bonggol Nanas (Ananas comosus) Sebagai Bahan Antibakteri: Indonesia",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "829",
+          "author_id": "gs-label:ee6b3de68cba9cc2be259376",
+          "name": "RICA DENIS",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1126",
+          "author_id": "gs-label:8cf9d0d15b294bbb947b4e3c",
+          "name": "YURIKE",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "8089",
+      "title": "Pengenalan Jerami Padi Sebagai Sumber Bahan Organik di Kelurahan Beringin Raya",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "176",
+          "author_id": "portal-researcher:176",
+          "name": "BANDI HERMAWAN",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1065",
+          "author_id": "gs-label:0c4d8ae1ad50beeb2dd732d0",
+          "name": "WELLY HERMAN",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "8150",
+      "title": "Struktur Dan Komposisi Vegetasi Hutan Dataran Rendah Tingkat Pohon Dan Tiang Di Blok Perlindungan Taman Wisata Alam (Twa) Seblat",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "1059",
+          "author_id": "portal-researcher:1059",
+          "name": "WAHYUDI ARIYANTO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1078",
+          "author_id": "portal-researcher:1078",
+          "name": "WIRYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "9141",
+      "title": "Kajian Pengelolaan Hutan Pinus Di Taman Nasional Kerinci Seblat Resort Rejang Lebong",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "342",
+          "author_id": "gs-label:2a96cec6dd97065fbece86b6",
+          "name": "ENGGAR APRIYANTO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "629",
+          "author_id": "gs-label:878061798e07742b0a30a3a1",
+          "name": "MOHAMMAD FAIZ BARCHIA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "9614",
+      "title": "Dampak Pendirian PT. Bumi Mentari Karya pada Pendapatan USAhatani Kelapa Sawit Masyarakat di Desa Tunggang Kecamatan Pondok Suguh Kabupaten Mukomuko",
+      "year": "2012",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "670",
+          "author_id": "portal-researcher:670",
+          "name": "MUSRIYADI NABIU",
+          "author_order": null
+        },
+        {
+          "researcher_id": "908",
+          "author_id": "portal-researcher:908",
+          "name": "SEPTRI WIDIONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "9844",
+      "title": "Variabilitas genetik dan heritabilitas pertumbuhan dan hasil 26 genotipe tomat",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "279",
+          "author_id": "portal-researcher:279",
+          "name": "DOTTI SURYATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "294",
+          "author_id": "gs-label:1c048914b6eb059e49f8bb9e",
+          "name": "DWI WAHYUNI GANEFIANTI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "10036",
+      "title": "Effect of nitrogen gas-assisted cooling on TIG weld distortion and mechanical properties of AA5083 aluminum alloy",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "798",
+          "author_id": "gs-label:d063b6cdf691121a82333266",
+          "name": "RAMA DANI EKA PUTRA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1015",
+          "author_id": "gs-label:82287477ccd4c73ce952d734",
+          "name": "TESSA ZULENIA FITRI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "10137",
+      "title": "Accuracy Comparison of Rice Price Forecasting in Padang City: An Islamic Economics Perspective",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "326",
+          "author_id": "gs-label:2c763a5a81109979e7c3832b",
+          "name": "ELLYS YULIARTI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "696",
+          "author_id": "portal-researcher:696",
+          "name": "NETTA AGUSTI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "10340",
+      "title": "Struktur Vegetasi Ekosistem Estuari sebagai Dasar Konservasi dan Pengelolaan Wilayah Pesisir di Kota Bengkulu",
+      "year": "2026",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "614",
+          "author_id": "gs-label:783925df48212960d34ed62b",
+          "name": "MELIYA WATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "786",
+          "author_id": "gs-label:768fee067bd0245fbf7a7132",
+          "name": "PUTRI LISYA ANGGRAINI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "10631",
+      "title": "PENERAPAN MODEL PEMBELAJARAN KOOPERATIF TIPE STUDENT TEAMS ACHIEVEMENT DIVISION (STAD) UNTUK MENINGKATKAN KETERAMPILAN SOSIAL DAN PRESTASI BELAJAR (Studi Pada Mata Pelajaran ...",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "171",
+          "author_id": "gs-label:a53816459ff5705c8d85ddd8",
+          "name": "BAMBANG SAHONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1033",
+          "author_id": "portal-researcher:1033",
+          "name": "TURDJAI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "11343",
+      "title": "LAJU DEKOMPOSISI SERASAH DAUN Psychotria malayana DI HUTAN KAMPUS UNIVERSITAS BENGKULU",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "42",
+          "author_id": "gs-label:67c02af16cc784bf283d8d25",
+          "name": "AGUS SUSATYA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "894",
+          "author_id": "portal-researcher:894",
+          "name": "SAPRINURDIN",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "12523",
+      "title": "JENIS-JENIS TUMBUHAN OBAT YANG DIMANFAATKAN OLEH MASYARAKAT DESA ULAK PANDAN, KECAMATAN NASAL, KABUPATEN KAUR, PROVINSI BENGKULU",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "42",
+          "author_id": "gs-label:67c02af16cc784bf283d8d25",
+          "name": "AGUS SUSATYA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "919",
+          "author_id": "portal-researcher:919",
+          "name": "SISWAHYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13004",
+      "title": "Identifikasi pola iris mata menggunakan metode support vector machine dengan ekstraksi ciri hue saturation value (hsv) histogram, gabor filter dan wavelet transform",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "245",
+          "author_id": "gs-label:1bed26f9eb33a2106932c237",
+          "name": "DESI ANDRESWARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "341",
+          "author_id": "gs-label:cb07d4768d8d4b9e3c4f8bd4",
+          "name": "ENDINA PUTRI PURWANDARI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13131",
+      "title": "Skrining fitokimia dan aktivitas antioksidan beberapa fraksi dari kulit batang jarak (Ricinus communis L.)",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "257",
+          "author_id": "gs-label:6590ae6ee455e863dd31aca0",
+          "name": "DEWI HANDAYANI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "732",
+          "author_id": "portal-researcher:732",
+          "name": "NURHAMIDAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13205",
+      "title": "Pengembangan modul pembelajaran fisika sma berbasis pemecahan masalah konsep tegangan permukaan dan viskositas",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "253",
+          "author_id": "gs-label:f31583de73849d2b05755e95",
+          "name": "DESY HANISA PUTRI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "872",
+          "author_id": "gs-label:a6ed88ddc3accea0864cae08",
+          "name": "ROSANE MEDRIATI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13252",
+      "title": "ANALISIS TINGKAT KEPUASAN SISWA TERHADAP PEMBELAJARAN JARAK JAUH ERA PANDEMI COVID-19 PADA MATA PELAJARAN FISIKA DI SMAN BENGKULU TENGAH",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "53",
+          "author_id": "gs-label:9e2496627cf191f16eae0ece",
+          "name": "AHMAD SYARKOWI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "90",
+          "author_id": "gs-label:e40f4294a6eff90cdf84ba87",
+          "name": "ANDIK PURWANTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13364",
+      "title": "Implementasi model pembelajaran penemuan (discovery learning model) untuk meningkatkan keterampilan berpikir kritis dan hasil belajar fisika di SMAN 3 Bengkulu Tengah",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "253",
+          "author_id": "gs-label:f31583de73849d2b05755e95",
+          "name": "DESY HANISA PUTRI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "495",
+          "author_id": "portal-researcher:495",
+          "name": "INDRA SAKTI LUBIS",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "13424",
+      "title": "The Effect of STEM-Based Student Worksheets Assisted by GeoGebra on Conceptual Understanding Ability of Grade X High School Students",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "331",
+          "author_id": "gs-label:7a456696d0f2ff57f2a555e9",
+          "name": "ELWAN STIADI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "775",
+          "author_id": "gs-label:04fdcefce5404462d11cfe74",
+          "name": "PRATIWI DISHA STANGGO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "15016",
+      "title": "The Potential for Cultivating Nutmeg (Myristica fragrans Houtt) in Rimbo Pengadang and Topos Districts of Lebong Regency",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "456",
+          "author_id": "gs-label:a921e0e9af4a271c316215fb",
+          "name": "HERU WIDIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "629",
+          "author_id": "gs-label:878061798e07742b0a30a3a1",
+          "name": "MOHAMMAD FAIZ BARCHIA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "15748",
+      "title": "Consumer Preference Towards Fruit in Muara Bangkahulu District, Bengkulu City",
+      "year": "2026",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "710",
+          "author_id": "gs-label:af2966e5e56efd7c3b64e24f",
+          "name": "NOLA WINDIRAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "15910",
+      "title": "PENGENDALIAN PENGGEREK POLONG KEDELAI (Etiella zinckenella Treitschake.) PADA TANAMAN KACANG TANAH DENGAN TANAMAN PERANGKAP, APLIKASI INSEKTISIDA NABATI DAN NEMATODA PATOGEN ...",
+      "year": "2013",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "295",
+          "author_id": "portal-researcher:295",
+          "name": "DWINARDI APRIYANTO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1026",
+          "author_id": "portal-researcher:1026",
+          "name": "TRI SUNARDI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "16290",
+      "title": "Hubungan antara pemeriksaan antibodi Dengue IgG dengan uji fungsi hati (SGOT dan SGPT) pada pasien Demam Berdarah Dengue (DBD) di RSUD dr. M. Yunus Bengkulu bulan Desember 2015 ...",
+      "year": "2016",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "344",
+          "author_id": "portal-researcher:344",
+          "name": "ENNY NUGRAHENI SULISTYORINI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "455",
+          "author_id": "portal-researcher:455",
+          "name": "HERNITA TAURUSTYA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "16984",
+      "title": "Kinestetik: Jurnal Ilmiah Pendidikan Jasmani",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "905",
+          "author_id": "gs-label:03fa1fedd7055c5de7efe8ff",
+          "name": "SEPTIAN RAIBOWO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1089",
+          "author_id": "gs-label:7104db75b04e00691067d8f2",
+          "name": "YAHYA EKO NOPIYANTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "16995",
+      "title": "Brooding behavior of chickens with reference to a genetic perspective: Perilaku Mengeram pada Ayam Ditinjau dari Perspektif Genetika",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "134",
+          "author_id": "portal-researcher:134",
+          "name": "ARIF RAHMAN AZIS",
+          "author_order": null
+        },
+        {
+          "researcher_id": "644",
+          "author_id": "portal-researcher:644",
+          "name": "MUHAMMAD DANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "17009",
+      "title": "Penerapan model ctl pada mata kuliah konsep dasar geometri dan pengukuran dalam meningkatkan literasi matematika mahasiswa",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "480",
+          "author_id": "gs-label:86535fbdc26574713fe35aaa",
+          "name": "IKE KURNIAWATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1128",
+          "author_id": "portal-researcher:1128",
+          "name": "YUSNIA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "17314",
+      "title": "Feasibility and Effectiveness of the Results of the Development of a Teaching Module for Writing Biographical Texts Based on Project Based Learning",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "406",
+          "author_id": "portal-researcher:406",
+          "name": "GUMONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "709",
+          "author_id": "gs-label:88ef4dcf145a951046e29810",
+          "name": "NOERMANZAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "17685",
+      "title": "APPLICATION OF THE STUDENT TEAM ACHIEVEMENT DIVISION (STAD) COOPERATIVE LEARNING MODEL TO IMPROVE LEARNING ACTIVITIES AND ACHIEVEMENTS AND STUDENTS OF CLASS X SMANEGERI 1 ...",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "171",
+          "author_id": "gs-label:a53816459ff5705c8d85ddd8",
+          "name": "BAMBANG SAHONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1033",
+          "author_id": "portal-researcher:1033",
+          "name": "TURDJAI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "17853",
+      "title": "PEMBERDAYAAN UMKM MELALUI KOPERASI DI KECAMATAN PONDOK KELAPA",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "178",
+          "author_id": "gs-label:ab843ec6537fde8ff6b169d3",
+          "name": "BARIKA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "819",
+          "author_id": "gs-label:027e81a7690326402fe29cb4",
+          "name": "RETNO AGUSTINA EKAPUTRI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "17954",
+      "title": "Jurnal Pendidikan MIPA",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "40",
+          "author_id": "gs-label:5690b9200ca63a6f2ef45ade",
+          "name": "AGUS SUSANTA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "935",
+          "author_id": "gs-label:e627147332cad9e53a473b8b",
+          "name": "SRI IRAWATI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "18249",
+      "title": "HUBUNGAN PENGETAHUAN DAN SIKAP TERHADAP PERILAKU MASYARAKAT BENGKULU YANG TINGGAL DI DESA SUBAN AYAM KABUPATEN REJANG LEBONG MENGENAI MALARIA TAHUN 2016 (Studi Epidemiologi ...",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "344",
+          "author_id": "portal-researcher:344",
+          "name": "ENNY NUGRAHENI SULISTYORINI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "455",
+          "author_id": "portal-researcher:455",
+          "name": "HERNITA TAURUSTYA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "18970",
+      "title": "Implementasi Program Literasi Sains Berbasis ICT di SD Negeri 07 Kota Bengkulu",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "341",
+          "author_id": "gs-label:cb07d4768d8d4b9e3c4f8bd4",
+          "name": "ENDINA PUTRI PURWANDARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "385",
+          "author_id": "gs-label:72b725b8df176098b1fa3011",
+          "name": "FERZHA PUTRA UTAMA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "19118",
+      "title": "Menuju Tata Kelola Arsip Berkelanjutan: Analisis Pengelolaan Arsip Inaktif Di Badan Pengawasan Keuangan Dan Pembangunan Provinsi Bengkulu",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "529",
+          "author_id": "gs-label:1a9cdb64acc536d4bc16e4d4",
+          "name": "JATMIKO YOGOPRIYATNO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1112",
+          "author_id": "gs-label:cd428613d0470ba5f94bdb66",
+          "name": "YORRY HARDAYANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "19455",
+      "title": "Dampak dari auditor quality, financial stability, dan financial target terhadap fraudulent financial reporting (The impact of auditor quality, financial stability, and ...",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "300",
+          "author_id": "gs-label:ba7677841b0b4dcf31df1c2f",
+          "name": "EDDY SURANTA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "841",
+          "author_id": "gs-label:395c6c695c68dd98b47001e4",
+          "name": "RINI INDRIANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "19909",
+      "title": "Geothermal Exploration in Hululais Geothermal Field, Lebong Regency, using a 1D Magnetotelluric Approach to Estimate The Depth of Reservoir Rocks",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "811",
+          "author_id": "portal-researcher:811",
+          "name": "REFRIZON",
+          "author_order": null
+        },
+        {
+          "researcher_id": "960",
+          "author_id": "portal-researcher:960",
+          "name": "SUHENDRA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "21603",
+      "title": "ANALISIS TINGKAT KESEGARAN JASMANI HUBUNGANNYA DENGAN HASIL PEMBELAJARAN PENDIDIKAN JASMANI OLAHRAGA DAN KESEHATAN (STUDI KASUS PADA SISWA SMA NEGERI 2 BENGKULU TAHUN AJARAN ...",
+      "year": "2014",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "958",
+          "author_id": "portal-researcher:958",
+          "name": "SUGIYANTO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1023",
+          "author_id": "gs-label:8c9c3ab4bdbfece92bc0d9f1",
+          "name": "TONO SUGIHARTONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "21629",
+      "title": "Determinants of Regional Inequality (Literature Review Perspective)",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "178",
+          "author_id": "gs-label:ab843ec6537fde8ff6b169d3",
+          "name": "BARIKA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "819",
+          "author_id": "gs-label:027e81a7690326402fe29cb4",
+          "name": "RETNO AGUSTINA EKAPUTRI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "22276",
+      "title": "Aluminum tolerance screening of cayenne pepper (Capsicum annuum L.) genotypes at the seedling stage under nutrient solution stress",
+      "year": "2026",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "460",
+          "author_id": "gs-label:938334f635850407747c2a9f",
+          "name": "HESTI PUJIWATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "962",
+          "author_id": "portal-researcher:962",
+          "name": "SUKISNO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "23472",
+      "title": "An Evaluation of a New Investors-Based System Information Application in the Indonesian Stock Exchange",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "189",
+          "author_id": "gs-label:3dc6ab9a8e2764f9495592d2",
+          "name": "BERTO USMAN",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1074",
+          "author_id": "gs-label:dbb6f4b0fc4d7b47b9e6e435",
+          "name": "WILLY ABDILLAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "23487",
+      "title": "Public education COVID-19: Membekalkan nature of science konteks COVID-19 sebagai bahan pembelajaran bagi guru SMPN 08 Rejang Lebong",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "355",
+          "author_id": "portal-researcher:355",
+          "name": "EUIS NURSAADAH",
+          "author_order": null
+        },
+        {
+          "researcher_id": "443",
+          "author_id": "gs-label:1261b95f8968c0d2811c562e",
+          "name": "HENNY JOHAN",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "24065",
+      "title": "Peranan Ekosistem Mangrove Di Kota Pesisir Bengkulu Dalam Mitigasi Pemanasan Global Melalui Penyimpanan Karbon (the Role of Mangrove Ecosystem in the Coastal City of Bengkulu ...",
+      "year": "2016",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "407",
+          "author_id": "gs-label:3d53129e4fd2b5832061bd6c",
+          "name": "GUNGGUNG SENOAJI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "647",
+          "author_id": "portal-researcher:647",
+          "name": "MUHAMMAD FAJRIN HIDAYAT",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "24818",
+      "title": "UJI AKTIVITAS ANTIOKSIDAN MINYAK ATSIRI KULIT BUAH JERUK KALAMANSI (Citrus microcarpa Bunge) MENGGUNAKAN SPEKTROFOTOMETRI UV-Vis",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "360",
+          "author_id": "gs-label:c2db6ef4d7d60266f8fe9e35",
+          "name": "EVI MARYANTI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "754",
+          "author_id": "gs-label:148aadc3739da1795c16d9a4",
+          "name": "OKY HERMANSYAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "24934",
+      "title": "ANALISIS PELAKSANAAN PEMBELAJARAN IPA FISIKA SECARA DARING/ONLINE DI SMAN 3 SELUMA",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "90",
+          "author_id": "gs-label:e40f4294a6eff90cdf84ba87",
+          "name": "ANDIK PURWANTO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "872",
+          "author_id": "gs-label:a6ed88ddc3accea0864cae08",
+          "name": "ROSANE MEDRIATI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "25791",
+      "title": "MEMBER PERCEPTION OF CASSAVA FARMER GROUP PERFORMANCE IN SUNGAI BULUH UTARA VILLAGE, BATANG ANAI DISTRICT, PADANG PARIAMAN REGENCY",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "627",
+          "author_id": "gs-label:9f1dd37fdd2522c32d7f2a02",
+          "name": "MOHAMAD ZULKARNAIN YULIARSO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "750",
+          "author_id": "gs-label:a581f8f3ca25735930553a6c",
+          "name": "NYAYU NETI ARIANTI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "26505",
+      "title": "Pengaruh Layanan Konseling Kelompok Dengan Teknik Pengelolaan Diri Untuk Mengurangi Perilaku Pelanggaran Disiplin Sekolah Di Kelas Viii Smp Negeri 14 Bengkulu Tengah",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "1053",
+          "author_id": "gs-label:1675f8ba013fa605b573b6c3",
+          "name": "VIRA AFRIYATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1063",
+          "author_id": "portal-researcher:1063",
+          "name": "WASIDI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "26787",
+      "title": "Tahapan dalam bagian hasil penelitian dan pembahasan artikel mahasiswa Program Magister Pendidikan Bahasa Indonesia Universitas Bengkulu",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "266",
+          "author_id": "gs-label:b0e1099bf31b5e2c158143a8",
+          "name": "DIAN EKA CHANDRA WARDHANA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "709",
+          "author_id": "gs-label:88ef4dcf145a951046e29810",
+          "name": "NOERMANZAH",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "27472",
+      "title": "Analisis Kemampuan Pedagogical and Content Biology Knowledge (PCBK) Mahasiswa Pendidikan Biologi dalam Merancang Rencana Pembelajaran",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "71",
+          "author_id": "portal-researcher:71",
+          "name": "ALIF YANUAR ZUKMADINI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "691",
+          "author_id": "gs-label:0a46a79bc6687823702c2ed7",
+          "name": "NENI MURNIATI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "28187",
+      "title": "Effects of Vermicompost Rate on Phosphorus Uptake and Maize Yield in Ultisols",
+      "year": "2026",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "629",
+          "author_id": "gs-label:878061798e07742b0a30a3a1",
+          "name": "MOHAMMAD FAIZ BARCHIA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "779",
+          "author_id": "gs-label:c59295ae60fd1d583a204e81",
+          "name": "PRIYONO PRAWITO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "31201",
+      "title": "Pemetaan Daerah Rawan Banjir Menggunakan Penginderaan Jauh Dengan Metode Normalized Difference Vegetation Index, Normalized Difference Water Index Dan Simple Additive Weighting ...",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "2",
+          "author_id": "gs-label:6b0887cd47aadbb3bca9b125",
+          "name": "AAN ERLANSHARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "198",
+          "author_id": "gs-label:08111b20b0d59bd0a602944d",
+          "name": "BOKO SUSILO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "31747",
+      "title": "The Effect of Paper Title the Effect of Tax Compliance, Financial Inclusion, Financial Literacy, and the Use of Digital Payments on SME Performance",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "418",
+          "author_id": "portal-researcher:418",
+          "name": "HALIMATUSYADIAH",
+          "author_order": null
+        },
+        {
+          "researcher_id": "492",
+          "author_id": "portal-researcher:492",
+          "name": "INDAH OKTARI WIJAYANTI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "31875",
+      "title": "Growth and Yield of Chili Pepper as Affected by Weed Based Organic Compost and Nitrogen Fertilizer",
+      "year": "2014",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "683",
+          "author_id": "gs-label:b3b562d671ec69681cc46c95",
+          "name": "NANIK SETYOWATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1137",
+          "author_id": "gs-label:96d4b8be715341c1f6aaebe4",
+          "name": "ZAINAL MUKTAMAR",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "32468",
+      "title": "Segmentasi Warna Untuk Pendeteksian Rambu Lalu Lintas",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "341",
+          "author_id": "gs-label:cb07d4768d8d4b9e3c4f8bd4",
+          "name": "ENDINA PUTRI PURWANDARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "876",
+          "author_id": "gs-label:47d352642f6b3dc10e695bca",
+          "name": "RUSDI EFENDI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "33599",
+      "title": "PENGARUH ARUS KAS OPERASI, SIKLUS OPERASI, EFEKTIFITAS DEWAN KOMISARIS, DAN EFEKTIFITAS KOMITE AUDIT TERHADAP PERSISTENSI LABA (Studi Empiris pada Perusahaan Manufaktur yang ...",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "166",
+          "author_id": "portal-researcher:166",
+          "name": "BAIHAQI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "363",
+          "author_id": "portal-researcher:363",
+          "name": "FACHRUZZAMAN",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "33887",
+      "title": "Potential Problematic Rhetorical Style Transfer from First Language to Foreign Language: A Case of Indonesian Authors Writing Research Article Introductions in English",
+      "year": "2016",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "142",
+          "author_id": "portal-researcher:142",
+          "name": "ARONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "882",
+          "author_id": "portal-researcher:882",
+          "name": "SAFNIL",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "33998",
+      "title": "THEMATIC MODULE BASED ON GROUNDWATER QUALITY TO ENHANCE CREATIVE THINKING ABILITIES AND STUDENT PERCEPTIONS",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "29",
+          "author_id": "gs-label:a1e21db24f67f707697882a7",
+          "name": "AFRIZAL MAYUB",
+          "author_order": null
+        },
+        {
+          "researcher_id": "706",
+          "author_id": "gs-label:11ddc931b93b8440cc098741",
+          "name": "NIRWANA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "34150",
+      "title": "Manajemen risiko usaha penangkapan ikan laut dengan alat tangkap gillnet Di Pulau Baai, Kota Bengkulu",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "897",
+          "author_id": "portal-researcher:897",
+          "name": "SATRIA PUTRA UTAMA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "35694",
+      "title": "Aplikasi pupuk daun untuk meningkatkan pertumbuhan dan hasil bawang dayak (Eleutherine palmifolia (L.) Merr)",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "594",
+          "author_id": "portal-researcher:594",
+          "name": "MARLIN",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1072",
+          "author_id": "portal-researcher:1072",
+          "name": "WIDODO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "37124",
+      "title": "POLA DAN KADAR KETAJAMAN ARGUMEN BAGIAN HASIL PENELITIAN DAN PEMBAHASAN PADA ARTIKEL MAHASISWA PROGRAM MAGISTER (S-2) PENDIDIKAN BAHASA INDONESIA FKIP UNIVERSITAS BENGKULU ...",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "266",
+          "author_id": "gs-label:b0e1099bf31b5e2c158143a8",
+          "name": "DIAN EKA CHANDRA WARDHANA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "978",
+          "author_id": "portal-researcher:978",
+          "name": "SUSETYO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "37513",
+      "title": "Consumer Perception of Salted Fish Product in Bengkulu City",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "180",
+          "author_id": "gs-label:2b7333e3e9ee54e1fef253f5",
+          "name": "BASUKI S PRIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "37772",
+      "title": "Pemetaan Gempa Bumi Berdasarkan Tingkat Keaktifan Gempa Di Provinsi Bengkulu Periode 1971-2011",
+      "year": "2013",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "133",
+          "author_id": "gs-label:6bd924d51282f119dea22285",
+          "name": "ARIF ISMUL HADI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "960",
+          "author_id": "portal-researcher:960",
+          "name": "SUHENDRA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "38033",
+      "title": "Pengukuran Kinerja Perusahaan Kopi Bubuk “Sahabat” di Lubuklinggau: Aplikasi Balanced Scorecard (BSC)",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "118",
+          "author_id": "gs-label:daaa39640f6f9d4cfa64544f",
+          "name": "APRI ANDANI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "38421",
+      "title": "PERUBAHAN KANDUNGAN β-KAROTEN, ASAM LEMAK BEBAS DAN BILANGAN PEROKSIDA MINYAK SAWIT MERAH SELAMA PEMANASAN Changes On β-Carotene, Free Fatty Acid And Peroxide Values Of Red ...",
+      "year": "2012",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "255",
+          "author_id": "gs-label:636950eb73245284a5dd125b",
+          "name": "DEVI SILSIA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1146",
+          "author_id": "gs-label:5e7879f305bd0db13b7baa52",
+          "name": "ZULMAN EFENDI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "40429",
+      "title": "Supply Response Analysis Of Indonesian Cocoa",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "946",
+          "author_id": "portal-researcher:946",
+          "name": "SRIYOTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "40695",
+      "title": "Farmers' Understanding of Rice Farming Commercialization in South Bengkulu Regency",
+      "year": "2025",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "404",
+          "author_id": "gs-label:48ef94660d6b7f93b4385522",
+          "name": "GITA MULYASARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "40789",
+      "title": "Rootstock Incision Type and the Origin of Bud on the Scion Influence the Success Rate of Budding Propagation of “Rimau Gerga Lebong” Tangerine",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "453",
+          "author_id": "portal-researcher:453",
+          "name": "HERMANSYAH",
+          "author_order": null
+        },
+        {
+          "researcher_id": "971",
+          "author_id": "gs-label:6d71051e334a147708e1df38",
+          "name": "SUPANJANI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "42465",
+      "title": "Adoption level of integrated farming system based on rice–cattle and its determinants related to sustainable agriculture",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "780",
+          "author_id": "portal-researcher:780",
+          "name": "PURMINI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "44264",
+      "title": "Rancang Bangun Aplikasi Informasi Universitas Bengkulu Sebagai Panduan Pengenalan Kampus Menggunakan Metode Markerless Augmented Reality Berbasis Android",
+      "year": "2014",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "348",
+          "author_id": "gs-label:b7fab2ffeec4152d7828733d",
+          "name": "ERNAWATI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "400",
+          "author_id": "gs-label:cc28804fa58c2cf05acff1da",
+          "name": "FUNNY FARADY COASTERA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "44708",
+      "title": "Pengembangan modul fisika dengan pembelajaran berbasis proyek pada materi alat-alat optik",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "253",
+          "author_id": "gs-label:f31583de73849d2b05755e95",
+          "name": "DESY HANISA PUTRI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "495",
+          "author_id": "portal-researcher:495",
+          "name": "INDRA SAKTI LUBIS",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "45480",
+      "title": "REDUKSI DERAU GAMMA, DERAU RAYLEIGH, DAN KEKABURAN PADA CITRA HASIL KAMERA DIGITAL DAN CITRA X-RAY MENGGUNAKAN WIENER FILTER DAN LUCY-RICHARDSON",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "245",
+          "author_id": "gs-label:1bed26f9eb33a2106932c237",
+          "name": "DESI ANDRESWARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "341",
+          "author_id": "gs-label:cb07d4768d8d4b9e3c4f8bd4",
+          "name": "ENDINA PUTRI PURWANDARI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "46813",
+      "title": "Low level immunoglobulinG (IgG) in reinfection case COVID-19 in Bengkulu",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "226",
+          "author_id": "gs-label:468a2ecb309263091d377a06",
+          "name": "DEBIE RIZQOH",
+          "author_order": null
+        },
+        {
+          "researcher_id": "344",
+          "author_id": "portal-researcher:344",
+          "name": "ENNY NUGRAHENI SULISTYORINI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "47108",
+      "title": "Model pemberdayaan ekonomi perempuan keluarga nelayan miskin melalui penerapan teknologi tepat guna terpadu (studi keluarga nelayan di kecamatan pondok kelapa kabupaten ...",
+      "year": "2011",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "438",
+          "author_id": "gs-label:da7d513077109003cf6ea8a8",
+          "name": "HENDRI BUSTAMAM",
+          "author_order": null
+        },
+        {
+          "researcher_id": "927",
+          "author_id": "gs-label:d8cc55e32bd62416936f4ce9",
+          "name": "SLAMET WIDODO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "47777",
+      "title": "Implementasi Content Based Image Retrieval (Cbir) Pada Citra Batik Besurek Yang Tidak Utuh Menggunakan Metode Speeded Up Robust Features (Surf) Dan Fast Library Approximated ...",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "245",
+          "author_id": "gs-label:1bed26f9eb33a2106932c237",
+          "name": "DESI ANDRESWARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "348",
+          "author_id": "gs-label:b7fab2ffeec4152d7828733d",
+          "name": "ERNAWATI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "48686",
+      "title": "Economic Growth, Inflation, and Regional Minimum Wage: An Empirical Investigation of the Open Unemployment Rate in Sumatera, Indonesia",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "780",
+          "author_id": "portal-researcher:780",
+          "name": "PURMINI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "49259",
+      "title": "Prevalence And Risk Factor Of Low Back Pain In Fisherman In Bengkulu City: A Cross Sectional Study",
+      "year": "2024",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "49",
+          "author_id": "portal-researcher:49",
+          "name": "AHMAD AZMI NASUTION",
+          "author_order": null
+        },
+        {
+          "researcher_id": "858",
+          "author_id": "gs-label:3bc78a6298b82d3f53c24a36",
+          "name": "RIZKIANTI ANGGRAINI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "49833",
+      "title": "Antihypercholesterolemic and antiatherosclerotic potencies of Pandanus tectorius fruits via increasing scavenger receptor-B1 genes expression and inhibition of 3-hydroxy-3 ...",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "454",
+          "author_id": "gs-label:5589a54607b84c07df8c3c7b",
+          "name": "HERMANSYAH AMIR",
+          "author_order": null
+        },
+        {
+          "researcher_id": "838",
+          "author_id": "gs-label:90f624659c35a1823bd60329",
+          "name": "RINA ELVIA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "50267",
+      "title": "Pertumbuhan tanaman nyamplung (Callophyllum innophylum L.) dalam blok organik dari limbah serat buah sawit dengan pemupukan di lahan pantai",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "42",
+          "author_id": "gs-label:67c02af16cc784bf283d8d25",
+          "name": "AGUS SUSATYA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "342",
+          "author_id": "gs-label:2a96cec6dd97065fbece86b6",
+          "name": "ENGGAR APRIYANTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "51423",
+      "title": "Hubungan panjang tungkai dan daya ledak otot tungkai dengan hasil lari sprint 100 meter",
+      "year": "2019",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "893",
+          "author_id": "portal-researcher:893",
+          "name": "SANTUN SIHOMBING",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1089",
+          "author_id": "gs-label:7104db75b04e00691067d8f2",
+          "name": "YAHYA EKO NOPIYANTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "51518",
+      "title": "Analisis Faktor-faktor yang Berhubungan dengan Tingkat Partisipasi Anggota Upkd Pasca Proyek Brdp (Studi Kasus Upkd Sidodadi di Desa Sidodadi Kec. Pondok Kelapa Kab. Bengkulu ...",
+      "year": "2007",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "173",
+          "author_id": "gs-label:280ee70488104cbba4cc0164",
+          "name": "BAMBANG SUMANTRI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "494",
+          "author_id": "gs-label:ff945d408bde1960bfdd6bc4",
+          "name": "INDRA CAHYADINATA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "53265",
+      "title": "Analysis of efficiency of technical and factors affecting in aromatic rice farming in the seluma regency",
+      "year": "2021",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "946",
+          "author_id": "portal-researcher:946",
+          "name": "SRIYOTO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "53311",
+      "title": "Pengembangan Instrumen Tes Berorientasi pada Keterampilan Pemecahan Masalah Siswa SMA pada Konsep Gelombang Mekanik",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "233",
+          "author_id": "gs-label:c175a968601cb2939be4eb4c",
+          "name": "DEDY HAMDANI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "524",
+          "author_id": "gs-label:79133841e49fc1b1cf6bb948",
+          "name": "IWAN SETIAWAN",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "54302",
+      "title": "Analisis Faktor Internal, Kinerja, Kepuasan Dan Loyalitas Anggota Kelompok Tani Di Kabupaten Seluma",
+      "year": "2023",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "544",
+          "author_id": "gs-label:bd34570d74a7ad2b381c0b8a",
+          "name": "KETUT SUKIYONO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "897",
+          "author_id": "portal-researcher:897",
+          "name": "SATRIA PUTRA UTAMA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "54462",
+      "title": "Evaluasi Pengelolaan Sampah di Kabupaten Bengkulu Tengah",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "42",
+          "author_id": "gs-label:67c02af16cc784bf283d8d25",
+          "name": "AGUS SUSATYA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "1078",
+          "author_id": "portal-researcher:1078",
+          "name": "WIRYONO",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "54504",
+      "title": "Estimasi Perubahan Tutupan Lahan untuk Deteksi Erosi Tanah di Catchment Area DAS Sungai Bengkulu dengan Menggunakan Citra Landsat",
+      "year": "2017",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "172",
+          "author_id": "portal-researcher:172",
+          "name": "BAMBANG SULISTYO",
+          "author_order": null
+        },
+        {
+          "researcher_id": "629",
+          "author_id": "gs-label:878061798e07742b0a30a3a1",
+          "name": "MOHAMMAD FAIZ BARCHIA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "55405",
+      "title": "Analisis keberlanjutan produksi padi di lahan sawah daerah irigasi rawa Air Hitam Bengkulu",
+      "year": "2022",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "629",
+          "author_id": "gs-label:878061798e07742b0a30a3a1",
+          "name": "MOHAMMAD FAIZ BARCHIA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "897",
+          "author_id": "portal-researcher:897",
+          "name": "SATRIA PUTRA UTAMA",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "56284",
+      "title": "Pemilihan Indekos Mahasiswa Dan Pemetaan Tingkat Kriminalitas Dengan Profile Matching Method",
+      "year": "2018",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "341",
+          "author_id": "gs-label:cb07d4768d8d4b9e3c4f8bd4",
+          "name": "ENDINA PUTRI PURWANDARI",
+          "author_order": null
+        },
+        {
+          "researcher_id": "876",
+          "author_id": "gs-label:47d352642f6b3dc10e695bca",
+          "name": "RUSDI EFENDI",
+          "author_order": null
+        }
+      ]
+    },
+    {
+      "publication_id": "57613",
+      "title": "Analisa Spasial Kekeringan Dengan Mengunakan Metode Standardized Precipitation Indeks (Spi) Di Bengkulu",
+      "year": "2020",
+      "doi": "",
+      "review_status": "pending",
+      "publication_status": "published",
+      "source": "scholar",
+      "external_url": "",
+      "authors": [
+        {
+          "researcher_id": "42",
+          "author_id": "gs-label:67c02af16cc784bf283d8d25",
+          "name": "AGUS SUSATYA",
+          "author_order": null
+        },
+        {
+          "researcher_id": "459",
+          "author_id": "gs-label:011d842ee515dcdbf8d0a33a",
+          "name": "HERY SUHARTOYO",
+          "author_order": null
+        }
+      ]
+    }
+  ]
+}

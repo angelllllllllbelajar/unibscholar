@@ -1,96 +1,76 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useMemo, useState } from "react";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminTopbar from "../components/admin/AdminTopbar";
 import ApprovalDashboard from "../components/admin/ApprovalDashboard";
-import ProfileInfoCard from "../components/admin/ProfileInfoCard";
-import ResearchTopicsCard from "../components/admin/ResearchTopicsCard";
-import SdgAlignmentCard from "../components/admin/SdgAlignmentCard";
-import AssignedPublicationsCard from "../components/admin/AssignedPublicationsCard";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
+import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
+import ResearcherFormModal from "../components/admin/ResearcherFormModal";
 import { useAdminAuth } from "../context/adminAuthContext";
-import { editingResearcher } from "../data/adminResearcherData";
+import { useAdminData } from "../context/adminDataContext";
 import "../styles/pages/admin-dashboard.css";
 import "../styles/pages/admin-researcher.css";
-import "../styles/pages/admin-study-center.css";
 
-const SearchIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
-
-const UploadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-  </svg>
-);
-
-const DownloadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-  </svg>
-);
-
-const PlusIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-  </svg>
-);
-
-const CheckCircleIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-);
-
-const SaveIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-      d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
-  </svg>
-);
-
-const TrashIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-  </svg>
-);
+const PAGE_SIZE = 50;
 
 export default function AdminResearcherManagementPage() {
-  const navigate = useNavigate();
   const { isOperator, isAdmin } = useAdminAuth();
-  const [confirm, setConfirm] = useState(null);
+  const { records, submit, submitMany, loading, error: dataError } = useAdminData();
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [formModal, setFormModal] = useState(null);
+  const [confirm, setConfirm] = useState(null);
+  const [feedback, setFeedback] = useState("");
+  const rows = records.researchers;
 
-  const ask = (cfg) => setConfirm(cfg);
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLocaleLowerCase("id");
+    if (!needle) return rows;
+    return rows.filter((row) =>
+      [row.name, row.nidn, row.sinta, row.faculty, row.department, row.email]
+        .some((value) => String(value ?? "").toLocaleLowerCase("id").includes(needle))
+    );
+  }, [rows, query]);
 
-  const requestCreate = () => navigate("/admin/researchers/new");
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const firstResult = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const lastResult = Math.min(currentPage * PAGE_SIZE, filtered.length);
 
-  const requestSaveAll = () =>
-    ask({
-      tone: "save",
-      title: "Save All Changes?",
-      message: `You are about to save all staged changes for ${editingResearcher.name}. This action will update the researcher profile across the repository.`,
-      confirmLabel: "Yes, Save Changes",
-    });
+  const handleSave = async (form) => {
+    const isEdit = formModal?.mode === "edit";
+    try {
+      await submit("researchers", isEdit ? "edit" : "add", {
+        targetId: isEdit ? formModal.id : null,
+        payload: form,
+        label: form.name,
+      });
+      setFormModal(null);
+      setFeedback("Usulan peneliti dikirim ke antrean persetujuan Admin.");
+    } catch (requestError) {
+      setFeedback(`Gagal mengirim usulan: ${requestError.message}`);
+    }
+  };
 
-  const requestDeleteResearcher = () =>
-    ask({
-      tone: "delete",
-      title: "Delete Researcher?",
-      message: `You are about to permanently delete ${editingResearcher.name} (ID: ${editingResearcher.id}). All publications, projects, and topic links will be removed.`,
-      confirmLabel: "Yes, Delete Researcher",
-    });
+  const handleDelete = async () => {
+    try {
+      await submit("researchers", "delete", {
+        targetId: confirm.row.id,
+        label: confirm.row.name,
+      });
+      setFeedback("Usulan penghapusan peneliti dikirim ke antrean persetujuan Admin.");
+      setConfirm(null);
+    } catch (requestError) {
+      setFeedback(`Gagal mengirim usulan: ${requestError.message}`);
+    }
+  };
 
   if (isAdmin) {
     return (
       <ApprovalDashboard
         entity="researchers"
         title="Researchers Dashboard"
-        tableTitle="Pending Researcher Requests for Approval"
+        tableTitle="Researcher Approval Requests"
         searchPlaceholder="Search researcher name, NIDN, or faculty..."
       />
     );
@@ -100,109 +80,158 @@ export default function AdminResearcherManagementPage() {
     <div className="ad-root">
       <div className="ad-shell">
         <AdminSidebar />
-
         <div className="ad-main">
           <AdminTopbar />
-
-          {/* Content */}
           <div className="ad-content">
             <div className="ad-head">
               <div>
-                <h1 className="ad-head__title">Researcher Profile Management</h1>
+                <h1 className="ad-head__title">Peneliti</h1>
                 <p className="ad-head__sub">
-                  Create, update, and manage faculty member profiles, affiliations, and external scholarly IDs.
+                  Kelola profil peneliti. Perubahan baru tampil setelah disetujui Admin.
                 </p>
               </div>
-              <div className="ar-headactions">
-                <button type="button" className="ad-export">
-                  <UploadIcon />
-                  Export List (CSV)
-                </button>
-                <button type="button" className="ad-export">
-                  <DownloadIcon />
-                  Import List (CSV)
-                </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <OperatorDataTransfer
+                  entity="researchers"
+                  records={rows}
+                  submitMany={submitMany}
+                  disabled={loading}
+                />
                 {isOperator && (
-                  <button type="button" className="ar-addnew" onClick={requestCreate}>
-                    <PlusIcon />
-                    Add New Researcher
+                  <button
+                    type="button"
+                    className="ar-addnew"
+                    onClick={() => setFormModal({ mode: "add" })}
+                  >
+                    + Tambah Peneliti
                   </button>
                 )}
               </div>
             </div>
 
-            {isOperator && (
-              <p className="ar-rolenote">
-                Operator mode: profile additions, edits, and deletions are queued for Admin approval.
+            <div className="ar-editbar">
+              <div className="ad-searchfield">
+                <input
+                  type="search"
+                  placeholder="Cari nama, NIDN, SINTA, fakultas, atau email"
+                  value={query}
+                  onChange={(event) => {
+                    setQuery(event.target.value);
+                    setPage(1);
+                  }}
+                  aria-label="Cari data peneliti"
+                />
+              </div>
+              <span>{filtered.length.toLocaleString("id-ID")} data</span>
+            </div>
+
+            {(dataError || feedback) && (
+              <p className="ar-rolenote" role={dataError ? "alert" : "status"}>
+                {dataError || feedback}
               </p>
             )}
 
-            {/* Currently-editing bar */}
-            <div className="ar-editbar">
-              <p className="ar-editbar__text">
-                Currently Editing: <strong>{editingResearcher.name}</strong>
-              </p>
-              <span className="ar-editbar__id">(ID: {editingResearcher.id})</span>
-              <div className="ar-editbar__search">
-                <div className="ad-searchfield">
-                  <SearchIcon />
-                  <input
-                    type="text"
-                    placeholder="Search researchers"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                  />
-                </div>
-                <button type="button" className="ad-searchbtn">Search</button>
+            <div className="ad-tablecard">
+              <div className="ad-tablewrap">
+                <table className="min-w-full text-left text-sm">
+                  <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+                    <tr>
+                      <th className="px-4 py-3">Nama</th>
+                      <th className="px-4 py-3">NIDN / SINTA</th>
+                      <th className="px-4 py-3">Fakultas / Program Studi</th>
+                      <th className="px-4 py-3">Email</th>
+                      <th className="px-4 py-3">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pageRows.map((row) => (
+                      <tr key={row.id} className="border-t border-slate-100">
+                        <td className="px-4 py-3 font-semibold text-slate-800">{row.name}</td>
+                        <td className="px-4 py-3 text-slate-600">
+                          <div>{row.nidn || "—"}</div>
+                          <div className="text-xs">SINTA: {row.sinta || "—"}</div>
+                        </td>
+                        <td className="px-4 py-3 text-slate-600">
+                          <div>{row.faculty || "—"}</div>
+                          <div className="text-xs">{row.department || "—"}</div>
+                        </td>
+                        <td className="px-4 py-3 text-slate-600">{row.email || "—"}</td>
+                        <td className="px-4 py-3">
+                          {isOperator ? (
+                            <div className="flex gap-2">
+                              <button
+                                type="button"
+                                className="rounded-md border border-blue-200 px-2.5 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-50"
+                                onClick={() => setFormModal({ mode: "edit", id: row.id })}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="rounded-md border border-red-200 px-2.5 py-1 text-xs font-semibold text-red-700 hover:bg-red-50"
+                                onClick={() => setConfirm({ row })}
+                              >
+                                Hapus
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="text-xs text-slate-400">Admin (review only)</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                    {!loading && pageRows.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-10 text-center text-slate-500">
+                          {dataError ? "Data peneliti gagal dimuat." : "Data peneliti tidak ditemukan."}
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
-            </div>
-
-            {/* Two-column editor */}
-            <div className="ar-grid">
-              <ProfileInfoCard ask={ask} />
-
-              <div className="ar-col">
-                <ResearchTopicsCard ask={ask} />
-                <SdgAlignmentCard ask={ask} />
-                <AssignedPublicationsCard ask={ask} query={query} />
-              </div>
-            </div>
-
-            {/* Sticky save bar */}
-            <div className="ar-savebar">
-              <p className="ar-savebar__note">
-                <span className="ar-savebar__check"><CheckCircleIcon /></span>
-                {isOperator
-                  ? "Changes are staged locally until saved."
-                  : "Admin role is review-only for researcher profiles."}
-              </p>
-              {isOperator && (
-                <div className="ar-savebar__actions">
-                  <button type="button" className="ar-delete" onClick={requestDeleteResearcher}>
-                    <TrashIcon />
-                    Delete Researcher
+              <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm text-slate-600">
+                <span>Menampilkan {firstResult}–{lastResult} dari {filtered.length.toLocaleString("id-ID")}</span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    className="rounded-md border px-3 py-1 disabled:opacity-40"
+                    disabled={currentPage === 1}
+                    onClick={() => setPage(currentPage - 1)}
+                  >
+                    Sebelumnya
                   </button>
-                  <button type="button" className="ar-saveall" onClick={requestSaveAll}>
-                    <SaveIcon />
-                    Save All Changes
+                  <span>{currentPage} / {pageCount}</span>
+                  <button
+                    type="button"
+                    className="rounded-md border px-3 py-1 disabled:opacity-40"
+                    disabled={currentPage === pageCount}
+                    onClick={() => setPage(currentPage + 1)}
+                  >
+                    Berikutnya
                   </button>
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
+      {formModal && (
+        <ResearcherFormModal
+          mode={formModal.mode}
+          researcher={rows.find((row) => row.id === formModal.id) ?? null}
+          onClose={() => setFormModal(null)}
+          onSave={handleSave}
+        />
+      )}
       {confirm && (
         <ConfirmDialog
-          tone={confirm.tone}
-          title={confirm.title}
-          message={confirm.message}
-          confirmLabel={confirm.confirmLabel}
-          onConfirm={() => {
-            confirm.onConfirm?.();
-            setConfirm(null);
-          }}
+          tone="delete"
+          title="Ajukan penghapusan peneliti?"
+          message={`Profil ${confirm.row.name} akan dihapus dari data publik hanya setelah Admin menyetujui usulan ini.`}
+          confirmLabel="Kirim usulan hapus"
+          onConfirm={handleDelete}
           onCancel={() => setConfirm(null)}
         />
       )}

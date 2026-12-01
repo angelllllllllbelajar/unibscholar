@@ -1,0 +1,30 @@
+{
+  "name": "capstone",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test",
+    "import:researchers": "node import-researchers.js",
+    "sync:researcher-mappings": "node sync-researcher-mappings.js",
+    "import:all": "node import-all.js",
+    "import:all:dry": "node import-all.js --dry-run",
+    "import:ipr": "node import-all.js --intellectual-properties-only",
+    "import:ipr:dry": "node import-all.js --intellectual-properties-only --dry-run",
+    "import:project-metadata": "node import-all.js --project-metadata-only",
+    "import:study-centers": "node import-all.js --study-centers-only",
+    "check": "node --check index.js && node --check admin-workflow.js && node --check password-utils.js && node --check create-admin-account.js && node --check db.js && node --check import-researchers.js && node --check import-all.js && node --check sync-researcher-mappings.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.24.6",
+    "read-excel-file": "^9.3.14"
+  }
+}

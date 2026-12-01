@@ -2,9 +2,12 @@ import React from "react";
 import { Navigate } from "react-router-dom";
 import { useAdminAuth } from "../../context/adminAuthContext";
 
-/** Blocks unauthenticated visitors from admin-only routes. */
+/** Blocks non-admin visitors from admin-only routes. */
 export default function RequireAdmin({ children }) {
-  const { isAuthed } = useAdminAuth();
-  if (!isAuthed) return <Navigate to="/admin/login" replace />;
+  const { isAdmin, isOperator, loading } = useAdminAuth();
+  if (loading) return <p role="status">Checking administrative session…</p>;
+  if (!isAdmin) {
+    return <Navigate to={isOperator ? "/operator" : "/admin/login"} replace />;
+  }
   return children;
 }

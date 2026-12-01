@@ -1,0 +1,14 @@
+{
+  "model_load": true,
+  "saved_graph_matches": true,
+  "works": 1100,
+  "author_labels": 2307,
+  "candidate_edges": 4099,
+  "verified_edges": 0,
+  "institution_subset_edges": 4,
+  "http_checked": true,
+  "example_source": "gs-label:00196d16b00e9d895b3ceaf5",
+  "example_target": "gs-label:5b469dc0f556beebb20a1000",
+  "http_additional_cases": 10,
+  "profile_1052_direct_collaborators": 9
+}

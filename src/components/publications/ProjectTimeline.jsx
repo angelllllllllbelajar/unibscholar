@@ -3,7 +3,7 @@ import { YEAR_MIN, YEAR_MAX } from "../../data/publicationsData";
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-export default function ProjectTimeline({ yearStart, yearEnd, setYearStart, setYearEnd }) {
+export default function ProjectTimeline({ yearStart, yearEnd, setYearStart, setYearEnd, onApply }) {
   const [dragging, setDragging] = useState(false); // show tooltip while dragging end thumb
 
   const num = (v, fallback) => {
@@ -164,7 +164,7 @@ export default function ProjectTimeline({ yearStart, yearEnd, setYearStart, setY
         />
       </div>
 
-      <button type="button" className="timeline__apply">Filter Year</button>
+      <button type="button" className="timeline__apply" onClick={onApply}>Filter Year</button>
     </section>
   );
 }

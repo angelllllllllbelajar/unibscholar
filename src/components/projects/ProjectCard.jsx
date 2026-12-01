@@ -2,21 +2,13 @@ import React, { useState } from "react";
 
 // ── Grant badge colours ───────────────────────────────────────────────────────
 const BADGE_STYLES = {
-  "RESEARCH GRANT":          { dot: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0", text: "#15803d" },
-  "INTERNATIONAL CONSORTIUM": { dot: "#0ea5e9", bg: "#f0f9ff", border: "#bae6fd", text: "#0369a1" },
-  "NATIONAL GRANT":          { dot: "#6b7280", bg: "#f9fafb", border: "#e5e7eb", text: "#374151" },
+  research: { dot: "#16a34a", bg: "#f0fdf4", border: "#bbf7d0", text: "#15803d" },
+  community_service: { dot: "#0ea5e9", bg: "#f0f9ff", border: "#bae6fd", text: "#0369a1" },
 };
 
 const StarIcon = () => (
   <svg className="w-4 h-4 text-yellow-400 fill-current flex-shrink-0" viewBox="0 0 20 20">
     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-  </svg>
-);
-
-const BuildingIcon = () => (
-  <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
   </svg>
 );
 
@@ -36,25 +28,24 @@ const ShareIcon = () => (
 
 export default function ProjectCard({ project, onOpen }) {
   const [expanded, setExpanded] = useState(false);
-  const style = BADGE_STYLES[project.grantType] || BADGE_STYLES["NATIONAL GRANT"];
+  const style = BADGE_STYLES[project.sourceType] || BADGE_STYLES.research;
+  const summary = project.abstract || "Ringkasan tidak tersedia pada data sumber.";
 
-  const abstractShort = project.abstract.length > 200
-    ? project.abstract.slice(0, 200) + "…"
-    : project.abstract;
+  const abstractShort = summary.length > 200 ? summary.slice(0, 200) + "…" : summary;
 
   return (
     <div
       onClick={onOpen}
       className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200 p-5 cursor-pointer"
     >
-      {/* ── Top row: grant badge + year ── */}
+      {/* ── Top row: source badge + year ── */}
       <div className="flex items-start justify-between gap-3 mb-3">
         <span
           className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border"
           style={{ background: style.bg, borderColor: style.border, color: style.text }}
         >
           <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: style.dot }} />
-          {project.grantType} • {project.grantStatus}
+          {project.sourceLabel}
         </span>
         <span className="text-sm font-bold text-teal-600 flex-shrink-0">{project.year}</span>
       </div>
@@ -64,31 +55,24 @@ export default function ProjectCard({ project, onOpen }) {
         {project.title}
       </h3>
 
-      {/* ── Meta row: code + institution + program ── */}
+      {/* ── Meta row: source record + funding scheme ── */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-gray-500 mb-3">
         <span className="bg-gray-100 text-gray-600 font-mono px-2 py-0.5 rounded">
           {project.code}
         </span>
-        <span className="flex items-center gap-1">
-          <BuildingIcon />
-          {project.institution}
-        </span>
         {project.program && (
-          <>
-            <span className="text-gray-300">·</span>
-            <span className="flex items-center gap-1">
-              <DocumentIcon />
-              {project.program}
-            </span>
-          </>
+          <span className="flex items-center gap-1">
+            <DocumentIcon />
+            {project.program}
+          </span>
         )}
       </div>
 
       {/* ── Abstract ── */}
       <p className="text-sm text-gray-600 leading-relaxed mb-1">
-        {expanded ? project.abstract : abstractShort}
+        {expanded ? summary : abstractShort}
       </p>
-      {project.abstract.length > 200 && (
+      {summary.length > 200 && (
         <button
           type="button"
           onClick={(e) => { e.stopPropagation(); setExpanded(v => !v); }}
@@ -110,7 +94,7 @@ export default function ProjectCard({ project, onOpen }) {
           <span className="text-[11px] font-semibold text-white bg-blue-500 px-2 py-0.5 rounded-full">
             Lead PI
           </span>
-          {project.contributors.slice(0, 2).map((c, i) => (
+          {(project.contributors || []).slice(0, 2).map((c, i) => (
             <span key={i} className="text-xs text-gray-400">
               {" "}• {c}
             </span>

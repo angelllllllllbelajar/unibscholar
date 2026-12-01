@@ -789,13 +789,6 @@
 
 .arp-add--done:hover { background: #dcfce7; }
 
-.arp-empty {
-  color: #94a3b8;
-  font-size: 0.8125rem;
-  text-align: center;
-  padding: 1.5rem 1rem;
-}
-
 .ar-rolenote {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
@@ -805,4 +798,11 @@
   border-radius: 0.5rem;
   padding: 0.625rem 0.875rem;
   margin-bottom: 1.25rem;
+}
+
+.arp-empty {
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  text-align: center;
+  padding: 1.5rem 1rem;
 }

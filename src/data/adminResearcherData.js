@@ -98,13 +98,14 @@ export const PROJECT_TOTAL = 18;
 // ─── Options & blank-field definitions for the "Add New Researcher" page ────
 
 export const facultyOptions = [
-  "Faculty of Electrical Engineering & Informatics",
-  "Faculty of Agriculture (FAPERTA)",
-  "Faculty of Engineering (FT)",
-  "Faculty of Mathematics & Natural Sciences (FMIPA)",
-  "Faculty of Social & Political Sciences (FISIP)",
-  "Faculty of Cultural Sciences (FIB)",
-  "Faculty of Economics & Business (FEB)",
+  "FKIP",
+  "FH",
+  "FEB",
+  "FISIP",
+  "FP",
+  "FMIPA",
+  "FT",
+  "FKIK",
 ];
 
 export const rankOptions = [

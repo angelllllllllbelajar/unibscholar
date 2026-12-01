@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIB Scholar · Collaboration Network</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a class="brand" href="/" aria-label="Universitas Bengkulu"><img id="brandLogo" class="brand-logo" alt="Logo Universitas Bengkulu"><span class="brand-name"><span>UNIVERSITAS</span><strong>BENGKULU</strong></span></a><span class="header-caption">Eksplorasi kolaborasi akademik</span><span id="dataset" class="badge">Memuat data…</span></header>
+<main>
+<div class="breadcrumb">Portofolio akademik <span>/</span> Jejaring kolaborasi</div>
+<div class="heading"><div><div class="eyebrow">RESEARCH CONNECTIONS</div><h1>Collaboration Network</h1><p>Temukan hubungan peneliti, karya bersama, dan jejaring antar-universitas.</p></div></div>
+<section class="workspace" aria-label="Jejaring kolaborasi">
+<div id="mainToolbar" class="toolbar">
+<label>Tampilan<select id="level"><option value="author">Antar-peneliti</option><option value="researcher_faculty">Antar-fakultas</option><option value="institution" hidden>Antar-universitas</option></select></label>
+<label class="focal-label" hidden>Pusat jejaring<select id="focal"></select></label>
+<label hidden>Status bukti<select id="evidenceScope"><option value="candidate">Kandidat · belum terverifikasi</option><option value="verified">Hanya terverifikasi</option></select></label>
+<label hidden>Dari tahun<select id="yearFrom"><option value="">Semua</option></select></label>
+<label hidden>Sampai tahun<select id="yearTo"><option value="">Semua</option></select></label>
+<label hidden>Kedalaman<select id="depth"><option value="3">3 tingkat</option></select></label>
+<button id="advanced" hidden aria-expanded="false" aria-controls="filters">Filter lainnya</button>
+</div>
+<div id="filters" class="toolbar secondary" hidden>
+<label>Jenis karya<select id="kind"><option value="">Semua jenis</option><option value="publication">Publikasi</option><option value="research">Penelitian</option><option value="service">Pengabdian</option></select></label>
+<label>Topik<select id="topic"><option value="">Semua topik</option></select></label>
+<label>SDG<select id="sdg"><option value="">Semua SDG</option></select></label>
+<label>Minimal karya bersama<input id="minWeight" type="number" min="1" max="100000" value="1"></label>
+<label>Maksimal simpul<input id="maxNodes" type="number" min="1" max="500" value="100"></label>
+</div>
+<div id="error" role="alert" hidden></div>
+<div id="profileUnmapped" role="status" hidden>
+<strong id="mappingNoticeTitle">Jejaring antar-peneliti belum tersedia untuk profil ini</strong>
+<p id="mappingNoticeText"></p>
+<p id="mappingNoticeDetail"></p>
+</div>
+<div id="graphLayout" class="graph-layout">
+<div class="graph-area">
+<div class="graph-top"><div><strong id="focusName">Memuat jejaring</strong><small id="summary" aria-live="polite"></small></div><div class="view-tools"><button id="zoomIn" aria-label="Perbesar">+</button><button id="zoomOut" aria-label="Perkecil">−</button><button id="reset">Atur ulang</button></div></div>
+<canvas id="network" aria-label="Graf kolaborasi interaktif. Pilih peneliti dan relasi melalui daftar di samping.">Gunakan daftar kolaborator untuk menelusuri jejaring.</canvas>
+<div id="tooltip" hidden></div>
+<div class="legend"><span><i class="dot red"></i><span id="legendFocal">Pusat jejaring</span></span><span><i class="dot blue"></i><span id="legendNeighbor">Kolaborator</span></span><span><i class="line"></i><span id="legendEdge">Ketebalan = karya bersama</span></span></div>
+<div id="graphHelp" class="graph-help">Geser simpul untuk mengatur posisi · Gulir untuk zoom · Klik garis untuk bukti karya</div>
+</div>
+<aside>
+<div class="aside-label">PROFIL TERPILIH</div><h2 id="selectedName">—</h2><p id="selectedMeta"></p>
+<div class="metrics"><div><strong id="degree">0</strong><span id="degreeLabel">Kolaborator</span></div><div><strong id="workCount">0</strong><span id="workCountLabel">Karya</span></div></div>
+<p id="metricNote" class="metric-note">Metrik pada seluruh graf sesuai filter.</p>
+<button id="refocus" class="primary" disabled>Jadikan pusat jejaring</button>
+<div class="section-title"><h3 id="neighborsTitle">Kolaborator langsung</h3><span id="neighborCount">0</span></div>
+<input id="search" type="search" placeholder="Cari nama di jejaring…" aria-label="Cari kolaborator">
+<div id="neighbors" class="neighbors"></div>
+<details id="pathPanel"><summary>Telusuri jalur hubungan</summary><label>Tujuan<select id="target"></select></label><label>Perhitungan<select id="metric"><option value="hops">Paling sedikit perantara</option><option value="strength">Biaya 1 / karya bersama</option></select></label><button id="findPath">Cari jalur</button><p id="pathResult" aria-live="polite"></p></details>
+</aside>
+</div>
+<section id="evidence" hidden aria-live="polite"><div class="evidence-head"><div><div class="eyebrow">BUKTI KOLABORASI</div><h2 id="evidenceTitle"></h2></div><button id="closeEvidence">Tutup</button></div><ol id="works"></ol></section>
+</section>
+<footer><span id="note">Seluruh nama, karya, dan hubungan dalam demo adalah simulasi.</span><span>Model graf v1.0</span></footer>
+</main><script src="/app.js?v=profile-network-match-20261120-v3"></script></body></html>

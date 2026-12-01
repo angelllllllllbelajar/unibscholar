@@ -1,12 +1,4 @@
 import React, { useEffect } from "react";
-import { lockScroll, unlockScroll } from "../../utils/scrollLock";
-import { citedBy, paperDetails } from "../../data/publicationsData";
-
-const sdgColorStyles = {
-  green:  "bg-green-50 text-green-700 border-green-300",
-  orange: "bg-orange-50 text-orange-700 border-orange-300",
-  red:    "bg-rose-50 text-rose-700 border-rose-300",
-};
 
 const CloseIcon = () => (
   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -21,31 +13,31 @@ const BookIcon = () => (
   </svg>
 );
 
-const OrcidIcon = () => (
-  <span className="ml-1.5 mt-0.5 bg-green-500 text-white text-[8px] font-bold rounded-sm px-0.5 leading-[10px] flex-shrink-0">
-    iD
-  </span>
-);
-
-const Divider = () => <span className="w-px h-4 bg-gray-200 mx-4 flex-shrink-0" />;
-
-export default function PaperModal({ pub, onClose }) {
+export default function PaperModal({
+  pub,
+  onClose,
+  similarPublications = [],
+  similarPublicationsLoading = false,
+  similarPublicationsError = "",
+  onSelectSimilarPublication,
+}) {
   useEffect(() => {
     const onKey = e => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", onKey);
-    lockScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      unlockScroll();
     };
   }, [onClose]);
 
   if (!pub) return null;
 
-  const details = paperDetails[pub.id] || {};
-  const refs    = citedBy[pub.id] || [];
+  const authorsList = Array.isArray(pub.authors) ? pub.authors : [pub.authors || "Tim Peneliti UNIB"];
+  const topics = Array.isArray(pub.topics) && pub.topics.length > 0
+    ? pub.topics
+    : pub.topic
+      ? [pub.topic]
+      : [];
 
-  // Backdrop closes on click; the panel stops propagation so inside clicks don't close.
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-8"
@@ -58,127 +50,131 @@ export default function PaperModal({ pub, onClose }) {
         className="bg-white rounded-lg shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto relative"
         onClick={e => e.stopPropagation()}
       >
-        {/* Top accent bar: navy blending into yellow at the right */}
+        {/* Top accent bar */}
         <div
           className="h-1.5"
-          style={{ background: "linear-gradient(90deg, var(--color-navy) 0%, var(--color-navy) 72%, #fbbf24 100%)" }}
+          style={{ background: "linear-gradient(90deg, #12366b 0%, #12366b 72%, #fbbf24 100%)" }}
         />
 
         {/* Close button */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors z-10"
+          className="absolute top-5 right-5 text-gray-400 hover:text-gray-700 transition-colors z-10 cursor-pointer"
         >
           <CloseIcon />
         </button>
 
-        {/* Title + meta */}
-        <div className="px-8 pt-6 pb-4">
-          <h2 className="text-gray-900 font-bold text-xl leading-snug pr-8 mb-3">{pub.title}</h2>
-          <div className="flex items-center flex-wrap text-sm">
-            <span className="font-bold text-blue-800">{pub.date}</span>
-            {pub.volume && (
-              <>
-                <Divider />
-                <span className="text-blue-800 font-semibold">{pub.volume}</span>
-              </>
-            )}
-            <Divider />
-            <span className="text-blue-800 font-semibold">DOI: <span className="font-mono">{pub.doi}</span></span>
-            <Divider />
-          </div>
-        </div>
+        <div className="p-6 md:p-8">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="min-w-0">
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+                  {pub.publicationType || "Publication"}
+                </span>
+                <span className="text-sm font-bold text-teal-600 bg-teal-50 px-2.5 py-0.5 rounded-full flex-shrink-0">
+                  {pub.year || "Year not recorded"}
+                </span>
+              </div>
 
-        {/* Hero image */}
-        <div className="px-8">
-          <div className="relative rounded-md overflow-hidden bg-gray-100">
-            <img
-              src={pub.image}
-              alt={pub.title}
-              className="w-full h-auto block"
-              onError={e => { e.target.style.display = "none"; }}
-            />
-            <div className="absolute bottom-2 right-2 bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded-md">
-              DOI: {pub.doi}
-            </div>
-          </div>
-        </div>
+              <h2 className="text-navy font-bold text-2xl leading-snug mb-4 pr-8">{pub.title}</h2>
 
-        {/* Authors */}
-        <div className="px-8 pt-5 flex flex-wrap gap-x-8 gap-y-2">
-          {(details.authors || []).map(a => (
-            <span key={a.name} className="flex items-start text-sm font-bold text-gray-800">
-              {a.name}
-              <sup className="text-blue-600 text-[10px] ml-0.5">{a.sup}</sup>
-              <OrcidIcon />
-            </span>
-          ))}
-        </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 mb-5">
+                <span className="inline-flex items-center gap-2">
+                  <BookIcon />
+                  {pub.journal || "Jurnal Ilmiah"}
+                </span>
+                <span>DOI: <span className="font-mono text-blue-600">{pub.doi || "-"}</span></span>
+                <span>Citations: <span className="font-medium text-gray-800">{pub.citations ?? 0}</span></span>
+              </div>
 
-        {/* Affiliations */}
-        <div className="px-8 pt-3 flex flex-wrap gap-x-6 gap-y-1">
-          {(details.affiliations || []).map(f => (
-            <span key={f.sup} className="text-xs text-gray-500">
-              <sup className="text-blue-600 mr-0.5">{f.sup}</sup>
-              {f.text}
-            </span>
-          ))}
-        </div>
-
-        {/* Journal / indexing band */}
-        <div className="mt-5 bg-gray-50 px-8 py-4">
-          <div className="flex items-center flex-wrap gap-y-2 text-sm">
-            <BookIcon />
-            <span className="font-bold text-gray-800 ml-2">{details.journal}</span>
-            <span className="text-gray-400 ml-1">
-              ({[pub.volume, pub.date].filter(Boolean).join(", ")})
-            </span>
-            <span className="text-gray-300 mx-3">•</span>
-            <span className="text-gray-500">DOI:</span>
-            <span className="font-mono text-blue-500 ml-1">{pub.doi}</span>
-            <span className="text-gray-300 mx-3">•</span>
-            <span className="text-gray-500">Accepted: <span className="text-gray-800 font-medium">{details.accepted}</span></span>
-          </div>
-          <div className="flex flex-wrap gap-2 mt-3">
-            {(details.indexed || []).map(t => (
-              <span key={t} className="text-xs font-semibold text-gray-600 bg-white border border-gray-200 rounded-md px-3 py-1">
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* SDG pills */}
-        <div className="px-8 py-3 flex items-center justify-center flex-wrap gap-2 border-b border-gray-100">
-          <span className="text-sm font-bold text-navy mr-1">SDGS:</span>
-          {(details.sdgs || []).map(s => (
-            <span
-              key={s.label}
-              className={`inline-flex items-center text-xs font-bold px-3 py-1 rounded-md border ${sdgColorStyles[s.color] || sdgColorStyles.green}`}
-            >
-              <span className="w-2 h-2 rounded-full bg-current opacity-70 mr-1.5" />
-              {s.label}
-            </span>
-          ))}
-        </div>
-
-        {/* Abstract + Cited By */}
-        <div className="px-8 py-6 grid grid-cols-1 md:grid-cols-[1fr_380px] gap-8">
-          <div>
-            <h3 className="text-gray-900 font-bold text-2xl mb-3">Abstract</h3>
-            <p className="text-gray-700 text-sm leading-relaxed">{details.abstract || pub.abstract}</p>
-          </div>
-          <div>
-            <h3 className="text-gray-900 font-bold text-2xl mb-3">Citied By</h3>
-            <div>
-              {refs.map((r, i) => (
-                <div key={i} className="py-2.5 border-b border-gray-100 first:pt-0">
-                  <p className="text-gray-800 text-sm leading-snug">{r.title}</p>
-                  <p className="text-gray-400 text-xs mt-1">[{r.year}] • {r.authors}</p>
+              <section className="mb-6">
+                <h3 className="text-navy font-bold text-sm mb-2">Authors</h3>
+                <div className="flex flex-wrap gap-2">
+                  {authorsList.map((authorName, index) => (
+                    <span
+                      key={`${authorName}-${index}`}
+                      className="rounded-md border border-slate-100 bg-slate-50 px-3 py-1 text-sm font-semibold text-gray-800"
+                    >
+                      {authorName}
+                    </span>
+                  ))}
                 </div>
-              ))}
+              </section>
+
+              <section className="mb-6">
+                <h3 className="text-navy font-bold text-lg mb-2">Abstract</h3>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {pub.abstract || "Abstrak belum tersedia di database."}
+                </p>
+              </section>
+
+              <section>
+                <h3 className="text-navy font-bold text-sm mb-2">Topics</h3>
+                {topics.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-gray-500">Topik belum tersedia pada data sumber.</p>
+                )}
+              </section>
             </div>
+
+            <aside className="border-t border-gray-100 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <h3 className="text-navy font-bold text-lg mb-1">Similar Publications</h3>
+              <p className="mb-4 text-xs leading-relaxed text-gray-500">
+                Berdasarkan kesamaan topik dan kemiripan judul publikasi.
+              </p>
+              {similarPublicationsLoading && (
+                <p className="text-sm text-gray-500">Memuat publikasi serupa...</p>
+              )}
+              {similarPublicationsError && (
+                <p role="alert" className="text-sm text-red-600">{similarPublicationsError}</p>
+              )}
+              {!similarPublicationsLoading && !similarPublicationsError && similarPublications.length === 0 && (
+                <p className="text-sm text-gray-500">
+                  Belum ada publikasi serupa dengan metadata yang cukup.
+                </p>
+              )}
+              <div className="flex flex-col gap-3">
+                {similarPublications.map((similarPublication) => (
+                  <button
+                    key={similarPublication.id}
+                    type="button"
+                    onClick={() => onSelectSimilarPublication?.(similarPublication)}
+                    aria-label={`Buka publikasi serupa: ${similarPublication.title}`}
+                    className="w-full rounded-xl border border-gray-200 p-3 text-left transition-colors hover:border-blue-300 hover:bg-blue-50"
+                  >
+                    <span className="mb-1 flex items-start justify-between gap-2">
+                      <span className="text-sm font-semibold leading-snug text-navy">
+                        {similarPublication.title}
+                      </span>
+                      <span className="flex-shrink-0 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-700">
+                        {similarPublication.similarity_percent}%
+                      </span>
+                    </span>
+                    <span className="block text-xs text-gray-500">
+                      {similarPublication.publicationType || "Publication"} · {similarPublication.year || "Year not recorded"}
+                    </span>
+                    {similarPublication.topics.length > 0 && (
+                      <span className="mt-1 block text-xs text-gray-500">
+                        {similarPublication.topics.slice(0, 2).join(" · ")}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </aside>
           </div>
         </div>
       </div>

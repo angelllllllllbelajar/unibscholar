@@ -4,10 +4,10 @@ import AdminTopbar from "../components/admin/AdminTopbar";
 import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import PublicationFormModal from "../components/admin/PublicationFormModal";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
+import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import {
-  ADMIN_PUB_TOTAL,
   SDG_LABELS,
   SDG_STYLES,
 } from "../data/adminPublicationsData";
@@ -23,18 +23,6 @@ const SearchIcon = () => (
 const ChevronDown = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-  </svg>
-);
-
-const DownloadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-  </svg>
-);
-
-const UploadIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M12 12V4m0 0l-4 4m4-4l4 4" />
   </svg>
 );
 
@@ -57,23 +45,23 @@ const TrashIcon = () => (
 );
 
 const SDG_STYLE_FALLBACK = { bg: "#e2e8f0", border: "#cbd5e1", text: "#334155", dot: "#64748b" };
+const PAGE_SIZE = 50;
 
 export default function AdminPublicationsManagementPage() {
-  const { isOperator, isAdmin, user } = useAdminAuth();
-  const { records, submit } = useAdminData();
+  const { isOperator, isAdmin } = useAdminAuth();
+  const { records, submit, submitMany, loading, error: dataError } = useAdminData();
   const rows = records.publications;
 
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
   const [year, setYear] = useState("All");
   const [faculty, setFaculty] = useState("All");
   const [status, setStatus] = useState("All");
   const [checked, setChecked] = useState({});
   const [formModal, setFormModal] = useState(null);
+  const [feedback, setFeedback] = useState("");
   // null | { type: "save", form } | { type: "delete", row }
   const [confirm, setConfirm] = useState(null);
-
-  const filtersActive =
-    query.trim() !== "" || year !== "All" || faculty !== "All" || status !== "All";
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -90,20 +78,24 @@ export default function AdminPublicationsManagementPage() {
   }, [rows, query, year, faculty, status]);
 
   const yearOptions = useMemo(
-    () => [...new Set(rows.map((row) => row.year))].sort((a, b) => b - a),
+    () => [...new Set(rows.map((row) => row.year).filter(Boolean))].sort((a, b) => b - a),
     [rows]
   );
   const facultyOptions = useMemo(() => [...new Set(rows.map((row) => row.faculty))], [rows]);
 
-  const displayTotal = filtersActive ? filtered.length : ADMIN_PUB_TOTAL;
-
-  const allChecked = filtered.length > 0 && filtered.every((row) => checked[row.id]);
+  const displayTotal = filtered.length;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const firstResult = filtered.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1;
+  const lastResult = Math.min(currentPage * PAGE_SIZE, filtered.length);
+  const allChecked = pageRows.length > 0 && pageRows.every((row) => checked[row.id]);
 
   const toggleAll = () => {
     setChecked((prev) => {
       const next = { ...prev };
-      if (allChecked) filtered.forEach((row) => { delete next[row.id]; });
-      else filtered.forEach((row) => { next[row.id] = true; });
+      if (allChecked) pageRows.forEach((row) => { delete next[row.id]; });
+      else pageRows.forEach((row) => { next[row.id] = true; });
       return next;
     });
   };
@@ -115,6 +107,7 @@ export default function AdminPublicationsManagementPage() {
     setYear("All");
     setFaculty("All");
     setStatus("All");
+    setPage(1);
   };
 
   const requestDelete = (row) => setConfirm({ type: "delete", row });
@@ -135,26 +128,30 @@ export default function AdminPublicationsManagementPage() {
     status: form.status === "Verified" ? "Verified" : "Pending",
   });
 
-  const handleConfirm = () => {
-    if (confirm?.type === "save") {
-      const payload = buildPayload(confirm.form);
-      const isEdit = formModal?.mode === "edit";
-      submit("publications", isEdit ? "edit" : "add", {
-        targetId: isEdit ? formModal.id : null,
-        payload: isEdit ? payload : { nidn: "—", ...payload },
-        label: payload.title,
-        by: user?.name,
-      });
-      setFormModal(null);
+  const handleConfirm = async () => {
+    try {
+      if (confirm?.type === "save") {
+        const payload = buildPayload(confirm.form);
+        const isEdit = formModal?.mode === "edit";
+        await submit("publications", isEdit ? "edit" : "add", {
+          targetId: isEdit ? formModal.id : null,
+          payload: isEdit ? payload : { nidn: "—", ...payload },
+          label: payload.title,
+        });
+        setFormModal(null);
+        setFeedback("Usulan publikasi dikirim ke antrean persetujuan Admin.");
+      }
+      if (confirm?.type === "delete") {
+        await submit("publications", "delete", {
+          targetId: confirm.row.id,
+          label: confirm.row.title,
+        });
+        setFeedback("Usulan penghapusan dikirim ke antrean persetujuan Admin.");
+      }
+      setConfirm(null);
+    } catch (requestError) {
+      setFeedback(`Gagal mengirim usulan: ${requestError.message}`);
     }
-    if (confirm?.type === "delete") {
-      submit("publications", "delete", {
-        targetId: confirm.row.id,
-        label: confirm.row.title,
-        by: user?.name,
-      });
-    }
-    setConfirm(null);
   };
 
   if (isAdmin) {
@@ -162,7 +159,7 @@ export default function AdminPublicationsManagementPage() {
       <ApprovalDashboard
         entity="publications"
         title="Publications Dashboard"
-        tableTitle="Pending Publications for Approval"
+        tableTitle="Publication Approval Requests"
         searchPlaceholder="Search publications, authors, or operator..."
       />
     );
@@ -186,14 +183,12 @@ export default function AdminPublicationsManagementPage() {
                 </p>
               </div>
               <div className="ap-headactions">
-                <button type="button" className="ad-export">
-                  <UploadIcon />
-                  Export List (CSV)
-                </button>
-                <button type="button" className="ad-export">
-                  <DownloadIcon />
-                  Import List (CSV)
-                </button>
+                <OperatorDataTransfer
+                  entity="publications"
+                  records={rows}
+                  submitMany={submitMany}
+                  disabled={loading}
+                />
                 {isOperator && (
                   <button
                     type="button"
@@ -212,6 +207,11 @@ export default function AdminPublicationsManagementPage() {
                 Operator mode: additions, edits, and deletions are queued for Admin approval.
               </p>
             )}
+            {(dataError || feedback) && (
+              <p className="ap-rolenote" role={dataError ? "alert" : "status"}>
+                {dataError || feedback}
+              </p>
+            )}
 
             {/* Filter card */}
             <div className="ap-filtercard">
@@ -222,7 +222,10 @@ export default function AdminPublicationsManagementPage() {
                     type="text"
                     placeholder="Search by title, author name, or DOI..."
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setPage(1);
+                    }}
                   />
                 </div>
 
@@ -230,7 +233,10 @@ export default function AdminPublicationsManagementPage() {
                   <select
                     className="ap-select"
                     value={year}
-                    onChange={(e) => setYear(e.target.value)}
+                    onChange={(e) => {
+                      setYear(e.target.value);
+                      setPage(1);
+                    }}
                     aria-label="Filter by year"
                   >
                     <option value="All">Filter by Year (All)</option>
@@ -245,7 +251,10 @@ export default function AdminPublicationsManagementPage() {
                   <select
                     className="ap-select"
                     value={faculty}
-                    onChange={(e) => setFaculty(e.target.value)}
+                    onChange={(e) => {
+                      setFaculty(e.target.value);
+                      setPage(1);
+                    }}
                     aria-label="Filter by faculty"
                   >
                     <option value="All">Filter by Faculty (All)</option>
@@ -260,12 +269,16 @@ export default function AdminPublicationsManagementPage() {
                   <select
                     className="ap-select"
                     value={status}
-                    onChange={(e) => setStatus(e.target.value)}
+                    onChange={(e) => {
+                      setStatus(e.target.value);
+                      setPage(1);
+                    }}
                     aria-label="Filter by status"
                   >
                     <option value="All">Filter by Status (All)</option>
-                    <option value="Verified">Verified</option>
-                    <option value="Pending">Pending</option>
+                    {[...new Set(rows.map((row) => row.status))].filter(Boolean).map((value) => (
+                      <option key={value} value={value}>{value}</option>
+                    ))}
                   </select>
                   <ChevronDown />
                 </span>
@@ -303,7 +316,7 @@ export default function AdminPublicationsManagementPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {filtered.map((row) => (
+                    {pageRows.map((row) => (
                       <tr key={row.id}>
                         <td className="ap-checkcol">
                           <input
@@ -395,18 +408,27 @@ export default function AdminPublicationsManagementPage() {
             <div className="ap-footcard">
               <div className="ad-tablefoot">
                 <p className="ad-tablefoot__info">
-                  Showing <strong>1</strong> to <strong>{filtered.length}</strong> of{" "}
+                  Showing <strong>{firstResult}</strong> to <strong>{lastResult}</strong> of{" "}
                   <strong>{displayTotal.toLocaleString()}</strong> results
                 </p>
                 <div className="ad-tablefoot__nav">
-                  <button type="button" className="ad-pagebtn" disabled>
+                  <button
+                    type="button"
+                    className="ad-pagebtn"
+                    disabled={currentPage === 1}
+                    onClick={() => setPage(currentPage - 1)}
+                  >
                     Previous
                   </button>
-                  <button type="button" className="ad-pagebtn ap-pagebtn--active">1</button>
-                  <button type="button" className="ad-pagebtn ad-pagebtn--plain">2</button>
-                  <button type="button" className="ad-pagebtn ad-pagebtn--plain">3</button>
-                  <span className="ap-ellipsis">…</span>
-                  <button type="button" className="ad-pagebtn">Next</button>
+                  <span>{currentPage} / {pageCount}</span>
+                  <button
+                    type="button"
+                    className="ad-pagebtn"
+                    disabled={currentPage === pageCount}
+                    onClick={() => setPage(currentPage + 1)}
+                  >
+                    Next
+                  </button>
                 </div>
               </div>
             </div>

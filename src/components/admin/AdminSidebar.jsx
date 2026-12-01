@@ -2,15 +2,15 @@ import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAdminAuth } from "../../context/adminAuthContext";
 
-const ResearchersIcon = () => (
+const DashboardIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a3 3 0 11-3-3" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
   </svg>
 );
 
-const IprIcon = () => (
+const ResearchersIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a3 3 0 11-3-3" />
   </svg>
 );
 
@@ -23,6 +23,12 @@ const PublicationsIcon = () => (
 const ProjectsIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+  </svg>
+);
+
+const IprIcon = () => (
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
   </svg>
 );
 
@@ -39,7 +45,8 @@ const LogoutIcon = () => (
 );
 
 export default function AdminSidebar() {
-  const { user } = useAdminAuth();
+  const { isAdmin, isOperator } = useAdminAuth();
+  const basePath = isOperator ? "/operator" : "/admin";
 
   return (
     <aside className="ad-sidebar">
@@ -55,41 +62,37 @@ export default function AdminSidebar() {
       <p className="ad-menu-label">Main Menu</p>
 
       <nav className="ad-menu">
-        <NavLink to="/admin/researchers" className="ad-menu__item">
+        {isAdmin && (
+          <NavLink to={basePath} end className="ad-menu__item">
+            <DashboardIcon />
+            Dashboard
+          </NavLink>
+        )}
+        <NavLink to={`${basePath}/researchers`} className="ad-menu__item">
           <ResearchersIcon />
           Researchers
         </NavLink>
-        <NavLink to="/admin/ipr" className="ad-menu__item">
-          <IprIcon />
-          IPR
-        </NavLink>
-        <NavLink to="/admin/publications" className="ad-menu__item">
+        <NavLink to={`${basePath}/publications`} className="ad-menu__item">
           <PublicationsIcon />
           Publications
         </NavLink>
-        <NavLink to="/admin/projects" className="ad-menu__item">
+        <NavLink to={`${basePath}/projects`} className="ad-menu__item">
           <ProjectsIcon />
           Projects
         </NavLink>
-        <Link to="/admin/change-password" className="ad-menu__item">
+        <NavLink to={`${basePath}/ipr`} className="ad-menu__item">
+          <IprIcon />
+          IPR
+        </NavLink>
+        <Link to={`${basePath}/change-password`} className="ad-menu__item">
           <KeyIcon />
           Change Password
         </Link>
-        <Link to="/admin/sign-out" className="ad-menu__item">
+        <Link to={`${basePath}/sign-out`} className="ad-menu__item">
           <LogoutIcon />
           Log Out
         </Link>
       </nav>
-
-      {user && (
-        <div className="ad-usercard">
-          <img src={user.photo} alt={user.name} />
-          <div>
-            <p className="ad-usercard__name">{user.name}</p>
-            <p className="ad-usercard__role">Logged in as {user.role}</p>
-          </div>
-        </div>
-      )}
     </aside>
   );
 }

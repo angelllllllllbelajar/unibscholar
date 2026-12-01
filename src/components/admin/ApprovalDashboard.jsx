@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from "react";
 import AdminSidebar from "./AdminSidebar";
 import AdminTopbar from "./AdminTopbar";
+import ConfirmDialog from "./ConfirmDialog";
 import { useAdminData } from "../../context/adminDataContext";
-import { approvalStats } from "../../data/adminApprovalData";
 import "../../styles/pages/admin-dashboard.css";
 
 const PAGE_SIZE = 5;
@@ -82,6 +82,12 @@ const CheckIcon = () => (
 const XIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+const TrashIcon = () => (
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
   </svg>
 );
 
@@ -165,17 +171,21 @@ const deriveDisplay = (entity, request) => {
     };
   }
   return {
-    initials: initialsOf(request.label),
+    initials: initialsOf(payload.name ?? request.label),
     tone: "slate",
-    name: request.label,
-    nidn: "—",
-    staffId: "—",
+    name: payload.name ?? request.label,
+    nidn: payload.nidn ?? "—",
+    staffId: payload.staffId ?? "—",
     submittedBy: by,
-    faculty: "—",
-    dept: "—",
+    faculty: payload.faculty ?? "—",
+    dept: payload.rank ?? "—",
     action,
     date,
-    ids: [],
+    ids: [
+      payload.orcid && { label: `ORCID: ${payload.orcid}`, tone: "green" },
+      payload.scopus && { label: `Scopus: ${payload.scopus}`, tone: "blue" },
+      payload.scholar && { label: "Google Scholar", tone: "slate" },
+    ].filter(Boolean),
   };
 };
 
@@ -186,38 +196,46 @@ const ActionChip = ({ action }) => (
 const StatusPill = ({ status }) => (
   <span className={`ad-status ad-status--${status}`}>
     <span className="ad-status__dot" />
-    {status.charAt(0).toUpperCase() + status.slice(1)}
+    {status === "approved" ? "Completed" : status.charAt(0).toUpperCase() + status.slice(1)}
   </span>
 );
 
-const ActionsCell = ({ vm, onApprove, onReject }) => {
+const ActionsCell = ({ vm, onApprove, onReject, onDelete, busy, disabled }) => {
   if (vm.status === "pending") {
     return (
       <div className="ad-actions">
-        <button type="button" className="ad-approve" onClick={() => onApprove(vm.id)}>
+        <button
+          type="button"
+          className="ad-approve"
+          disabled={disabled}
+          onClick={() => onApprove(vm.id)}
+        >
           <CheckIcon />
-          Approve
+          {busy ? "Processing…" : "Approve"}
         </button>
-        <button type="button" className="ad-reject" onClick={() => onReject(vm.id)}>
+        <button
+          type="button"
+          className="ad-reject"
+          disabled={disabled}
+          onClick={() => onReject(vm.id)}
+        >
           <XIcon />
-          Reject
+          {busy ? "Processing…" : "Reject"}
         </button>
       </div>
     );
   }
-  if (vm.status === "approved") {
-    return (
-      <span className="ad-completed">
-        <CheckIcon />
-        Completed
-      </span>
-    );
-  }
   return (
-    <span className="ad-completed ad-completed--rejected">
-      <XIcon />
-      Rejected
-    </span>
+    <button
+      type="button"
+      className="ad-reject ad-history-delete"
+      title="Delete approval history"
+      aria-label="Delete approval history"
+      disabled={disabled}
+      onClick={() => onDelete(vm.id)}
+    >
+      <TrashIcon />
+    </button>
   );
 };
 
@@ -229,7 +247,7 @@ const RequestTypeCell = ({ display }) => (
   </td>
 );
 
-const RowCells = ({ entity, vm, onApprove, onReject }) => {
+const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled }) => {
   const d = vm.display;
 
   if (entity === "researchers") {
@@ -268,7 +286,7 @@ const RowCells = ({ entity, vm, onApprove, onReject }) => {
           <StatusPill status={vm.status} />
         </td>
         <td>
-          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} />
+          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
         </td>
       </>
     );
@@ -308,7 +326,7 @@ const RowCells = ({ entity, vm, onApprove, onReject }) => {
           <StatusPill status={vm.status} />
         </td>
         <td>
-          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} />
+          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
         </td>
       </>
     );
@@ -342,7 +360,7 @@ const RowCells = ({ entity, vm, onApprove, onReject }) => {
         <td>
           <div className="ad-statusactions">
             <StatusPill status={vm.status} />
-            <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} />
+            <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
           </div>
         </td>
       </>
@@ -376,7 +394,7 @@ const RowCells = ({ entity, vm, onApprove, onReject }) => {
         <StatusPill status={vm.status} />
       </td>
       <td>
-        <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} />
+        <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
       </td>
     </>
   );
@@ -387,27 +405,71 @@ const RowCells = ({ entity, vm, onApprove, onReject }) => {
  * management UI for a given entity.
  */
 export default function ApprovalDashboard({ entity, title, tableTitle, searchPlaceholder }) {
-  const { requests, resolved, approve, reject } = useAdminData();
+  const { requests, resolved, approve, reject, deleteResolved, loading, error: dataError } = useAdminData();
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [filterOpen, setFilterOpen] = useState(false);
   const [page, setPage] = useState(1);
+  const [busyId, setBusyId] = useState(null);
+  const [historyTarget, setHistoryTarget] = useState(null);
+  const [decisionError, setDecisionError] = useState("");
 
-  const rows = useMemo(() => {
-    const pending = requests
-      .filter((r) => r.entity === entity)
-      .map((r) => ({ id: r.id, status: "pending", display: r.display ?? deriveDisplay(entity, r) }));
-    const done = resolved
-      .filter((r) => r.entity === entity)
-      .map((r) => ({
-        id: r.id,
-        status: r.decision === "approved" ? "approved" : "rejected",
-        display: r.display ?? deriveDisplay(entity, r),
-      }));
-    return [...pending, ...done];
-  }, [requests, resolved, entity]);
+  const decide = async (requestId, decision) => {
+    if (busyId !== null) return;
+    setBusyId(requestId);
+    setDecisionError("");
+    try {
+      await (decision === "approved" ? approve(requestId) : reject(requestId));
+    } catch (error) {
+      setDecisionError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusyId(null);
+    }
+  };
 
-  const pendingCount = rows.filter((row) => row.status === "pending").length;
+  const removeHistory = async () => {
+    if (!historyTarget || busyId !== null) return;
+    setBusyId(historyTarget.id);
+    setDecisionError("");
+    try {
+      await deleteResolved(historyTarget.id);
+      setHistoryTarget(null);
+    } catch (error) {
+      setDecisionError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const rows = useMemo(
+    () => [
+      ...requests
+        .filter((request) => request.entity === entity)
+        .map((request) => ({
+          id: request.id,
+          status: "pending",
+          display: request.display ?? deriveDisplay(entity, request),
+        })),
+      ...resolved
+        .filter((request) => request.entity === entity)
+        .map((request) => ({
+          id: request.id,
+          status: request.decision,
+          display: request.display ?? deriveDisplay(entity, request),
+        })),
+    ],
+    [requests, resolved, entity]
+  );
+
+  const pendingCount = rows.filter((request) => request.status === "pending").length;
+  const entityResolved = resolved.filter((request) => request.entity === entity);
+  const approvedCount = entityResolved.filter((request) => request.decision === "approved").length;
+  const rejectedCount = entityResolved.filter((request) => request.decision === "rejected").length;
+  const stats = [
+    { label: "Total Pending Request", value: pendingCount },
+    { label: "Approved", value: approvedCount },
+    { label: "Rejected", value: rejectedCount },
+  ];
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -444,20 +506,29 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
             </div>
 
             <div className="ad-stats">
-              {approvalStats.map((stat) => (
+              {stats.map((stat) => (
                 <div className="ad-stat" key={stat.label}>
                   <p className="ad-stat__label">{stat.label}</p>
-                  <p className="ad-stat__value">{stat.value}</p>
+                  <p className="ad-stat__value">
+                    {loading ? "—" : stat.value.toLocaleString("en-US")}
+                  </p>
                 </div>
               ))}
             </div>
 
             <div className="ad-tablecard">
+              {(decisionError || dataError) && (
+                <p className="ad-note" role="alert">
+                  {decisionError
+                    ? `Could not process this request: ${decisionError}`
+                    : `Could not load approval requests: ${dataError}`}
+                </p>
+              )}
               <div className="ad-tablecard__head">
                 <div className="ad-tablecard__headleft">
                   <h2 className="ad-tablecard__title">
                     {tableTitle}
-                    <span className="ad-pill-pending">{pendingCount} Pending</span>
+                    <span className="ad-pill-pending">{loading ? "—" : pendingCount} Pending</span>
                   </h2>
                   <div className="ad-tablesearch">
                     <div className="ad-searchfield">
@@ -520,13 +591,30 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
                   <tbody>
                     {pageRows.map((vm) => (
                       <tr key={vm.id}>
-                        <RowCells entity={entity} vm={vm} onApprove={approve} onReject={reject} />
+                        <RowCells
+                          entity={entity}
+                          vm={vm}
+                          onApprove={(id) => decide(id, "approved")}
+                          onReject={(id) => decide(id, "rejected")}
+                          onDelete={(id) => {
+                            const target = pageRows.find((row) => row.id === id);
+                            if (target) setHistoryTarget(target);
+                          }}
+                          busy={busyId === vm.id}
+                          disabled={busyId !== null}
+                        />
                       </tr>
                     ))}
                     {pageRows.length === 0 && (
                       <tr>
                         <td colSpan={columns.length}>
-                          <p className="ad-empty">No approval requests match the current filter.</p>
+                          <p className="ad-empty">
+                            {loading
+                              ? "Loading approval requests…"
+                              : dataError
+                                ? "Approval requests could not be loaded."
+                                : "No requests match the current filter."}
+                          </p>
                         </td>
                       </tr>
                     )}
@@ -537,7 +625,7 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
               <div className="ad-tablefoot">
                 <p className="ad-tablefoot__info">
                   Showing <strong>{start}</strong> to <strong>{end}</strong> of{" "}
-                  <strong>{filtered.length}</strong> pending requests
+                  <strong>{filtered.length}</strong> requests
                 </p>
                 <div className="ad-tablefoot__nav">
                   <button
@@ -574,6 +662,18 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
           </div>
         </div>
       </div>
+      {historyTarget && (
+        <ConfirmDialog
+          tone="delete"
+          title="Delete Approval History?"
+          message="This permanently removes the resolved request from approval history. Any data already published by an approved request will remain unchanged."
+          confirmLabel={busyId === historyTarget.id ? "Deleting…" : "Delete History"}
+          onConfirm={removeHistory}
+          onCancel={() => {
+            if (busyId === null) setHistoryTarget(null);
+          }}
+        />
+      )}
     </div>
   );
 }

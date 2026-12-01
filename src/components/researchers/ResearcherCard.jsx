@@ -1,51 +1,137 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { sourceBadges } from "../../data/researchersData";
+import { getResearcherHIndex } from "../../utils/researcherMetrics";
+import ResearcherAvatar from "./ResearcherAvatar";
 
 export default function ResearcherCard({ researcher }) {
+  if (!researcher) return null;
+
+  const id = researcher.id;
+
+  const name =
+    researcher.full_name ||
+    researcher.name ||
+    "Nama Peneliti";
+
+  const department =
+    researcher.department ||
+    "Dosen / Peneliti";
+
+  const institution =
+    researcher.institution ||
+    "Universitas Bengkulu";
+
+  const hIndex = getResearcherHIndex(researcher);
+  const pubsCount = Number(researcher.publications_count) || 0;
+  const projectsCount = Number(researcher.projects_count) || 0;
+  const citations = Number(researcher.citations_count) || 0;
+  const sdgNumbers = Array.isArray(researcher.sdg_numbers)
+    ? researcher.sdg_numbers.filter((number) => Number.isInteger(Number(number)) && Number(number) >= 1 && Number(number) <= 17)
+    : [];
+
   return (
-    <div className="r-card">
-      <div className="r-card__top">
-        <img src="/researcher-placeholder.png" alt={researcher.name} className="r-card__photo" />
-        <span className="r-card__hindex">H-Index: {researcher.hindex}</span>
-      </div>
-
+    <div className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
       <div>
-        <h3 className="r-card__name">{researcher.name}</h3>
-        <p className="r-card__role">{researcher.role}</p>
-        <p className="r-card__dept">{researcher.dept}</p>
+        {/* Avatar & H-Index */}
+        <div className="flex items-start justify-between mb-4">
+          <ResearcherAvatar
+            researcher={researcher}
+            name={name}
+            className="h-16 w-16"
+          />
+
+          <span className="bg-[#12366b] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-sm">
+            H-Index: {hIndex ?? "—"}
+          </span>
+        </div>
+
+        {/* Informasi Peneliti */}
+        <h3 className="text-lg font-extrabold text-slate-900 leading-snug mb-1 line-clamp-1">
+          {name}
+        </h3>
+
+        <p className="text-xs font-bold text-sky-600 mb-0.5">
+          {department}
+        </p>
+
+        <p className="text-xs text-slate-400 mb-4">
+          {institution}
+        </p>
+
+        {/* Badge platform akademik */}
+        <div className="r-card__badges mb-5">
+          {sourceBadges.map((badge) => (
+            <span
+              key={badge.label}
+              className={`r-badge r-badge--${badge.variant}`}
+            >
+              {badge.label}
+            </span>
+          ))}
+        </div>
+        <div className="mb-4">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">SDG Alignment</p>
+          {sdgNumbers.length > 0 ? (
+            <div className="flex flex-wrap gap-1.5">
+              {sdgNumbers.map((number) => (
+                <img
+                  key={number}
+                  src={`/sdg-image/GOAL${number}.png`}
+                  alt={`SDG ${number}`}
+                  title={`SDG ${number}`}
+                  className="h-7 w-7 rounded object-cover"
+                />
+              ))}
+            </div>
+          ) : (
+            <span className="text-xs text-slate-400">No SDG data recorded</span>
+          )}
+        </div>
       </div>
 
-      <div className="r-card__badges">
-        {sourceBadges.map((b) => (
-          <a
-            key={b.label}
-            href={b.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`r-badge r-badge--${b.variant}`}
-          >
-            {b.label}
-          </a>
-        ))}
-      </div>
+      {/* Statistik Peneliti */}
+      <div>
+        <div className="grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 mb-4 text-center">
+          <div>
+            <p className="text-base font-extrabold text-slate-800 leading-none">
+              {pubsCount.toLocaleString("id-ID")}
+            </p>
 
-      <div className="r-card__stats">
-        {[
-          { val: researcher.pubs, label: "Pubs" },
-          { val: researcher.projects, label: "Projects" },
-          { val: researcher.citations.toLocaleString(), label: "Citations" },
-        ].map(({ val, label }) => (
-          <div key={label} className="r-stat">
-            <p className="r-stat__value">{val}</p>
-            <p className="r-stat__label">{label}</p>
+            <p className="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1">
+              PUBS
+            </p>
           </div>
-        ))}
-      </div>
 
-      <Link to={`/researchers/${researcher.id}`} className="r-card__cta">
-        View Full Profile
-      </Link>
+          <div>
+            <p className="text-base font-extrabold text-slate-800 leading-none">
+              {projectsCount.toLocaleString("id-ID")}
+            </p>
+
+            <p className="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1">
+              PROJECTS
+            </p>
+          </div>
+
+          <div>
+            <p className="text-base font-extrabold text-slate-800 leading-none">
+              {citations.toLocaleString("id-ID")}
+            </p>
+
+            <p className="text-[10px] font-bold text-slate-400 tracking-wider uppercase mt-1">
+              CITATIONS
+            </p>
+          </div>
+        </div>
+
+        {/* Tombol Profil */}
+        <Link
+          to={`/researchers/${id}`}
+          className="block w-full text-center bg-[#12366b] hover:bg-[#0c2448] text-white text-xs font-bold py-3 rounded-xl transition-colors shadow-sm"
+        >
+          View Full Profile
+        </Link>
+      </div>
     </div>
   );
 }

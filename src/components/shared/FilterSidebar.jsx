@@ -35,9 +35,9 @@ const SearchMiniIcon = () => (
 );
 
 /** Sidebar shell: header with reset action + stacked section cards. */
-export function FilterSidebar({ onReset, children }) {
+export function FilterSidebar({ onReset, children, sticky = false }) {
   return (
-    <aside className="filter-aside">
+    <aside className={`filter-aside${sticky ? " filter-aside--sticky" : ""}`}>
       <div className="filter-header">
         <div className="filter-header__title">
           <FunnelIcon />
@@ -72,25 +72,19 @@ export function FilterSection({ title, collapsible = true, open = true, onToggle
 export function FilterCheckRow({ id, label, count, checked, onChange }) {
   return (
     <label htmlFor={id} className="filter-check">
-      <div className="filter-check__left">
-        <div
+      <span className="filter-check__left">
+        <input
           id={id}
-          role="checkbox"
-          aria-checked={checked}
-          tabIndex={0}
-          onClick={onChange}
-          onKeyDown={(e) => {
-            if (e.key === " " || e.key === "Enter") {
-              e.preventDefault();
-              onChange();
-            }
-          }}
-          className={`filter-check__box ${checked ? "filter-check__box--checked" : ""}`}
-        >
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          className="filter-check__input"
+        />
+        <span aria-hidden="true" className={`filter-check__box ${checked ? "filter-check__box--checked" : ""}`}>
           {checked && <CheckIcon />}
-        </div>
+        </span>
         <span className="filter-check__label">{label}</span>
-      </div>
+      </span>
       {count != null && <span className="filter-check__count">{count.toLocaleString()}</span>}
     </label>
   );

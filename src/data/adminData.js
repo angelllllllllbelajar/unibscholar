@@ -1,12 +1,5 @@
 // ─── Mock data for the Admin dashboard ──────────────────────────────────────
 
-export const adminStats = {
-  researchers: 1204,
-  publications: 450,
-  grants: 95,
-  funds: "$2.48M total funds",
-};
-
 export const pendingPublications = [
   {
     id: 1,
@@ -71,14 +64,14 @@ export const PENDING_SHOWN = 5;
 export const adminAccounts = {
   operator: {
     username: "operator",
-    name: "Dr. Eleanor Vance",
+    name: "Dimas R.",
     role: "Operator",
     title: "Research Data Operator (LPPM)",
     photo: "/researcher-placeholder.png",
   },
   admin: {
     username: "admin",
-    name: "Prof. Dr. Brian Yuliarto",
+    name: "Dr. Eleanor Vance",
     role: "Admin",
     title: "Head of Research Oversight (LPPM)",
     photo: "/researcher-placeholder.png",

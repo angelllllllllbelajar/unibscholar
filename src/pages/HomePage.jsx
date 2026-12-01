@@ -1,12 +1,12 @@
 import React from "react";
 import HeroSection from "../components/HeroSection";
-import FeatureCards from "../components/FeatureCards";
+import HomeStats from "../components/HomeStats";
 
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <FeatureCards />
+      <HomeStats />
     </>
   );
 }

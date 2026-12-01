@@ -1,7 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { sourceBadges } from "../../data/researchersData";
-import { MEMBER_DEPT } from "../../data/studyCenterData";
 
 const ArrowRight = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -22,13 +20,7 @@ export default function UnitMemberCard({ member }) {
           <span className="m-card__hindex">H-Index: {member.hindex}</span>
         </div>
 
-        <p className="m-card__dept">{MEMBER_DEPT}</p>
-
-        <div className="m-card__badges">
-          {sourceBadges.map((b) => (
-            <span key={b.label} className={`m-badge m-badge--${b.variant}`}>{b.label}</span>
-          ))}
-        </div>
+        <p className="m-card__dept">{member.department || "Afiliasi belum tersedia"}</p>
       </div>
 
       <div className="m-card__foot">

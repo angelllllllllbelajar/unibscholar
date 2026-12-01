@@ -119,16 +119,8 @@
 /* ── Cards layout ── */
 .pub-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-}
-
-@media (min-width: 640px) {
-  .pub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 1280px) {
-  .pub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 .pub-list {
@@ -420,6 +412,14 @@
   margin-top: 2rem;
   padding-top: 1rem;
   border-top: 1px solid #f3f4f6;
+}
+
+.pub-pagination--compact {
+  justify-content: flex-end;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .pub-pagination__info {
