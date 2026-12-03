@@ -2,7 +2,7 @@
 
 <img src="public/logo-unib.png" alt="Logo Universitas Bengkulu" width="92" />
 
-# 🎓 UNIB Scholar
+# UNIB Scholar
 
 ### Portal Kepakaran, Riset, Pengabdian & Kekayaan Intelektual Universitas Bengkulu
 
@@ -22,20 +22,14 @@
 </p>
 
 <p>
-  <a href="#tentang">🌊 Tentang</a> •
-  <a href="#angka">📊 Angka</a> •
-  <a href="#fitur">✨ Fitur</a> •
-  <a href="#sdgs">🌍 SDGs</a> •
-  <a href="#peran">🎭 Peran</a> •
-  <a href="#jalankan">🚀 Jalankan</a> •
-  <a href="#tim">👥 Tim</a>
+  <a href="#tentang">Tentang</a> •
+  <a href="#angka">Angka</a> •
+  <a href="#fitur">Fitur</a> •
+  <a href="#sdgs">SDGs</a> •
+  <a href="#peran">Peran</a> •
+  <a href="#jalankan">Jalankan</a> •
+  <a href="#tim">Tim</a>
 </p>
-
-<br />
-
-<img src="public/rektorat-unib.jpg" alt="Gedung Rektorat Universitas Bengkulu" width="100%" />
-
-<sub>🏛️ <i>Universitas Bengkulu — Menghubungkan inovasi kampus dengan masyarakat pesisir dan kelestarian hutan hujan tropis.</i></sub>
 
 </div>
 
@@ -43,7 +37,7 @@
 
 <a id="tentang"></a>
 
-## 🌊 Tentang UNIB Scholar
+## Tentang UNIB Scholar
 
 Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanjang **garis pantai ±525 km** Samudra Hindia hingga kawasan **hutan hujan tropis Bukit Barisan dan Taman Nasional Kerinci Seblat (TNKS)**. Selama ini, karya ilmiah, proyek pengabdian, dan inovasi dosen Universitas Bengkulu masih tersebar di berbagai platform terpisah seperti SINTA, Google Scholar, Scopus, Web of Science, dan Garuda.
 
@@ -57,32 +51,32 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="angka"></a>
 
-## 📊 UNIB Scholar dalam Angka
+## UNIB Scholar dalam Angka
 
 <table width="100%">
   <tr>
     <td align="center" width="20%">
-      <h3>👨‍🏫 1.146</h3>
+      <h3>1.146</h3>
       <b>Peneliti & Dosen</b><br />
       <sub>Lintas 8 fakultas UNIB</sub>
     </td>
     <td align="center" width="20%">
-      <h3>📚 73.789</h3>
+      <h3>73.789</h3>
       <b>Publikasi Ilmiah</b><br />
       <sub>Jurnal, prosiding & buku</sub>
     </td>
     <td align="center" width="20%">
-      <h3>🔬 8.890</h3>
+      <h3>8.890</h3>
       <b>Riset & Pengabdian</b><br />
       <sub>Proyek aktif & terdokumentasi</sub>
     </td>
     <td align="center" width="20%">
-      <h3>💡 2.406</h3>
+      <h3>2.406</h3>
       <b>Kekayaan Intelektual</b><br />
       <sub>Paten, hak cipta & merek</sub>
     </td>
     <td align="center" width="20%">
-      <h3>🌍 17</h3>
+      <h3>17</h3>
       <b>Tujuan SDGs</b><br />
       <sub>Pemetaan isu berkelanjutan</sub>
     </td>
@@ -93,36 +87,36 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="fitur"></a>
 
-## ✨ Fitur Unggulan
+## Fitur Unggulan
 
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <h4>🔍 Direktori Pakar & Profil Peneliti</h4>
+      <h4>Direktori Pakar & Profil Peneliti</h4>
       Temukan dosen dan peneliti UNIB berdasarkan nama, fakultas, atau bidang keahlian, lengkap dengan daftar karya dan rekam jejak akademiknya.
     </td>
     <td width="50%" valign="top">
-      <h4>📖 Katalog Karya Ilmiah & HKI</h4>
+      <h4>Katalog Karya Ilmiah & HKI</h4>
       Jelajahi puluhan ribu publikasi ilmiah, proyek penelitian, pengabdian kepada masyarakat, dan kekayaan intelektual dalam satu pencarian cepat.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4>🕸️ Peta Jejaring Kolaborasi</h4>
+      <h4>Peta Jejaring Kolaborasi</h4>
       Lihat keterhubungan dan hubungan kerja sama antar-peneliti secara visual untuk membuka peluang riset lintas bidang maupun lintas kampus.
     </td>
     <td width="50%" valign="top">
-      <h4>🤖 Rekomendasi Karya Serupa</h4>
+      <h4>Rekomendasi Karya Serupa</h4>
       Temukan publikasi dan proyek yang relevan secara otomatis, mendukung pencarian judul maupun topik dalam bahasa Indonesia dan Inggris.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h4>🌱 Pemetaan 17 Tujuan SDGs</h4>
+      <h4>Pemetaan 17 Tujuan SDGs</h4>
       Karya riset dikelompokkan ke 17 tujuan pembangunan berkelanjutan dengan bantuan kecerdasan buatan yang tetap ditinjau oleh tim pengelola kampus.
     </td>
     <td width="50%" valign="top">
-      <h4>🗂️ Portal Kurasi & Impor CSV</h4>
+      <h4>Portal Kurasi & Impor CSV</h4>
       Ruang kerja khusus bagi Operator dan Admin untuk memperbarui data peneliti, mengimpor katalog CSV, dan menjaga keakuratan data portal.
     </td>
   </tr>
@@ -132,7 +126,7 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="sdgs"></a>
 
-## 🌍 Mendukung 17 Tujuan SDGs
+## Mendukung 17 Tujuan SDGs
 
 Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangunan Berkelanjutan (SDGs)** sehingga kontribusi Universitas Bengkulu terhadap isu lingkungan, sosial, ekonomi, pesisir, dan hutan hujan tropis terlihat jelas:
 
@@ -164,20 +158,20 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="peran"></a>
 
-## 🎭 Peran Pengguna
+## Peran Pengguna
 
 <table width="100%">
   <tr>
     <td width="33%" valign="top">
-      <h4>🌐 Publik & Mitra</h4>
+      <h4>Publik & Mitra</h4>
       Bebas menjelajahi profil pakar, katalog riset & HKI, peta kolaborasi, dan topik SDGs secara terbuka tanpa harus login.
     </td>
     <td width="33%" valign="top">
-      <h4>🛠️ Operator</h4>
+      <h4>Operator</h4>
       Mengelola pembaruan data peneliti, mengimpor katalog karya melalui CSV, serta meninjau kandidat label SDGs sebelum tayang.
     </td>
     <td width="33%" valign="top">
-      <h4>👑 Admin</h4>
+      <h4>Admin</h4>
       Mengelola akun pengguna, menyetujui pengajuan perubahan dari Operator, dan menjaga kualitas keseluruhan data portal.
     </td>
   </tr>
@@ -185,7 +179,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 ---
 
-## 🧰 Dibangun Dengan
+## Dibangun Dengan
 
 <div align="center">
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
@@ -202,7 +196,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="jalankan"></a>
 
-## 🚀 Mulai Menjalankan
+## Mulai Menjalankan
 
 1. **Pasang dependensi** di folder utama dan folder backend:
    ```bash
@@ -216,10 +210,10 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
    ```bash
    npm run dev
    ```
-   Lalu buka `http://localhost:5173` di browser Anda ✨
+   Lalu buka `http://localhost:5173` di browser Anda.
 
 <details>
-<summary>💡 <b>Tips Pengguna Windows PowerShell & Template Impor CSV</b></summary>
+<summary><b>Tips Pengguna Windows PowerShell & Template Impor CSV</b></summary>
 
 - Jika Windows PowerShell memblokir perintah `npm`, gunakan `npm.cmd install` dan `npm.cmd run dev`.
 - Untuk mencoba fitur impor data di dashboard Operator, tersedia contoh berkas CSV siap pakai di [contoh csv import/README.md](contoh%20csv%20import/README.md).
@@ -230,12 +224,12 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="tim"></a>
 
-## 👥 Tim Pengembang Capstone
+## Tim Pengembang Capstone
 
 <div align="center">
 
 Dikembangkan sebagai **Capstone Project — Program Studi Informatika, Fakultas Teknik, Universitas Bengkulu (2026)**  
-👩‍🏫 **Dosen Pembimbing:** **Ir. Tiara Eka Putri, S.T., M.Kom.**
+**Dosen Pembimbing:** **Ir. Tiara Eka Putri, S.T., M.Kom.**
 
 </div>
 
@@ -244,25 +238,25 @@ Dikembangkan sebagai **Capstone Project — Program Studi Informatika, Fakultas 
 <table width="100%">
   <tr>
     <td width="33%" valign="top">
-      <h4>🎨 Frontend</h4>
-      • <b>Nayla Viona Azahra</b><br />
+      <h4>Frontend</h4>
+      1. <b>Nayla Viona Azahra</b><br />
       <sub><code>G1A024045</code> · Kelompok 3A</sub><br /><br />
-      • <b>Angelita Rahmatun Annisa</b><br />
+      2. <b>Angelita Rahmatun Annisa</b><br />
       <sub><code>G1A024067</code> · Kelompok 4A</sub>
     </td>
     <td width="33%" valign="top">
-      <h4>⚙️ Backend</h4>
-      • <b>Muhammad Fikran Al Farizi</b><br />
-      <sub><code>G1A024025</code> · Kelompok 4A</sub><br /><br />
-      • <b>Muhammad Arif Rahman Hakim</b><br />
-      <sub><code>G1A024109</code> · Kelompok 3A</sub>
+      <h4>Backend</h4>
+      1. <b>Muhammad Arif Rahman Hakim</b><br />
+      <sub><code>G1A024109</code> · Kelompok 3A</sub><br /><br />
+      2. <b>Muhammad Fikran Al Farizi</b><br />
+      <sub><code>G1A024025</code> · Kelompok 4A</sub>
     </td>
     <td width="33%" valign="top">
-      <h4>📊 Data</h4>
-      • <b>Gusti Revalion Putrada</b><br />
-      <sub><code>G1A024081</code> · Kelompok 4A</sub><br /><br />
-      • <b>Rofid Fadhil</b><br />
-      <sub><code>G1A024065</code> · Kelompok 3A</sub>
+      <h4>Data</h4>
+      1. <b>Rofid Fadhil</b><br />
+      <sub><code>G1A024065</code> · Kelompok 3A</sub><br /><br />
+      2. <b>Gusti Revalion Putrada</b><br />
+      <sub><code>G1A024081</code> · Kelompok 4A</sub>
     </td>
   </tr>
 </table>
@@ -270,5 +264,5 @@ Dikembangkan sebagai **Capstone Project — Program Studi Informatika, Fakultas 
 ---
 
 <div align="center">
-  <sub>💙 Dibuat dengan penuh dedikasi oleh Tim Capstone UNIB Scholar · Informatika Universitas Bengkulu (2026)</sub>
+  <sub>UNIB Scholar · Program Studi Informatika, Fakultas Teknik, Universitas Bengkulu (2026)</sub>
 </div>
