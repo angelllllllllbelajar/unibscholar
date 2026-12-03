@@ -1,0 +1,3 @@
+﻿__entity,name,nidn,rank,faculty,department,institution,email,orcid,scopus,scholar,sinta,researchTopics,photo,sdgAssignments
+researchers,"Dr. Contoh Peneliti Pertama, M.Kom.",0011223301,lektor,,Teknik Informatika (S1),Universitas Bengkulu,contoh.peneliti1@unib.ac.id,0000-0001-2345-6781,57200000001,SCHOLARCONTOH1,9900001,"[""Artificial Intelligence"",""Data Mining""]",,[]
+researchers,"Prof. Dr. Contoh Peneliti Kedua, M.Si.",0011223302,guru_besar,,Ilmu Kelautan (S1),Universitas Bengkulu,contoh.peneliti2@unib.ac.id,0000-0001-2345-6782,57200000002,SCHOLARCONTOH2,9900002,"[""Konservasi Pesisir"",""Ekologi Laut""]",,[]

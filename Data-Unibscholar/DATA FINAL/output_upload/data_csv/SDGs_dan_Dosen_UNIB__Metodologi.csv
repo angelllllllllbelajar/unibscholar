@@ -1,0 +1,15 @@
+﻿KETERANGAN
+METODE KLASIFIKASI SDGs
+1) Setiap judul dinormalisasi lalu dicocokkan dengan kamus kata kunci SDGs bilingual (Indonesia-Inggris) untuk 17 SDGs.
+"   Kata kunci 'kuat' (spesifik) berbobot 3, kata kunci 'umum' berbobot 1. SDG dengan skor tertinggi = SDG UTAMA."
+   SDG lain dengan skor >= 3 dicatat sebagai SDG TERKAIT LAINNYA.
+"2) Bila judul tidak mengandung kata kunci, dipakai nama jurnal/skema/ringkasan (bila ada)."
+"3) Bila tetap tidak ada, judul diprediksi model Naive Bayes yang dilatih dari judul berkeyakinan tinggi (tahap 1)."
+"   Kolom TINGKAT_KEYAKINAN: Tinggi (kata kunci kuat), Sedang (kata kunci lemah / jurnal / model p>=0.6), Rendah (model p<0.6)."
+""
+PENCOCOKAN DOSEN UNIB
+- Google Scholar: memakai ID SINTA + pencocokan nama penulis pada kolom Penulis & Dosen UNIB Terkait.
+- Pengabdian: nama ketua/anggota + ID SINTA dari kolom profil_personil_json.
+"- Penelitian, Garuda, Buku, HKI: pencocokan nama lengkap (gelar akademik dibersihkan; toleran variasi ejaan & inisial)."
+- Scopus & WoS: pencocokan nama belakang + inisial (mis. 'Mase L.Z.' = LINDUNG ZALBUIN MASE) serta pencocokan silang judul identik lintas sumber.
+- Judul yang sama dari beberapa sumber hanya dihitung sekali per dosen (deduplikasi berdasarkan judul).

@@ -1,0 +1,26 @@
+﻿SDG,NAMA SDG,JUMLAH JUDUL (SDG UTAMA),PERSENTASE
+SDG 1,Tanpa Kemiskinan,7.0,0.69
+SDG 2,Tanpa Kelaparan,124.0,12.29
+SDG 3,Kehidupan Sehat dan Sejahtera,202.0,20.02
+SDG 4,Pendidikan Berkualitas,257.0,25.47
+SDG 5,Kesetaraan Gender,18.0,1.78
+SDG 6,Air Bersih dan Sanitasi Layak,1.0,0.1
+SDG 7,Energi Bersih dan Terjangkau,6.0,0.59
+SDG 8,Pekerjaan Layak dan Pertumbuhan Ekonomi,105.0,10.41
+SDG 9,"Industri, Inovasi dan Infrastruktur",57.0,5.65
+SDG 10,Berkurangnya Kesenjangan,8.0,0.79
+SDG 11,Kota dan Permukiman yang Berkelanjutan,24.0,2.38
+SDG 12,Konsumsi dan Produksi yang Bertanggung Jawab,14.0,1.39
+SDG 13,Penanganan Perubahan Iklim,2.0,0.2
+SDG 14,Ekosistem Lautan,15.0,1.49
+SDG 15,Ekosistem Daratan,36.0,3.57
+SDG 16,"Perdamaian, Keadilan dan Kelembagaan yang Tangguh",127.0,12.59
+SDG 17,Kemitraan untuk Mencapai Tujuan,6.0,0.59
+,,,
+Kata kunci judul (kuat),,799.0,
+Kata kunci judul (lemah),,112.0,
+Prediksi model Naive Bayes,,98.0,
+,,,
+Tinggi,,799.0,
+Sedang,,171.0,
+Rendah,,39.0,

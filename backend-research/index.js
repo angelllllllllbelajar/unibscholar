@@ -9,7 +9,7 @@ const facultyDepartmentData = require('./faculty-departments.json');
 const app = express();
 app.use(cors());
 app.use(express.json());
-registerAdminWorkflow(app, pool);
+registerAdminWorkflow(app, pool, { getLecturerRoster, normalizeLecturerName });
 
 const lecturerWorkbookPath = path.join(
   __dirname,
@@ -1047,6 +1047,113 @@ const collaborationNetworkProxy = async (req, res) => {
 app.use('/researchers/collaboration-network', collaborationNetworkProxy);
 app.use(collaborationNetworkPrefix, collaborationNetworkProxy);
 
+const similarityModelServiceUrl =
+  process.env.SIMILARITY_MODEL_SERVICE_URL || 'http://127.0.0.1:8769';
+
+function normalizeSimilarityTitle(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+async function fetchSimilarityRecommendations(payload, timeoutMs = 4000) {
+  try {
+    const response = await fetch(
+      new URL('/recommend', similarityModelServiceUrl),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(timeoutMs),
+      }
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    return Array.isArray(data?.recommendations) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
+app.get('/api/similarity/health', async (_req, res) => {
+  try {
+    const response = await fetch(
+      new URL('/health', similarityModelServiceUrl),
+      { signal: AbortSignal.timeout(4000) }
+    );
+    const body = await response.text();
+    const contentType = response.headers.get('content-type');
+    if (contentType) res.set('Content-Type', contentType);
+    return res.status(response.status).send(body);
+  } catch (err) {
+    console.error('Similarity model health error:', err);
+    return res.status(503).json({ error: 'Layanan model similarity v11 tidak tersedia.' });
+  }
+});
+
+app.post('/api/similarity/recommend', async (req, res) => {
+  try {
+    const response = await fetch(
+      new URL('/recommend', similarityModelServiceUrl),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(req.body ?? {}),
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    const body = await response.text();
+    const contentType = response.headers.get('content-type');
+    if (contentType) res.set('Content-Type', contentType);
+    return res.status(response.status).send(body);
+  } catch (err) {
+    console.error('Similarity model recommend error:', err);
+    return res.status(503).json({ error: 'Layanan model similarity v11 tidak tersedia.' });
+  }
+});
+
+const sdgModelServiceUrl =
+  process.env.SDG_MODEL_SERVICE_URL || 'http://127.0.0.1:8770';
+
+app.get('/api/sdg-model/health', async (_req, res) => {
+  try {
+    const response = await fetch(
+      new URL('/health', sdgModelServiceUrl),
+      { signal: AbortSignal.timeout(4000) }
+    );
+    const body = await response.text();
+    const contentType = response.headers.get('content-type');
+    if (contentType) res.set('Content-Type', contentType);
+    return res.status(response.status).send(body);
+  } catch (err) {
+    console.error('SDG model health error:', err);
+    return res.status(503).json({ error: 'Layanan model kandidat SDG tidak tersedia.' });
+  }
+});
+
+app.post('/api/sdg-model/predict', async (req, res) => {
+  try {
+    const response = await fetch(
+      new URL('/predict', sdgModelServiceUrl),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(req.body ?? {}),
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+    const body = await response.text();
+    const contentType = response.headers.get('content-type');
+    if (contentType) res.set('Content-Type', contentType);
+    return res.status(response.status).send(body);
+  } catch (err) {
+    console.error('SDG model predict error:', err);
+    return res.status(503).json({ error: 'Layanan model kandidat SDG tidak tersedia.' });
+  }
+});
+
 // SDG yang terhubung ke setiap publikasi melalui tabel relasi.
 app.get('/publication-sdgs', async (req, res) => {
   try {
@@ -1069,7 +1176,7 @@ app.get('/researchers/:id/contact', async (req, res) => {
   try {
     const researcherId = req.params.id;
     const [researchers] = await pool.query(
-      'SELECT id, full_name FROM researchers WHERE id = ? OR sinta_id = ?',
+      'SELECT id, full_name, email FROM researchers WHERE id = ? OR sinta_id = ?',
       [researcherId, researcherId]
     );
 
@@ -1077,27 +1184,44 @@ app.get('/researchers/:id/contact', async (req, res) => {
       return res.status(404).json({ error: 'Peneliti tidak ditemukan.' });
     }
 
+    const dbEmail = String(researchers[0].email ?? '').trim();
     const researcherName = normalizeLecturerName(researchers[0].full_name);
-    const matchingLecturers = (await getLecturerRoster()).filter(
-      (lecturer) => normalizeLecturerName(lecturer.name) === researcherName
-    );
+    let matchingLecturers = [];
+    try {
+      matchingLecturers = (await getLecturerRoster()).filter(
+        (lecturer) => normalizeLecturerName(lecturer.name) === researcherName
+      );
+    } catch (rosterErr) {
+      if (!dbEmail) throw rosterErr;
+    }
+
+    if (matchingLecturers.length === 1) {
+      const lecturer = matchingLecturers[0];
+      return res.json({
+        data: {
+          nip: lecturer.nip || null,
+          name: lecturer.name,
+          email: dbEmail || lecturer.email || null,
+          unit: lecturer.unit || null
+        }
+      });
+    }
+
+    if (dbEmail) {
+      return res.json({
+        data: {
+          nip: null,
+          name: researchers[0].full_name,
+          email: dbEmail,
+          unit: null
+        }
+      });
+    }
 
     if (matchingLecturers.length === 0) {
       return res.status(404).json({ error: 'Kontak dosen tidak ditemukan pada data UNIB.' });
     }
-    if (matchingLecturers.length > 1) {
-      return res.status(409).json({ error: 'Nama dosen cocok dengan beberapa kontak; email tidak dapat dipastikan.' });
-    }
-
-    const lecturer = matchingLecturers[0];
-    res.json({
-      data: {
-        nip: lecturer.nip || null,
-        name: lecturer.name,
-        email: lecturer.email || null,
-        unit: lecturer.unit || null
-      }
-    });
+    return res.status(409).json({ error: 'Nama dosen cocok dengan beberapa kontak; email tidak dapat dipastikan.' });
   } catch (err) {
     console.error('Database error (researcher contact):', err);
     res.status(500).json({ error: err.message });
@@ -1618,30 +1742,100 @@ app.get('/publications/:id/similar', async (req, res) => {
   `;
 
   try {
-    const [[targetRows], [candidateRows]] = await Promise.all([
-      pool.query(`${withTopics} WHERE p.id = ? LIMIT 1`, [publicationId]),
-      pool.query(`${withTopics} WHERE p.id <> ?`, [publicationId])
-    ]);
-
+    const [targetRows] = await pool.query(`${withTopics} WHERE p.id = ? LIMIT 1`, [publicationId]);
     if (!targetRows.length) {
       return res.status(404).json({ error: 'Publikasi tidak ditemukan.' });
     }
 
     const target = targetRows[0];
-    const data = candidateRows
-      .map((candidate) => ({
-        ...candidate,
-        topics: getPublicationTopics(candidate),
-        similarity_percent: Math.round(publicationSimilarityScore(target, candidate) * 100)
-      }))
-      .filter((candidate) => candidate.similarity_percent > 0)
-      .sort((left, right) =>
-        right.similarity_percent - left.similarity_percent ||
-        String(left.title || '').localeCompare(String(right.title || ''))
-      )
-      .slice(0, 4);
+    const targetTopics = getPublicationTopics(target);
+    const modelResult = await fetchSimilarityRecommendations({
+      query: {
+        title: target.title,
+        research_topic: targetTopics[0] || '',
+        keywords: targetTopics.join(', '),
+      },
+      item_type: 'publication',
+      top_k: 25,
+    });
 
-    res.json({ data });
+    const selected = [];
+    const selectedIds = new Set([Number(target.id)]);
+    let modelUsed = false;
+
+    if (modelResult?.recommendations?.length) {
+      const rawTitles = [
+        ...new Set(
+          modelResult.recommendations
+            .map((rec) => String(rec.title || '').trim().toLowerCase())
+            .filter(Boolean)
+        ),
+      ];
+      if (rawTitles.length > 0) {
+        const [matchedRows] = await pool.query(
+          `${withTopics} WHERE p.id <> ? AND LOWER(TRIM(p.title)) IN (${rawTitles.map(() => '?').join(', ')})`,
+          [publicationId, ...rawTitles]
+        );
+        const rowsByNormTitle = new Map();
+        for (const row of matchedRows) {
+          const key = normalizeSimilarityTitle(row.title);
+          if (!key) continue;
+          const list = rowsByNormTitle.get(key) || [];
+          list.push(row);
+          rowsByNormTitle.set(key, list);
+        }
+
+        for (const rec of modelResult.recommendations) {
+          if (selected.length >= 4) break;
+          const scorePercent = Math.round(Number(rec.similarity_percent) || 0);
+          if (scorePercent <= 0) continue;
+          const candidates = (rowsByNormTitle.get(normalizeSimilarityTitle(rec.title)) || [])
+            .filter((row) => !selectedIds.has(Number(row.id)));
+          if (!candidates.length) continue;
+          const recYear = Number(rec.year) || null;
+          const bestRow = (recYear
+            ? candidates.find((row) => {
+                const rowYear = row.publication_date ? Number(String(row.publication_date).slice(0, 4)) : null;
+                return rowYear === recYear;
+              })
+            : null) || candidates[0];
+          selectedIds.add(Number(bestRow.id));
+          selected.push({
+            ...bestRow,
+            topics: getPublicationTopics(bestRow),
+            similarity_percent: Math.max(1, scorePercent),
+            shared_terms: Array.isArray(rec.shared_terms) ? rec.shared_terms : [],
+            similarity_source: 'unib-content-similarity-11',
+          });
+          modelUsed = true;
+        }
+      }
+    }
+
+    if (selected.length < 4) {
+      const [candidateRows] = await pool.query(`${withTopics} WHERE p.id <> ?`, [publicationId]);
+      const fallback = candidateRows
+        .filter((candidate) => !selectedIds.has(Number(candidate.id)))
+        .map((candidate) => ({
+          ...candidate,
+          topics: getPublicationTopics(candidate),
+          similarity_percent: Math.round(publicationSimilarityScore(target, candidate) * 100),
+          similarity_source: 'heuristic',
+        }))
+        .filter((candidate) => candidate.similarity_percent > 0)
+        .sort((left, right) =>
+          right.similarity_percent - left.similarity_percent ||
+          String(left.title || '').localeCompare(String(right.title || ''))
+        )
+        .slice(0, 4 - selected.length);
+      selected.push(...fallback);
+    }
+
+    res.json({
+      data: selected.slice(0, 4),
+      model: modelUsed ? 'unib-content-similarity-11' : 'heuristic',
+      score_note: modelResult?.score_note || null,
+    });
   } catch (error) {
     console.error('Database error (similar publications):', error);
     res.status(500).json({ error: 'Gagal mengambil publikasi serupa.' });
@@ -1947,44 +2141,116 @@ app.get('/projects/:id/similar', async (req, res) => {
       return res.status(404).json({ error: 'Proyek tidak ditemukan.' });
     }
 
-    const [candidateRows] = await pool.query(
-      `SELECT activity.*
-       FROM (${projectFeedQuery}) activity
-       WHERE activity.id <> ?`,
-      [projectId]
-    );
-    const [[projectResearcherRows], [researcherRows]] = await Promise.all([
-      pool.query(
-        `SELECT 'research' AS source_type, research_record_id AS source_id, researcher_id
-         FROM research_record_researchers
-         UNION ALL
-         SELECT 'community_service' AS source_type, community_service_id AS source_id, researcher_id
-         FROM community_service_researchers`
-      ),
-      pool.query(`SELECT id, full_name FROM researchers WHERE full_name IS NOT NULL AND full_name <> ''`)
-    ]);
-    const collaborationIndex = buildProjectCollaborationIndex(
-      [...targetRows, ...candidateRows],
-      researcherRows,
-      projectResearcherRows
-    );
-    const data = candidateRows
-      .filter((candidate) => !excludedProjectIdSet.has(String(candidate.id)))
-      .map((candidate) => ({
-        ...candidate,
-        similarity_percent: Math.round(
-          projectSimilarityScore(targetRows[0], candidate, collaborationIndex) * 100
-        ),
-        topics: getProjectTopics(candidate),
-      }))
-      .filter((candidate) => candidate.similarity_percent > 0)
-      .sort((left, right) =>
-        right.similarity_percent - left.similarity_percent ||
-        String(left.title || '').localeCompare(String(right.title || ''))
-      )
-      .slice(0, 4);
+    const target = targetRows[0];
+    const targetTopics = getProjectTopics(target);
+    const modelResult = await fetchSimilarityRecommendations({
+      query: {
+        title: target.title,
+        research_topic: targetTopics[0] || '',
+        keywords: target.keywords || '',
+      },
+      item_type: 'project',
+      top_k: 25,
+    });
 
-    res.json({ data });
+    const selected = [];
+    const selectedIds = new Set([String(target.id)]);
+    let modelUsed = false;
+
+    if (modelResult?.recommendations?.length) {
+      const rawTitles = [
+        ...new Set(
+          modelResult.recommendations
+            .map((rec) => String(rec.title || '').trim().toLowerCase())
+            .filter(Boolean)
+        ),
+      ];
+      if (rawTitles.length > 0) {
+        const [matchedRows] = await pool.query(
+          `SELECT activity.*
+           FROM (${projectFeedQuery}) activity
+           WHERE activity.id <> ? AND LOWER(TRIM(activity.title)) IN (${rawTitles.map(() => '?').join(', ')})`,
+          [projectId, ...rawTitles]
+        );
+        const rowsByNormTitle = new Map();
+        for (const row of matchedRows) {
+          const key = normalizeSimilarityTitle(row.title);
+          if (!key) continue;
+          const list = rowsByNormTitle.get(key) || [];
+          list.push(row);
+          rowsByNormTitle.set(key, list);
+        }
+
+        for (const rec of modelResult.recommendations) {
+          if (selected.length >= 4) break;
+          const scorePercent = Math.round(Number(rec.similarity_percent) || 0);
+          if (scorePercent <= 0) continue;
+          const candidates = (rowsByNormTitle.get(normalizeSimilarityTitle(rec.title)) || [])
+            .filter((row) => !selectedIds.has(String(row.id)) && !excludedProjectIdSet.has(String(row.id)));
+          if (!candidates.length) continue;
+          const recYear = Number(rec.year) || null;
+          const bestRow = (recYear
+            ? candidates.find((row) => Number(row.year) === recYear)
+            : null) || candidates[0];
+          selectedIds.add(String(bestRow.id));
+          selected.push({
+            ...bestRow,
+            similarity_percent: Math.max(1, scorePercent),
+            topics: getProjectTopics(bestRow),
+            shared_terms: Array.isArray(rec.shared_terms) ? rec.shared_terms : [],
+            similarity_source: 'unib-content-similarity-11',
+          });
+          modelUsed = true;
+        }
+      }
+    }
+
+    if (selected.length < 4) {
+      const [candidateRows] = await pool.query(
+        `SELECT activity.*
+         FROM (${projectFeedQuery}) activity
+         WHERE activity.id <> ?`,
+        [projectId]
+      );
+      const [[projectResearcherRows], [researcherRows]] = await Promise.all([
+        pool.query(
+          `SELECT 'research' AS source_type, research_record_id AS source_id, researcher_id
+           FROM research_record_researchers
+           UNION ALL
+           SELECT 'community_service' AS source_type, community_service_id AS source_id, researcher_id
+           FROM community_service_researchers`
+        ),
+        pool.query(`SELECT id, full_name FROM researchers WHERE full_name IS NOT NULL AND full_name <> ''`)
+      ]);
+      const collaborationIndex = buildProjectCollaborationIndex(
+        [...targetRows, ...candidateRows],
+        researcherRows,
+        projectResearcherRows
+      );
+      const fallback = candidateRows
+        .filter((candidate) => !selectedIds.has(String(candidate.id)) && !excludedProjectIdSet.has(String(candidate.id)))
+        .map((candidate) => ({
+          ...candidate,
+          similarity_percent: Math.round(
+            projectSimilarityScore(target, candidate, collaborationIndex) * 100
+          ),
+          topics: getProjectTopics(candidate),
+          similarity_source: 'heuristic',
+        }))
+        .filter((candidate) => candidate.similarity_percent > 0)
+        .sort((left, right) =>
+          right.similarity_percent - left.similarity_percent ||
+          String(left.title || '').localeCompare(String(right.title || ''))
+        )
+        .slice(0, 4 - selected.length);
+      selected.push(...fallback);
+    }
+
+    res.json({
+      data: selected.slice(0, 4),
+      model: modelUsed ? 'unib-content-similarity-11' : 'heuristic',
+      score_note: modelResult?.score_note || null,
+    });
   } catch (error) {
     console.error('Database error (similar projects):', error);
     res.status(500).json({ error: 'Gagal mengambil proyek serupa.' });

@@ -53,7 +53,7 @@ function formatSqlDate(value) {
     : String(value).slice(0, 10);
 }
 
-function normalizeResearcher(row) {
+function normalizeResearcher(row, fallbackEmail = '') {
   return {
     id: Number(row.id),
     name: row.full_name,
@@ -61,7 +61,7 @@ function normalizeResearcher(row) {
     rank: row.academic_rank ?? '',
     faculty: row.faculty_code ?? row.institution ?? '',
     department: row.department ?? '',
-    email: row.email ?? '',
+    email: row.email || fallbackEmail || '',
     orcid: row.orcid ?? '',
     scopus: row.scopus_id ?? '',
     scholar: row.scholar_id ?? '',
@@ -174,7 +174,31 @@ function normalizeIpr(row) {
   };
 }
 
-async function loadRecords(pool, entity) {
+async function buildUniqueEmailMap(getLecturerRoster, normalizeLecturerName) {
+  if (typeof getLecturerRoster !== 'function' || typeof normalizeLecturerName !== 'function') {
+    return new Map();
+  }
+  try {
+    const roster = await getLecturerRoster();
+    const grouped = new Map();
+    for (const lecturer of roster) {
+      const key = normalizeLecturerName(lecturer.name);
+      if (!key) continue;
+      const list = grouped.get(key) ?? [];
+      list.push(String(lecturer.email ?? '').trim());
+      grouped.set(key, list);
+    }
+    const unique = new Map();
+    for (const [key, emails] of grouped.entries()) {
+      if (emails.length === 1 && emails[0]) unique.set(key, emails[0]);
+    }
+    return unique;
+  } catch {
+    return new Map();
+  }
+}
+
+async function loadRecords(pool, entity, options = {}) {
   if (entity === 'researchers') {
     const [rows] = await pool.query(`
       SELECT r.*, f.code AS faculty_code
@@ -182,7 +206,16 @@ async function loadRecords(pool, entity) {
       LEFT JOIN faculties f ON f.id = r.faculty_id
       ORDER BY r.full_name, r.id
     `);
-    return rows.map(normalizeResearcher);
+    const emailByName = await buildUniqueEmailMap(
+      options.getLecturerRoster,
+      options.normalizeLecturerName
+    );
+    return rows.map((row) => {
+      const fallbackEmail = typeof options.normalizeLecturerName === 'function'
+        ? (emailByName.get(options.normalizeLecturerName(row.full_name)) ?? '')
+        : '';
+      return normalizeResearcher(row, fallbackEmail);
+    });
   }
   if (entity === 'publications') {
     const [rows] = await pool.query(`
@@ -244,7 +277,7 @@ async function facultyId(pool, value) {
   const faculty = toString(value);
   if (!faculty) return null;
   const [rows] = await pool.query(
-    `SELECT id FROM faculties WHERE code = ? OR full_name = ? LIMIT 1`,
+    `SELECT id FROM faculties WHERE LOWER(code) = LOWER(?) OR LOWER(full_name) = LOWER(?) LIMIT 1`,
     [faculty, faculty]
   );
   return rows[0]?.id ?? null;
@@ -271,16 +304,28 @@ async function applyResearcher(pool, connection, request) {
     return;
   }
 
+  let existingInstitution = null;
+  if (request.action === 'edit') {
+    const [existingRows] = await connection.query(
+      'SELECT institution FROM researchers WHERE id = ? LIMIT 1',
+      [targetId]
+    );
+    existingInstitution = existingRows[0]?.institution ?? null;
+  }
+
   const facultyName = toString(payload.faculty);
   const faculty = await facultyId(pool, facultyName);
-  if (facultyName && !faculty) throw new Error('The selected faculty does not exist in the database.');
+  const institution = toString(payload.institution)
+    || (!faculty && facultyName ? facultyName : '')
+    || existingInstitution
+    || null;
   const values = {
     full_name: toString(payload.name ?? payload.full_name),
     nidn: toString(payload.nidn) || null,
     academic_rank: rankValue(payload.rank ?? payload.academic_rank),
     faculty_id: faculty,
     department: toString(payload.department) || null,
-    institution: toString(payload.institution) || null,
+    institution,
     email: toString(payload.email) || null,
     orcid: toString(payload.orcid) || null,
     scopus_id: toString(payload.scopus ?? payload.scopus_id) || null,
@@ -566,7 +611,7 @@ async function applyIpr(connection, request) {
   }
 }
 
-function registerAdminWorkflow(app, pool) {
+function registerAdminWorkflow(app, pool, options = {}) {
   const normalizeSubmission = (input) => {
     const { entity, action, targetId, payload, label } = input ?? {};
     if (!ENTITIES.has(entity) || !ACTIONS.has(action)) {
@@ -812,7 +857,12 @@ function registerAdminWorkflow(app, pool) {
   app.get('/admin/records/:entity', authenticate, requireRole('admin', 'operator'), async (req, res) => {
     try {
       if (!ENTITIES.has(req.params.entity)) return res.status(404).json({ error: 'Unknown entity.' });
-      res.json({ data: await loadRecords(pool, req.params.entity) });
+      res.json({
+        data: await loadRecords(pool, req.params.entity, {
+          getLecturerRoster: options.getLecturerRoster,
+          normalizeLecturerName: options.normalizeLecturerName,
+        }),
+      });
     } catch (error) {
       console.error('Admin record load failed:', error);
       res.status(500).json({ error: 'Unable to load records.' });

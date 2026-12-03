@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run start-backend\" \"npm run start-frontend\" \"npm run start-collaboration-network\"",
+    "dev": "concurrently \"npm run start-backend\" \"npm run start-frontend\" \"npm run start-collaboration-network\" \"npm run start-similarity-model\" \"npm run start-sdg-model\"",
     "start-frontend": "vite",
-    "start-backend": "node ../Backend-Research/index.js",
-    "start-collaboration-network": "python \"../Backend-Research/model relasi siap/server.py\" --port 8768",
+    "start-backend": "npm --prefix backend-research start",
+    "start-collaboration-network": "python \"./backend-research/model relasi siap/server.py\" --model \"./backend-research/model relasi siap/model.json\" --port 8768",
+    "start-similarity-model": "backend-research\\.venv-similarity\\Scripts\\python.exe backend-research\\similarity-server.py --port 8769",
+    "start-sdg-model": "backend-research\\.venv-similarity\\Scripts\\python.exe backend-research\\sdg-server.py --port 8770",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

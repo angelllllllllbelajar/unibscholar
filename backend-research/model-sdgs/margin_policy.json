@@ -1,0 +1,18 @@
+{
+  "model_sha256": "64732afd56e78b74b062530b7e456428b4bb1c53ecb7536993892e170026e787",
+  "selection": "threshold selected from validation ranking for about 50% validation coverage",
+  "choice": {
+    "target_validation_coverage": 0.5,
+    "threshold": 2.481742050084728,
+    "validation_coverage": 0.5,
+    "validation_agreement_with_automatic_labels": 0.9769230769230769,
+    "diagnostic_test_coverage": 0.4742857142857143,
+    "diagnostic_test_agreement_with_automatic_labels": 0.963855421686747,
+    "diagnostic_test_accepted": 249,
+    "diagnostic_test_total": 525
+  },
+  "margin_is_probability": false,
+  "auto_approve": false,
+  "required_result_status": "needs_human_review",
+  "note": "This review-ranking threshold was measured against unverified automatic/keyword labels on a repeatedly used diagnostic holdout. Passing the screen is not a verified SDG assignment."
+}

@@ -1,0 +1,15 @@
+{
+  "package": "Siap SDGs Model",
+  "created_date": "2026-11-19",
+  "files": {
+    "blended_svm.py": "ec11c3829c88f58d6073559baffca170aeeb75a6cbbe30a4d613cb122a781d41",
+    "margin_policy.json": "48d0bab82558cdb362c26e3f532f9b6289a7ec81e15f0b4a04d13afab6b96fe7",
+    "model.joblib": "64732afd56e78b74b062530b7e456428b4bb1c53ecb7536993892e170026e787",
+    "MODEL_CARD.md": "7ca3c98dfa9ee326d3ed6ae5ee9d0aae093381d0c060a90fae55d7e51ecd792c",
+    "nb_weighted_svm.py": "1320f9a85cbc547d9239341739ad832ddf38635d1c43ef50e09124e6ef80fe7a",
+    "predict_source_model.py": "3cb8f97499443b2950d1ac876bc76e251aebd82fa9acc2a40b9a0444ae1950fe",
+    "README_BACKEND.md": "c10b41296a5393e4f55c02b1af601e42665b0dd3af07e0c2b7f4a49e8e112178",
+    "requirements.txt": "6fc261baeeed21ff07149bd8130d11e92c40dc9c824a5cf2d4966850c6c24793",
+    "service_adapter.py": "070cbda655044aa4785d3b769ea698cc62572ae86b6870d862b5e38e8a769c80"
+  }
+}

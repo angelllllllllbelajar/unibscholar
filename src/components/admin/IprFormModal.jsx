@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Combobox from "./Combobox";
+import SdgModelSuggestionBox from "./SdgModelSuggestionBox";
 import { lockScroll, unlockScroll } from "../../utils/scrollLock";
 import { SDG_FORM_OPTIONS, SDG_STYLES } from "../../data/adminPublicationsData";
 import {
@@ -302,6 +303,13 @@ export default function IprFormModal({ mode, ipr, onClose, onSave, suspendEscape
               Add SDG
             </button>
           </div>
+          <SdgModelSuggestionBox
+            title={form.title}
+            selectedSdgs={form.sdgs}
+            onAddSdg={(id) =>
+              setForm((f) => (f.sdgs.includes(id) ? f : { ...f, sdgs: [...f.sdgs, id] }))
+            }
+          />
         </div>
 
         <div className="pjm-foot">
