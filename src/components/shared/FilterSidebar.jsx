@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "../../styles/components/filter-sidebar.css";
 
 const FunnelIcon = () => (
@@ -36,10 +36,24 @@ const SearchMiniIcon = () => (
 
 /** Sidebar shell: header with reset action + stacked section cards. */
 export function FilterSidebar({ onReset, children, sticky = false }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
     <aside className={`filter-aside${sticky ? " filter-aside--sticky" : ""}`}>
       <div className="filter-header">
-        <div className="filter-header__title">
+        <button
+          type="button"
+          className="filter-mobile-toggle"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <span className="filter-header__title">
+            <FunnelIcon />
+            Filter
+          </span>
+          <ChevronIcon open={mobileOpen} />
+        </button>
+        <div className="filter-header__title filter-header__title--desktop">
           <FunnelIcon />
           Filter
         </div>
@@ -47,7 +61,9 @@ export function FilterSidebar({ onReset, children, sticky = false }) {
           Reset filters
         </button>
       </div>
-      {children}
+      <div className={`filter-body${mobileOpen ? " filter-body--open" : ""}`}>
+        {children}
+      </div>
     </aside>
   );
 }

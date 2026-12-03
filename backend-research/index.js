@@ -461,6 +461,47 @@ function buildPublicationAuthorIndex(researchers) {
   );
 }
 
+function buildAllUnibAuthorAliases(researchers) {
+  const aliases = new Set();
+  for (const researcher of researchers) {
+    const normalized = normalizePublicationAuthorLabel(researcher.full_name);
+    const parts = normalized.split(' ').filter(Boolean);
+    if (parts.length === 1 && parts[0].length > 1) {
+      // Handle Google Scholar single-name duplication/initial forms (e.g. "HELMIZAR" -> "H Helmizar", "Helmizar Helmizar")
+      aliases.add(parts[0]);
+      aliases.add(`${Array.from(parts[0])[0]} ${parts[0]}`);
+    }
+    for (const alias of getPublicationAuthorAliases(researcher.full_name)) {
+      if (alias) aliases.add(alias);
+    }
+    const canonical = canonicalizeUnmatchedPublicationAuthorLabel(researcher.full_name);
+    if (canonical) aliases.add(canonical);
+  }
+  return aliases;
+}
+
+function matchesAnyUnibAlias(normalizedLabel, canonicalLabel, allUnibAliases) {
+  if (!normalizedLabel && !canonicalLabel) return false;
+  if (allUnibAliases.has(normalizedLabel) || (canonicalLabel && allUnibAliases.has(canonicalLabel))) {
+    return true;
+  }
+  const parts = normalizedLabel.split(' ').filter(Boolean);
+  for (let start = 1; start < parts.length; start += 1) {
+    const suffix = parts.slice(start).join(' ');
+    if (allUnibAliases.has(suffix)) return true;
+  }
+  return false;
+}
+
+function isNoiseAuthorLabel(rawLabel) {
+  const cleaned = String(rawLabel || '').normalize('NFKC').trim();
+  if (!cleaned) return true;
+  if (/\.{2,}|…/.test(cleaned)) return true;
+  if (/^(?:et\s+al\.?|dkk\.?|others?)$/i.test(cleaned)) return true;
+  const lettersOnly = cleaned.replace(/[^\p{L}]/gu, '');
+  return lettersOnly.length < 2;
+}
+
 async function loadResearcherPublicationNetwork(researcherId) {
   const [targetRows] = await pool.query(
     `SELECT id, full_name, sinta_id, department, institution
@@ -522,6 +563,39 @@ async function loadResearcherPublicationNetwork(researcherId) {
   const researchersById = new Map(
     researcherRows.map((researcher) => [String(researcher.id), researcher])
   );
+  const allUnibAliases = buildAllUnibAuthorAliases(researcherRows);
+  const targetSelfAliases = new Set([
+    ...getPublicationAuthorAliases(target.full_name),
+    canonicalizeUnmatchedPublicationAuthorLabel(target.full_name),
+  ].filter(Boolean));
+  const targetTokens = normalizePublicationAuthorLabel(target.full_name).split(' ').filter(Boolean);
+  const targetSelfSurnames = new Set();
+  for (const publication of publicationRows) {
+    const rawLabels = String(publication.authors_text || '')
+      .split(/[;,|\r\n]+/)
+      .map((label) => label.trim())
+      .filter((label) => !isNoiseAuthorLabel(label));
+    if (rawLabels.length === 1) {
+      const normalizedSolo = normalizePublicationAuthorLabel(rawLabels[0]);
+      const canonicalSolo = canonicalizeUnmatchedPublicationAuthorLabel(rawLabels[0]);
+      if (normalizedSolo) targetSelfAliases.add(normalizedSolo);
+      if (canonicalSolo) targetSelfAliases.add(canonicalSolo);
+      const soloParts = normalizedSolo.split(' ').filter(Boolean);
+      if (soloParts.length >= 2) targetSelfSurnames.add(soloParts[soloParts.length - 1]);
+    }
+  }
+  const matchesTargetSelf = (normalizedLabel, canonicalLabel) => {
+    if (targetSelfAliases.has(normalizedLabel) || (canonicalLabel && targetSelfAliases.has(canonicalLabel))) {
+      return true;
+    }
+    const parts = normalizedLabel.split(' ').filter(Boolean);
+    if (parts.length >= 2 && targetSelfSurnames.has(parts[parts.length - 1])) {
+      const firstInitial = Array.from(parts[0])[0];
+      return targetTokens.some((token) => Array.from(token)[0] === firstInitial);
+    }
+    return false;
+  };
+
   const authorsByPublication = new Map(
     publicationRows.map((publication) => [String(publication.id), new Map()])
   );
@@ -548,7 +622,10 @@ async function loadResearcherPublicationNetwork(researcherId) {
   const publicationRecords = publicationRows.map((publication) => {
     const authorLabels = String(publication.authors_text || '').split(/[;,|\r\n]+/);
     const unmatchedAuthorLabels = new Set();
-    for (const label of authorLabels) {
+    const externalAuthors = new Map();
+    for (const rawLabel of authorLabels) {
+      const label = rawLabel.trim();
+      if (isNoiseAuthorLabel(label)) continue;
       const normalizedLabel = normalizePublicationAuthorLabel(label);
       if (!normalizedLabel) continue;
       const researcherId = researcherIdsByAuthorAlias.get(normalizedLabel);
@@ -560,12 +637,24 @@ async function loadResearcherPublicationNetwork(researcherId) {
           label
         );
       } else {
-        unmatchedAuthorLabels.add(canonicalizeUnmatchedPublicationAuthorLabel(label));
+        const canonicalLabel = canonicalizeUnmatchedPublicationAuthorLabel(label);
+        unmatchedAuthorLabels.add(canonicalLabel);
+        if (
+          canonicalLabel &&
+          !matchesAnyUnibAlias(normalizedLabel, canonicalLabel, allUnibAliases) &&
+          !matchesTargetSelf(normalizedLabel, canonicalLabel)
+        ) {
+          const existing = externalAuthors.get(canonicalLabel);
+          if (!existing || label.length > existing.length) {
+            externalAuthors.set(canonicalLabel, label);
+          }
+        }
       }
     }
     return {
       ...publication,
       authors: authorsByPublication.get(String(publication.id)),
+      external_authors: externalAuthors,
       unmatched_author_labels: [...unmatchedAuthorLabels].sort()
     };
   }).filter((publication) => publication.authors.has(targetId));
@@ -589,12 +678,19 @@ async function loadResearcherPublicationNetwork(researcherId) {
 
   const mergePublicationRecords = (records) => {
     const authors = new Map();
+    const externalAuthors = new Map();
     for (const publication of records) {
       for (const [authorId, evidence] of publication.authors) {
         if (!authors.has(authorId)) authors.set(authorId, { bases: new Set(), labels: new Set() });
         const combinedEvidence = authors.get(authorId);
         for (const basis of evidence.bases) combinedEvidence.bases.add(basis);
         for (const label of evidence.labels) combinedEvidence.labels.add(label);
+      }
+      for (const [extKey, extLabel] of publication.external_authors || []) {
+        const existing = externalAuthors.get(extKey);
+        if (!existing || extLabel.length > existing.length) {
+          externalAuthors.set(extKey, extLabel);
+        }
       }
     }
     return {
@@ -604,6 +700,7 @@ async function loadResearcherPublicationNetwork(researcherId) {
       records[0].id),
       doi: records.find((publication) => publication.doi)?.doi || '',
       authors,
+      external_authors: externalAuthors,
       source_publications: records
     };
   };
@@ -1277,6 +1374,10 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
   try {
     const minWeightValue = String(req.query.min_weight || '1').trim();
     const maxNodesValue = String(req.query.max_nodes || '100').trim();
+    const scope = String(req.query.scope || 'internal').trim().toLowerCase();
+    if (scope !== 'internal' && scope !== 'external') {
+      return res.status(400).json({ error: 'scope harus bernilai internal atau external.' });
+    }
     if (!/^[1-9]\d*$/.test(minWeightValue) || !/^[1-9]\d*$/.test(maxNodesValue)) {
       return res.status(400).json({ error: 'min_weight dan max_nodes harus berupa bilangan bulat positif.' });
     }
@@ -1291,88 +1392,169 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
       return res.status(404).json({ error: 'Peneliti tidak ditemukan.' });
     }
 
-    const workIdsByCollaborator = new Map();
-    for (const publication of profile.publications) {
-      const authorIds = [...publication.authors.keys()];
-      if (!authorIds.includes(profile.targetId)) continue;
-      for (const authorId of authorIds) {
-        if (authorId === profile.targetId) continue;
-        if (!workIdsByCollaborator.has(authorId)) {
-          workIdsByCollaborator.set(authorId, new Set());
-        }
-        workIdsByCollaborator.get(authorId).add(String(publication.id));
-      }
-    }
+    const buildNetworkResponse = (collaborators, toNode) => {
+      const totalNodes = collaborators.length + 1;
+      const focalNodeId = `portal-researcher:${profile.targetId}`;
+      const focalDegree = collaborators.length;
+      const focalStrength = collaborators.reduce((total, entry) => total + entry.workIds.size, 0);
+      const nodes = [
+        {
+          id: focalNodeId,
+          portal_researcher_id: profile.targetId,
+          label: profile.target.full_name,
+          type: 'author',
+          affiliation_scope: 'internal',
+          is_focal: true,
+          degree: focalDegree,
+          strength: focalStrength,
+          degree_centrality: totalNodes > 1 ? focalDegree / (totalNodes - 1) : 0,
+          work_count: profile.publications.length,
+          faculty: profile.target.department || '',
+          department: profile.target.department || '',
+          identity_status: 'portal_researcher_profile',
+          identity_scope: 'portal_profile_id',
+          identity_evidence: 'researcher_profile_id',
+          matched_byline_labels: [],
+          component: 1,
+          hop: 0,
+        },
+        ...collaborators.map((entry) => toNode(entry, totalNodes)),
+      ];
+      const edges = collaborators.map((entry) => ({
+        source: focalNodeId,
+        target: entry.nodeId,
+        weight: entry.workIds.size,
+        distance: 1 / entry.workIds.size,
+        work_ids: [...entry.workIds].sort().map((workId) => `portal-publication:${workId}`),
+        is_focal: true,
+        evidence_status: 'candidate',
+      }));
+      return { nodes, edges, totalNodes };
+    };
 
-    const eligibleCollaborators = [...workIdsByCollaborator]
-      .map(([researcherId, workIds]) => ({
-        researcherId,
-        workIds,
-        researcher: profile.researchersById.get(researcherId)
-      }))
-      .filter((entry) => entry.researcher && entry.workIds.size >= minWeight)
-      .sort((left, right) =>
-        right.workIds.size - left.workIds.size ||
-        left.researcher.full_name.localeCompare(right.researcher.full_name, 'id')
-      );
-    const selectedCollaborators = eligibleCollaborators.slice(0, Math.max(0, maxNodes - 1));
-    const selectedIds = new Set([
-      profile.targetId,
-      ...selectedCollaborators.map((entry) => entry.researcherId)
-    ]);
-    const nodes = [];
-    for (const researcherId of selectedIds) {
-      const researcher = profile.researchersById.get(researcherId);
-      const isFocal = researcherId === profile.targetId;
-      const workCount = isFocal ? profile.publications.length :
-        workIdsByCollaborator.get(researcherId)?.size || 0;
-      const degree = isFocal ? selectedCollaborators.length : 1;
-      const strength = isFocal ?
-        selectedCollaborators.reduce((total, entry) => total + entry.workIds.size, 0) :
-        workCount;
-      let basis = new Set();
-      const matchedLabels = new Set();
-      if (!isFocal) {
+    let selectedCollaborators = [];
+    let eligibleCount = 0;
+    let nodes = [];
+    let edges = [];
+    let collaborationPublicationCount = 0;
+
+    if (scope === 'external') {
+      const workIdsByExternal = new Map();
+      const displayNameByExternal = new Map();
+      for (const publication of profile.publications) {
+        for (const [extKey, extLabel] of publication.external_authors || []) {
+          if (!workIdsByExternal.has(extKey)) workIdsByExternal.set(extKey, new Set());
+          workIdsByExternal.get(extKey).add(String(publication.id));
+          const existing = displayNameByExternal.get(extKey);
+          if (!existing || extLabel.length > existing.length) {
+            displayNameByExternal.set(extKey, extLabel);
+          }
+        }
+      }
+      const eligibleExternal = [...workIdsByExternal]
+        .map(([externalKey, workIds]) => ({
+          externalKey,
+          nodeId: `external-author:${externalKey}`,
+          label: displayNameByExternal.get(externalKey) || externalKey,
+          workIds,
+        }))
+        .filter((entry) => entry.workIds.size >= minWeight)
+        .sort((left, right) =>
+          right.workIds.size - left.workIds.size ||
+          left.label.localeCompare(right.label, 'id')
+        );
+      eligibleCount = eligibleExternal.length;
+      selectedCollaborators = eligibleExternal.slice(0, Math.max(0, maxNodes - 1));
+      collaborationPublicationCount = new Set(
+        [...workIdsByExternal.values()].flatMap((workIds) => [...workIds])
+      ).size;
+
+      ({ nodes, edges } = buildNetworkResponse(selectedCollaborators, (entry, totalNodes) => ({
+        id: entry.nodeId,
+        external_key: entry.externalKey,
+        label: entry.label,
+        type: 'author',
+        affiliation_scope: 'external',
+        is_focal: false,
+        degree: 1,
+        strength: entry.workIds.size,
+        degree_centrality: totalNodes > 1 ? 1 / (totalNodes - 1) : 0,
+        work_count: entry.workIds.size,
+        faculty: 'Eksternal UNIB',
+        department: 'Kolaborator Eksternal (di luar UNIB)',
+        identity_status: 'external_byline_collaborator',
+        identity_scope: 'external_publication_candidate',
+        identity_evidence: 'byline_non_unib',
+        matched_byline_labels: [entry.label],
+        component: 1,
+        hop: 1,
+      })));
+    } else {
+      const workIdsByCollaborator = new Map();
+      for (const publication of profile.publications) {
+        const authorIds = [...publication.authors.keys()];
+        if (!authorIds.includes(profile.targetId)) continue;
+        for (const authorId of authorIds) {
+          if (authorId === profile.targetId) continue;
+          if (!workIdsByCollaborator.has(authorId)) {
+            workIdsByCollaborator.set(authorId, new Set());
+          }
+          workIdsByCollaborator.get(authorId).add(String(publication.id));
+        }
+      }
+
+      const eligibleInternal = [...workIdsByCollaborator]
+        .map(([researcherId, workIds]) => ({
+          researcherId,
+          nodeId: `portal-researcher:${researcherId}`,
+          workIds,
+          researcher: profile.researchersById.get(researcherId),
+        }))
+        .filter((entry) => entry.researcher && entry.workIds.size >= minWeight)
+        .sort((left, right) =>
+          right.workIds.size - left.workIds.size ||
+          left.researcher.full_name.localeCompare(right.researcher.full_name, 'id')
+        );
+      eligibleCount = eligibleInternal.length;
+      selectedCollaborators = eligibleInternal.slice(0, Math.max(0, maxNodes - 1));
+      collaborationPublicationCount = new Set(
+        [...workIdsByCollaborator.values()].flatMap((workIds) => [...workIds])
+      ).size;
+
+      ({ nodes, edges } = buildNetworkResponse(selectedCollaborators, (entry, totalNodes) => {
+        const bases = new Set();
+        const matchedLabels = new Set();
         for (const publication of profile.publications) {
-          const evidence = publication.authors.get(researcherId);
+          const evidence = publication.authors.get(entry.researcherId);
           if (!evidence) continue;
-          for (const item of evidence.bases) basis.add(item);
+          for (const item of evidence.bases) bases.add(item);
           for (const label of evidence.labels) matchedLabels.add(label);
         }
-      }
-      nodes.push({
-        id: `portal-researcher:${researcherId}`,
-        portal_researcher_id: researcherId,
-        label: researcher.full_name,
-        type: 'author',
-        is_focal: isFocal,
-        degree,
-        strength,
-        degree_centrality: selectedIds.size > 1 ? degree / (selectedIds.size - 1) : 0,
-        work_count: workCount,
-        faculty: researcher.department || '',
-        department: researcher.department || '',
-        identity_status: isFocal ? 'portal_researcher_profile' :
-          basis.has('publication_researchers') ? 'verified_portal_researcher' :
-            'unique_portal_alias_candidate',
-        identity_scope: isFocal ? 'portal_profile_id' : 'portal_publication_candidate',
-        identity_evidence: isFocal ? 'researcher_profile_id' :
-          [...basis].sort().join(','),
-        matched_byline_labels: [...matchedLabels].sort(),
-        component: 1,
-        hop: isFocal ? 0 : 1
-      });
+        return {
+          id: entry.nodeId,
+          portal_researcher_id: entry.researcherId,
+          label: entry.researcher.full_name,
+          type: 'author',
+          affiliation_scope: 'internal',
+          is_focal: false,
+          degree: 1,
+          strength: entry.workIds.size,
+          degree_centrality: totalNodes > 1 ? 1 / (totalNodes - 1) : 0,
+          work_count: entry.workIds.size,
+          faculty: entry.researcher.department || '',
+          department: entry.researcher.department || '',
+          identity_status: bases.has('publication_researchers')
+            ? 'verified_portal_researcher'
+            : 'unique_portal_alias_candidate',
+          identity_scope: 'portal_publication_candidate',
+          identity_evidence: [...bases].sort().join(','),
+          matched_byline_labels: [...matchedLabels].sort(),
+          component: 1,
+          hop: 1,
+        };
+      }));
     }
 
-    const edges = selectedCollaborators.map(({ researcherId, workIds }) => ({
-      source: `portal-researcher:${profile.targetId}`,
-      target: `portal-researcher:${researcherId}`,
-      weight: workIds.size,
-      distance: 1 / workIds.size,
-      work_ids: [...workIds].sort().map((workId) => `portal-publication:${workId}`),
-      is_focal: true,
-      evidence_status: 'candidate'
-    }));
     const totalNodes = selectedCollaborators.length + 1;
     res.json({
       level: 'author',
@@ -1381,8 +1563,8 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
       edges,
       displayed_nodes: nodes.length,
       displayed_edges: edges.length,
-      eligible_nodes: eligibleCollaborators.length + 1,
-      truncated: selectedCollaborators.length < eligibleCollaborators.length,
+      eligible_nodes: eligibleCount + 1,
+      truncated: selectedCollaborators.length < eligibleCount,
       stats: {
         nodes: nodes.length,
         edges: edges.length,
@@ -1390,9 +1572,10 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
         isolates: edges.length ? 0 : 1,
         density: totalNodes > 1 ? (2 * edges.length) / (totalNodes * (totalNodes - 1)) : 0
       },
-      filters: { evidence_scope: 'candidate', min_weight: minWeight },
+      filters: { evidence_scope: 'candidate', min_weight: minWeight, scope },
       metadata: {
         provisional: true,
+        scope,
         source: 'portal_publication_byline_aliases',
         researcher_id: profile.targetId,
         researcher_name: profile.target.full_name,
@@ -1401,16 +1584,19 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
           (total, publication) => total + publication.source_publications.length,
           0
         ),
-        collaboration_publication_count: new Set(
-          [...workIdsByCollaborator.values()].flatMap((workIds) => [...workIds])
-        ).size,
-        matching_method: 'unique_exact_portal_alias',
+        collaboration_publication_count: collaborationPublicationCount,
+        matching_method: scope === 'external' ? 'non_unib_byline_collaborator' : 'unique_exact_portal_alias',
         relationships_verified: false
       },
-      warnings: [
-        'Jejaring kandidat dihitung dari relasi publikasi portal dan alias byline yang cocok unik dengan profil peneliti.',
-        'Nama byline ambigu atau tidak cocok tidak dipetakan; relasi ini belum terverifikasi.'
-      ]
+      warnings: scope === 'external'
+        ? [
+            'Kolaborator eksternal diturunkan dari penulis pendamping pada publikasi profil yang tidak tercatat sebagai dosen Universitas Bengkulu.',
+            'Variasi penulisan nama penulis eksternal pada metadata publikasi dikelompokkan berdasarkan nama/inisial dan bersifat kandidat.'
+          ]
+        : [
+            'Jejaring kandidat dihitung dari relasi publikasi portal dan alias byline yang cocok unik dengan profil peneliti.',
+            'Nama byline ambigu atau tidak cocok tidak dipetakan; relasi ini belum terverifikasi.'
+          ]
     });
   } catch (error) {
     console.error('Database error (researcher collaboration network):', error);
@@ -1421,52 +1607,75 @@ app.get('/researchers/:id/collaboration-network', async (req, res) => {
 app.get('/researchers/:id/collaboration-network/evidence', async (req, res) => {
   try {
     const coauthorId = String(req.query.coauthor_id || '').trim();
-    if (!/^[1-9]\d*$/.test(coauthorId)) {
+    const externalKey = String(req.query.external_key || '').trim();
+    if (!coauthorId && !externalKey) {
+      return res.status(400).json({ error: 'coauthor_id atau external_key wajib diisi.' });
+    }
+    if (coauthorId && !/^[1-9]\d*$/.test(coauthorId)) {
       return res.status(400).json({ error: 'coauthor_id harus berupa ID peneliti positif.' });
     }
     const profile = await loadResearcherPublicationNetwork(req.params.id);
     if (!profile) {
       return res.status(404).json({ error: 'Peneliti tidak ditemukan.' });
     }
-    if (coauthorId === profile.targetId) {
-      return res.status(400).json({ error: 'coauthor_id harus berbeda dari ID peneliti profil.' });
-    }
-    const coauthor = profile.researchersById.get(coauthorId);
-    if (!coauthor) {
-      return res.status(404).json({ error: 'Profil kolaborator tidak ditemukan.' });
+
+    let matchingPublications = [];
+    let getMatchSummary;
+
+    if (externalKey) {
+      matchingPublications = profile.publications.filter(
+        (publication) =>
+          publication.authors.has(profile.targetId) &&
+          publication.external_authors?.has(externalKey)
+      );
+      getMatchSummary = (sourceRecord) => {
+        const extLabel = sourceRecord.external_authors?.get(externalKey) || externalKey;
+        return `${extLabel} tercatat sebagai kolaborator eksternal pada byline publikasi bersama ${profile.target.full_name}`;
+      };
+    } else {
+      if (coauthorId === profile.targetId) {
+        return res.status(400).json({ error: 'coauthor_id harus berbeda dari ID peneliti profil.' });
+      }
+      const coauthor = profile.researchersById.get(coauthorId);
+      if (!coauthor) {
+        return res.status(404).json({ error: 'Profil kolaborator tidak ditemukan.' });
+      }
+      matchingPublications = profile.publications.filter(
+        (publication) =>
+          publication.authors.has(profile.targetId) &&
+          publication.authors.has(coauthorId)
+      );
+      getMatchSummary = (sourceRecord) =>
+        [profile.targetId, coauthorId]
+          .map((researcherId) => {
+            const researcher = profile.researchersById.get(researcherId);
+            const match = sourceRecord.authors.get(researcherId);
+            const bylineLabels = [...(match?.labels || [])];
+            if (match?.bases.has('unique_byline_alias') && bylineLabels.length) {
+              return `${bylineLabels.join(', ')} cocok unik dengan profil ${researcher.full_name}`;
+            }
+            return `${researcher.full_name} terhubung melalui relasi publication_researchers`;
+          })
+          .join('; ');
     }
 
-    const works = profile.publications
-      .filter((publication) =>
-        publication.authors.has(profile.targetId) &&
-        publication.authors.has(coauthorId)
-      )
+    const uniqueValues = (values) => [...new Set(values.filter(Boolean))];
+    const works = matchingPublications
       .map((publication) => {
         const sourceRecords = publication.source_publications
           .filter((sourceRecord) =>
-            sourceRecord.authors.has(profile.targetId) &&
-            sourceRecord.authors.has(coauthorId)
+            externalKey
+              ? sourceRecord.authors.has(profile.targetId) && sourceRecord.external_authors?.has(externalKey)
+              : sourceRecord.authors.has(profile.targetId) && sourceRecord.authors.has(coauthorId)
           )
-          .map((sourceRecord) => {
-            const authorEvidence = [profile.targetId, coauthorId].map((researcherId) => {
-              const researcher = profile.researchersById.get(researcherId);
-              const match = sourceRecord.authors.get(researcherId);
-              const bylineLabels = [...(match?.labels || [])];
-              if (match?.bases.has('unique_byline_alias') && bylineLabels.length) {
-                return `${bylineLabels.join(', ')} cocok unik dengan profil ${researcher.full_name}`;
-              }
-              return `${researcher.full_name} terhubung melalui relasi publication_researchers`;
-            });
-            return {
-              publication_id: sourceRecord.id,
-              source: sourceRecord.source || '',
-              external_url: sourceRecord.external_url || '',
-              review_status: sourceRecord.review_status || '',
-              raw_authors: sourceRecord.authors_text || '',
-              author_match_evidence: authorEvidence.join('; ')
-            };
-          });
-        const uniqueValues = (values) => [...new Set(values.filter(Boolean))];
+          .map((sourceRecord) => ({
+            publication_id: sourceRecord.id,
+            source: sourceRecord.source || '',
+            external_url: sourceRecord.external_url || '',
+            review_status: sourceRecord.review_status || '',
+            raw_authors: sourceRecord.authors_text || '',
+            author_match_evidence: getMatchSummary(sourceRecord),
+          }));
         return {
           work_id: `portal-publication:${publication.id}`,
           title: publication.title || `Publikasi ${publication.id}`,

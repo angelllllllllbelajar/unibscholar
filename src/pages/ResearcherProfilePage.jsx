@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { sourceBadges } from "../data/researchersData";
+import { getResearcherSourceBadges } from "../data/researchersData";
 import { getResearcherHIndex } from "../utils/researcherMetrics";
 import ResearcherAvatar from "../components/researchers/ResearcherAvatar";
 import ContactResearcherModal from "../components/researchers/ContactResearcherModal";
@@ -117,22 +117,24 @@ function TrendSparkline({ series, color, label, error = "" }) {
 }
 
 // ─── Collaboration Network ────────────────────────────────────────────────
-function CollaborationNetwork({ researcher }) {
-  const params = new URLSearchParams({ researcher_id: String(researcher.id) });
+function CollaborationNetwork({ researcher, scope = "internal" }) {
+  const params = new URLSearchParams({
+    researcher_id: String(researcher.id),
+    scope,
+  });
   const researcherName = researcher.full_name || researcher.name;
   if (researcherName) params.set("researcher_name", researcherName);
   if (researcher.sinta_id) params.set("sinta_id", String(researcher.sinta_id));
-  params.set("ui_revision", "profile-network-match-20261120-v3");
+  params.set("ui_revision", "profile-network-scope-20261203");
   const src = `http://127.0.0.1:8768/?${params.toString()}`;
   return (
     <div className="space-y-3">
       <iframe
-        title="Collaboration Network"
+        title={`Collaboration Network (${scope === "external" ? "External" : "Internal"})`}
         src={src}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
-        className="block w-full rounded-xl border border-slate-200 bg-white"
-        style={{ height: "820px" }}
+        className="block w-full h-[520px] sm:h-[680px] lg:h-[820px] rounded-xl border border-slate-200 bg-white"
       />
     </div>
   );
@@ -153,6 +155,7 @@ export default function ResearcherProfilePage() {
   const [projectRecords, setProjectRecords] = useState([]);
   const [projectTimelineError, setProjectTimelineError] = useState("");
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [networkScope, setNetworkScope] = useState("internal");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -161,6 +164,7 @@ export default function ResearcherProfilePage() {
       setSimilarResearchers([]);
       setSimilarResearchersLoading(true);
       setSimilarResearchersError("");
+      setNetworkScope("internal");
       try {
         // Ambil detail peneliti
         const resDetail = await fetch(`http://localhost:3000/researchers/${id}`);
@@ -321,18 +325,18 @@ export default function ResearcherProfilePage() {
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 pb-14 space-y-6">
         {/* Profile Card */}
-        <div className="bg-gradient-to-r from-white to-slate-50 rounded-2xl border border-slate-100 shadow-sm p-7">
-          <div className="flex items-start gap-7">
+        <div className="bg-gradient-to-r from-white to-slate-50 rounded-2xl border border-slate-100 shadow-sm p-5 sm:p-7">
+          <div className="flex flex-col md:flex-row md:items-start gap-5 md:gap-7">
             <ResearcherAvatar
               researcher={researcher}
               name={researcherName}
-              className="h-[120px] w-[120px]"
+              className="h-24 w-24 sm:h-[120px] sm:w-[120px]"
             />
             <div className="flex-1 min-w-0 pt-1">
-              <h1 className="text-[28px] font-extrabold text-slate-900 leading-tight mb-3">
+              <h1 className="text-2xl sm:text-[28px] font-extrabold text-slate-900 leading-tight mb-3 break-words">
                 {researcherName}
               </h1>
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
                 <span className="bg-slate-100 text-slate-700 text-[11px] font-bold tracking-wide px-3 py-1.5 rounded-md">
                   {researcher.department || "DOSEN / PENELITI"}
                 </span>
@@ -340,16 +344,22 @@ export default function ResearcherProfilePage() {
                   {researcher.institution || "Universitas Bengkulu"}
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1.5 mb-3">
-                {sourceBadges.map((badge) => (
-                  <span
-                    key={badge.label}
-                    className={`r-badge r-badge--${badge.variant}`}
-                  >
-                    {badge.label}
-                  </span>
-                ))}
-              </div>
+              {(() => {
+                const activeBadges = getResearcherSourceBadges(researcher);
+                if (activeBadges.length === 0) return null;
+                return (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {activeBadges.map((badge) => (
+                      <span
+                        key={badge.label}
+                        className={`r-badge r-badge--${badge.variant}`}
+                      >
+                        {badge.label}
+                      </span>
+                    ))}
+                  </div>
+                );
+              })()}
               <div className="border-t border-slate-200 max-w-md pt-3.5 flex flex-wrap gap-2">
                 <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700">
                   SINTA ID: {researcher.sinta_id || "-"}
@@ -359,9 +369,9 @@ export default function ResearcherProfilePage() {
                 </span>
               </div>
             </div>
-            <div className="flex flex-col items-stretch gap-2.5 flex-shrink-0 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-col items-stretch gap-2.5 w-full md:w-auto flex-shrink-0 pt-1 md:pt-2">
               <div className="bg-navy text-white text-sm font-bold px-6 py-2.5 rounded-lg text-center">
-                H-Index: {baseHIndex ?? "—"}
+                Scopus H-Index: {baseHIndex ?? "—"}
               </div>
               <button
                 type="button"
@@ -480,7 +490,7 @@ export default function ResearcherProfilePage() {
                         {candidate.department || candidate.institution || "Universitas Bengkulu"}
                       </span>
                       <span className="mt-1 block truncate text-[12px] leading-snug text-slate-400">
-                        H:{getResearcherHIndex(candidate) ?? "—"} · {Number(candidate.publications_count) || 0} publications · {Number(candidate.projects_count) || 0} projects
+                        Scopus H:{getResearcherHIndex(candidate) ?? "—"} · {Number(candidate.publications_count) || 0} publications · {Number(candidate.projects_count) || 0} projects
                       </span>
                     </span>
                   </button>
@@ -500,7 +510,7 @@ export default function ResearcherProfilePage() {
                 <h2 className="text-[15px] font-bold text-slate-900">Sustainable Development Goals (SDG) Alignment</h2>
               </div>
               {dynamicSdgGoals.length > 0 ? (
-                <div className="grid grid-cols-4 md:grid-cols-7 gap-3.5">
+                <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-3">
                   {dynamicSdgGoals.map((goal) => <SdgTile key={goal.id} goal={goal} />)}
                 </div>
               ) : (
@@ -547,8 +557,8 @@ export default function ResearcherProfilePage() {
             </div>
 
             {/* Collaboration Network */}
-            <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-6">
-              <div className="flex items-center justify-between mb-5">
+            <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex items-center gap-2.5">
                   <svg className="w-5 h-5" fill="none" stroke={ACCENT} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -556,12 +566,45 @@ export default function ResearcherProfilePage() {
                   </svg>
                   <h2 className="text-[15px] font-bold text-slate-900">Collaboration Network</h2>
                 </div>
-                <span className="flex items-center gap-1.5 bg-blue-50 rounded-full px-3 py-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
-                  <span className="text-[11px] font-bold" style={{ color: ACCENT }}>Model Relasi</span>
-                </span>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <div
+                    role="group"
+                    aria-label="Collaboration network scope"
+                    className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={networkScope === "internal"}
+                      onClick={() => setNetworkScope("internal")}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        networkScope === "internal"
+                          ? "bg-[#12366b] text-white shadow-sm"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      Internal (Dosen UNIB)
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={networkScope === "external"}
+                      onClick={() => setNetworkScope("external")}
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
+                        networkScope === "external"
+                          ? "bg-amber-600 text-white shadow-sm"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      External (Dosen Luar UNIB)
+                    </button>
+                  </div>
+                  <span className="flex items-center gap-1.5 bg-blue-50 rounded-full px-3 py-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
+                    <span className="text-[11px] font-bold" style={{ color: ACCENT }}>Model Relasi</span>
+                  </span>
+                </div>
               </div>
-              <CollaborationNetwork researcher={researcher} />
+              <CollaborationNetwork researcher={researcher} scope={networkScope} />
             </div>
           </div>
         </div>

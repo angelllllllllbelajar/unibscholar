@@ -118,18 +118,22 @@ export default function AdminDataProvider({ children }) {
     return submitted;
   }, [role, token]);
 
-  const decide = useCallback(async (requestId, decision) => {
+  const decide = useCallback(async (requestId, decision, note = "") => {
     if (role !== "admin" || !token) throw new Error("An administrator session is required.");
     setError("");
+    const trimmedNote = typeof note === "string" ? note.trim() : "";
     await adminApi(`/admin/requests/${encodeURIComponent(requestId)}/decision`, {
       method: "POST",
-      body: JSON.stringify({ decision }),
+      body: JSON.stringify({
+        decision,
+        ...(trimmedNote ? { note: trimmedNote } : {}),
+      }),
     }, token);
     await refreshRequests();
   }, [role, token, refreshRequests]);
 
-  const approve = useCallback((requestId) => decide(requestId, "approved"), [decide]);
-  const reject = useCallback((requestId) => decide(requestId, "rejected"), [decide]);
+  const approve = useCallback((requestId, note = "") => decide(requestId, "approved", note), [decide]);
+  const reject = useCallback((requestId, note = "") => decide(requestId, "rejected", note), [decide]);
 
   const deleteResolved = useCallback(async (requestId) => {
     if (role !== "admin" || !token) throw new Error("An administrator session is required.");

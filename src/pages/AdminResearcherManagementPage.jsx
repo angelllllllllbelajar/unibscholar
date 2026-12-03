@@ -5,6 +5,7 @@ import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
 import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
 import ResearcherFormModal from "../components/admin/ResearcherFormModal";
+import ScrollableTableWrap from "../components/shared/ScrollableTableWrap";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import "../styles/pages/admin-dashboard.css";
@@ -132,8 +133,8 @@ export default function AdminResearcherManagementPage() {
             )}
 
             <div className="ad-tablecard">
-              <div className="ad-tablewrap">
-                <table className="min-w-full text-left text-sm">
+              <ScrollableTableWrap>
+                <table className="min-w-[46rem] w-full text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-4 py-3">Nama</th>
@@ -189,8 +190,8 @@ export default function AdminResearcherManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
-              <div className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm text-slate-600">
+              </ScrollableTableWrap>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-4 py-3 text-sm text-slate-600">
                 <span>Menampilkan {firstResult}–{lastResult} dari {filtered.length.toLocaleString("id-ID")}</span>
                 <div className="flex items-center gap-2">
                   <button

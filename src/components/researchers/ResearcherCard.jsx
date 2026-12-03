@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { sourceBadges } from "../../data/researchersData";
+import { getResearcherSourceBadges } from "../../data/researchersData";
 import { getResearcherHIndex } from "../../utils/researcherMetrics";
 import ResearcherAvatar from "./ResearcherAvatar";
 
@@ -22,6 +22,7 @@ export default function ResearcherCard({ researcher }) {
     researcher.institution ||
     "Universitas Bengkulu";
 
+  const activeBadges = getResearcherSourceBadges(researcher);
   const hIndex = getResearcherHIndex(researcher);
   const pubsCount = Number(researcher.publications_count) || 0;
   const projectsCount = Number(researcher.projects_count) || 0;
@@ -41,8 +42,11 @@ export default function ResearcherCard({ researcher }) {
             className="h-16 w-16"
           />
 
-          <span className="bg-[#12366b] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-sm">
-            H-Index: {hIndex ?? "—"}
+          <span
+            title="Scopus H-Index"
+            className="bg-[#12366b] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-sm"
+          >
+            Scopus H-Index: {hIndex ?? "—"}
           </span>
         </div>
 
@@ -59,17 +63,19 @@ export default function ResearcherCard({ researcher }) {
           {institution}
         </p>
 
-        {/* Badge platform akademik */}
-        <div className="r-card__badges mb-5">
-          {sourceBadges.map((badge) => (
-            <span
-              key={badge.label}
-              className={`r-badge r-badge--${badge.variant}`}
-            >
-              {badge.label}
-            </span>
-          ))}
-        </div>
+        {/* Badge platform akademik (sesuai ID yang tercatat) */}
+        {activeBadges.length > 0 && (
+          <div className="r-card__badges mb-5">
+            {activeBadges.map((badge) => (
+              <span
+                key={badge.label}
+                className={`r-badge r-badge--${badge.variant}`}
+              >
+                {badge.label}
+              </span>
+            ))}
+          </div>
+        )}
         <div className="mb-4">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">SDG Alignment</p>
           {sdgNumbers.length > 0 ? (

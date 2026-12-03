@@ -1,4 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const API_URL = "http://localhost:3000";
+const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
 // SVG Icons
 const SearchIcon = () => (
@@ -7,10 +11,42 @@ const SearchIcon = () => (
   </svg>
 );
 
-const popularSearches = ["Machine Learning", "Molecular Biology", "Clean Energy", "Astrophysics"];
+const popularSearches = ["Pesisir", "Pendidikan", "Pertanian", "Hukum"];
 
 export default function HeroSection() {
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  const [indexedOutputs, setIndexedOutputs] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_URL}/home/summary`, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        const data = payload?.data;
+        if (!data) return;
+        const total = Number(data.publication_count || 0) + Number(data.project_count || 0);
+        if (Number.isFinite(total) && total > 0) {
+          setIndexedOutputs(total);
+        }
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error("Failed to load hero output count:", error);
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
+  const submitSearch = (searchText) => {
+    const trimmed = String(searchText || "").trim();
+    navigate(trimmed ? `/publications?q=${encodeURIComponent(trimmed)}` : "/publications");
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    submitSearch(query);
+  };
 
   return (
     <section className="bg-gray-50 py-10 sm:py-16">
@@ -34,7 +70,10 @@ export default function HeroSection() {
             </p>
 
             {/* Search Bar */}
-            <div className="flex items-center bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden mb-4">
+            <form
+              onSubmit={handleSubmit}
+              className="flex items-center bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden mb-4"
+            >
               <div className="flex items-center pl-4 pr-2">
                 <SearchIcon />
               </div>
@@ -42,25 +81,32 @@ export default function HeroSection() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search researchers, paper, projects..."
-                className="flex-1 py-3.5 px-2 text-sm text-gray-700 placeholder-gray-400 outline-none bg-transparent"
+                placeholder="Search publications, researchers, projects..."
+                className="flex-1 min-w-0 py-3.5 px-2 text-sm text-gray-700 placeholder-gray-400 outline-none bg-transparent"
               />
-              <button className="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-navy font-bold text-sm px-5 py-3.5 transition-colors duration-150 flex-shrink-0">
+              <button
+                type="submit"
+                className="flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-600 text-navy font-bold text-sm px-3.5 sm:px-5 py-3.5 transition-colors duration-150 flex-shrink-0"
+              >
                 Search
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </button>
-            </div>
+            </form>
 
             {/* Popular Searches */}
             <div className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm">
               <span className="text-gray-500 font-medium">Popular searches:</span>
               {popularSearches.map((term, i) => (
                 <React.Fragment key={term}>
-                  <a href="#" className="text-blue-400 hover:text-blue-600 hover:underline transition-colors">
+                  <button
+                    type="button"
+                    onClick={() => submitSearch(term)}
+                    className="text-blue-500 hover:text-blue-700 hover:underline transition-colors cursor-pointer"
+                  >
                     {term}
-                  </a>
+                  </button>
                   {i < popularSearches.length - 1 && (
                     <span className="text-gray-300">•</span>
                   )}
@@ -87,34 +133,35 @@ export default function HeroSection() {
             </div>
 
             {/* Floating Card di Bagian Bawah */}
-            <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur p-4 rounded-xl shadow-md flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="bg-slate-900 text-white p-2.5 rounded-lg">
-                  <div className="bg-[#0b1b3d] text-white p-2.5 rounded-lg flex items-center justify-center">
-                    <svg 
-                      xmlns="http://www.w3.org/2000/svg" 
-                      className="w-5 h-5" 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                    >
-                      <path 
-                        strokeLinecap="round" 
-                        strokeLinejoin="round" 
-                        strokeWidth={2} 
-                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" 
-                      />
-                    </svg>
+            <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-white/95 backdrop-blur p-3 sm:p-4 rounded-xl shadow-md flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="bg-[#0b1b3d] text-white p-2 sm:p-2.5 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-5 h-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
+                    />
+                  </svg>
                 </div>
-
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900 text-sm">151,727+ Indexed Outputs</h4>
-                  <p className="text-xs text-slate-500">Direct DOI allocation & ORCID sync</p>
+                <div className="min-w-0">
+                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm truncate">
+                    {indexedOutputs !== null
+                      ? `${numberFormat.format(indexedOutputs)}+ Indexed Outputs`
+                      : "Indexed Academic Outputs"}
+                  </h4>
+                  <p className="text-[11px] sm:text-xs text-slate-500">Publications &amp; research projects from UNIB</p>
                 </div>
               </div>
 
-              <span className="text-xs bg-emerald-50 text-emerald-600 px-3 py-1.5 rounded-full border border-emerald-200 font-medium flex items-center gap-1.5">
+              <span className="text-[11px] sm:text-xs bg-emerald-50 text-emerald-600 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-emerald-200 font-medium flex items-center gap-1.5 flex-shrink-0">
                 <svg 
                   xmlns="http://www.w3.org/2000/svg" 
                   className="w-4 h-4" 

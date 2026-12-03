@@ -24,7 +24,7 @@ export default function AdminTopbar() {
           <SearchIcon />
           <input
             type="text"
-            placeholder="Search researchers, study center, publications and more..."
+            placeholder="Search researchers, publications, projects, and IPR..."
           />
         </div>
         <button type="button" className="ad-searchbtn">Search</button>

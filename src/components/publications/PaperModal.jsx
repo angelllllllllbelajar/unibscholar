@@ -1,4 +1,12 @@
 import React, { useEffect } from "react";
+import { SDG_FORM_OPTIONS, SDG_STYLES } from "../../data/adminPublicationsData";
+
+const SDG_STYLE_FALLBACK = {
+  bg: "#eff6ff",
+  border: "#bfdbfe",
+  text: "#1d4ed8",
+  dot: "#3b82f6",
+};
 
 const CloseIcon = () => (
   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -37,10 +45,25 @@ export default function PaperModal({
     : pub.topic
       ? [pub.topic]
       : [];
+  const publicationSdgs = Array.from(
+    new Map(
+      (Array.isArray(pub.sdgs) ? pub.sdgs : [])
+        .map((item) => {
+          const number = typeof item === "object" && item !== null
+            ? Number(item.number ?? item.sdg_number ?? item.id)
+            : Number(item);
+          const title = typeof item === "object" && item !== null ? String(item.title || "").trim() : "";
+          const label = SDG_FORM_OPTIONS.find((option) => option.id === number)?.label
+            || (title ? `SDG ${number}: ${title}` : `SDG ${number}`);
+          return [number, { number, label }];
+        })
+        .filter(([number]) => Number.isInteger(number) && number >= 1 && number <= 17)
+    ).values()
+  ).sort((a, b) => a.number - b.number);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6"
       onClick={onClose}
     >
       <div
@@ -65,8 +88,8 @@ export default function PaperModal({
           <CloseIcon />
         </button>
 
-        <div className="p-6 md:p-8">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="p-4 sm:p-6 md:p-8">
+          <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div className="min-w-0">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700">
@@ -78,7 +101,7 @@ export default function PaperModal({
                 </span>
               </div>
 
-              <h2 className="text-navy font-bold text-2xl leading-snug mb-4 pr-8">{pub.title}</h2>
+              <h2 className="text-navy font-bold text-xl sm:text-2xl leading-snug mb-4 pr-8 break-words">{pub.title}</h2>
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500 mb-5">
                 <span className="inline-flex items-center gap-2">
@@ -108,6 +131,33 @@ export default function PaperModal({
                 <p className="text-gray-600 text-sm leading-relaxed">
                   {pub.abstract || "Abstrak belum tersedia di database."}
                 </p>
+              </section>
+
+              <section className="mb-6">
+                <h3 className="text-navy font-bold text-sm mb-2">Sustainable Development Goals</h3>
+                {publicationSdgs.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {publicationSdgs.map((sdg) => {
+                      const sdgStyle = SDG_STYLES[sdg.number] || SDG_STYLE_FALLBACK;
+                      return (
+                        <span
+                          key={sdg.number}
+                          className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold"
+                          style={{
+                            background: sdgStyle.bg,
+                            borderColor: sdgStyle.border,
+                            color: sdgStyle.text,
+                          }}
+                        >
+                          <span className="h-2 w-2 rounded-full" style={{ background: sdgStyle.dot }} />
+                          {sdg.label}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-gray-500">SDG belum terpetakan pada data sumber.</p>
+                )}
               </section>
 
               <section>

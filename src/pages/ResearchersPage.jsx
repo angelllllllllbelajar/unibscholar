@@ -10,10 +10,7 @@ import {
 import ResearcherCard from "../components/researchers/ResearcherCard";
 import Pagination from "../components/publications/Pagination";
 import { getResearcherHIndex } from "../utils/researcherMetrics";
-import {
-  sdgFilters,
-  networks,
-} from "../data/researchersData";
+import { sdgFilters } from "../data/researchersData";
 import "../styles/pages/researchers.css";
 
 const FILTER_INITIAL_COUNT = 4;
@@ -69,8 +66,6 @@ export default function ResearchersPage() {
   const [checkedFaculties, setCheckedFaculties] = useState({});
   const [checkedTopics, setCheckedTopics]      = useState({});
   const [checkedSdgs, setCheckedSdgs]          = useState({});
-  const [checkedNetworks, setCheckedNetworks]  = useState({});
-  const [checkedUniversities, setCheckedUniversities] = useState({});
   const [sortBy, setSortBy]                    = useState("Most Cited");
   const [currentPage, setCurrentPage]          = useState(1);
   const [expandedFilters, setExpandedFilters]  = useState({});
@@ -78,7 +73,6 @@ export default function ResearchersPage() {
   const [facultyOpen, setFacultyOpen]   = useState(true);
   const [topicsOpen, setTopicsOpen]     = useState(true);
   const [sdgOpen, setSdgOpen]           = useState(true);
-  const [networkOpen, setNetworkOpen]   = useState(true);
 
   const [researchers, setResearchers] = useState([]);
   const [loading, setLoading]       = useState(true);
@@ -155,8 +149,6 @@ export default function ResearchersPage() {
     setCheckedFaculties({});
     setCheckedTopics({});
     setCheckedSdgs({});
-    setCheckedNetworks({});
-    setCheckedUniversities({});
     setSearchQuery("");
     setTopicSearch("");
     setSortBy("Most Cited");
@@ -270,7 +262,7 @@ export default function ResearchersPage() {
         const nameB = String(b.full_name || b.name || "").trim();
         return nameA.localeCompare(nameB, "id", { sensitivity: "base" });
       } else if (sortBy === "H-Index") {
-        const hIndexDifference = getResearcherHIndex(b) - getResearcherHIndex(a);
+        const hIndexDifference = (getResearcherHIndex(b) ?? -1) - (getResearcherHIndex(a) ?? -1);
         if (hIndexDifference !== 0) return hIndexDifference;
         return (a.full_name || a.name || "").localeCompare(b.full_name || b.name || "");
       }
@@ -362,40 +354,6 @@ export default function ResearchersPage() {
               ))}
             </div>
             {renderShowMore(sdgFilters.length, "sdg")}
-          </FilterSection>
-
-          <FilterSection title="Network" open={networkOpen} onToggle={() => setNetworkOpen((v) => !v)}>
-            <div className="filter-list pr-1">
-              {networks.map((n) => (
-                <div key={n.id}>
-                  <FilterCheckRow
-                    key={n.id}
-                    id={`network-${n.id}`}
-                    label={n.label}
-                    count={n.count}
-                    checked={!!checkedNetworks[n.id]}
-                    onChange={() => toggleCheck(setCheckedNetworks, n.id)}
-                  />
-                  {checkedNetworks[n.id] && (
-                    <>
-                      <div className="filter-sublist">
-                        {visibleOptions(n.universities, `network-${n.id}`).map((u) => (
-                          <FilterCheckRow
-                            key={u.id}
-                            id={`uni-${u.id}`}
-                            label={u.label}
-                            count={u.count}
-                            checked={!!checkedUniversities[u.id]}
-                            onChange={() => toggleCheck(setCheckedUniversities, u.id)}
-                          />
-                        ))}
-                      </div>
-                      {renderShowMore(n.universities, `network-${n.id}`)}
-                    </>
-                  )}
-                </div>
-              ))}
-            </div>
           </FilterSection>
         </FilterSidebar>
 

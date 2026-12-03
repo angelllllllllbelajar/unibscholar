@@ -11,43 +11,43 @@ import {
   facultyFullName,
 } from "../../data/adminProjectsData";
 
-const SAMPLE = {
-  code: "PRJ-UNIB-2026-KMT-0419",
-  title: "Hierarchical Porous Metal-Organic Frameworks for High-Sensitivity Gas Detection",
-  topics: "Nuclear & Reactor Physics, Operator Algebras",
-  scheme: "Penelitian Terapan (PT-Unib)",
-  year: "2026 (Active Fiscal Year)",
-  pi: "Prof. Dr. Brian Yuliarto (FTI - Advanced Materials)",
-  coInvestigators: "Dr. Eleanor Vance, Dr. Asril Pramutadi",
-  funding: "350,000,000 (≈ $22,000 USD)",
-  faculty: "Faculty of Mathematics & Natural Sciences (FMIPA)",
-  start: "Mar 2026",
-  end: "Nov 2026",
+const EMPTY_FORM = {
+  code: "",
+  title: "",
+  topics: "",
+  scheme: "",
+  year: String(new Date().getFullYear()),
+  pi: "",
+  coInvestigators: "",
+  funding: "",
+  faculty: "",
+  start: "",
+  end: "",
   status: "Pending Institutional Review",
-  sdgs: [7, 9, 11],
+  sdgs: [],
 };
 
 function initialForm(mode, project) {
   if (mode === "edit" && project) {
-    const [start = "", end = ""] = project.period.split(" - ");
+    const [start = "", end = ""] = String(project.period || "").split(" - ");
     return {
-      ...SAMPLE,
-      code: project.code,
-      title: project.title,
-      topics: project.field,
-      scheme: project.funder,
-      year: String(project.fiscalYear ?? project.activeYears[project.activeYears.length - 1] ?? 2026),
-      pi: project.pi.name,
+      ...EMPTY_FORM,
+      code: project.code ?? "",
+      title: project.title ?? "",
+      topics: project.field ?? "",
+      scheme: project.funder ?? project.scheme ?? "",
+      year: String(project.fiscalYear ?? project.activeYears?.[project.activeYears.length - 1] ?? EMPTY_FORM.year),
+      pi: project.pi?.name ?? "",
       coInvestigators: project.coInvestigators ?? "",
-      funding: `${project.budgetIdr.replace(/^Rp\s*/, "")} (≈ ${project.budgetUsd.replace(/ USD$/, "")} USD)`,
-      faculty: facultyFullName(project.faculty),
+      funding: project.budgetIdr ? `${String(project.budgetIdr).replace(/^Rp\s*/, "")} (≈ ${String(project.budgetUsd || "—").replace(/ USD$/, "")} USD)` : "",
+      faculty: project.faculty ? facultyFullName(project.faculty) : "",
       start,
       end,
-      status: project.status === "Pending Review" ? "Pending Institutional Review" : project.status,
-      sdgs: [...project.sdgs],
+      status: project.status === "Pending Review" ? "Pending Institutional Review" : (project.status ?? EMPTY_FORM.status),
+      sdgs: Array.isArray(project.sdgs) ? [...project.sdgs] : [],
     };
   }
-  return { ...SAMPLE, sdgs: [...SAMPLE.sdgs] };
+  return { ...EMPTY_FORM, sdgs: [] };
 }
 
 const CloseIcon = () => (

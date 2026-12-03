@@ -116,7 +116,7 @@
 .ap-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 82rem;
+  min-width: 62rem;
 }
 
 .ap-table thead th {
@@ -593,4 +593,28 @@
   font-size: 0.75rem;
   color: #94a3b8;
   white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .ap-filtercard {
+    padding: 1rem;
+  }
+
+  .ap-searchfield,
+  .ap-selectwrap,
+  .ap-select {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .apm-head,
+  .apm-body,
+  .apm-foot {
+    padding-inline: 1rem;
+  }
+
+  .apm-grid2 {
+    grid-template-columns: 1fr;
+  }
 }

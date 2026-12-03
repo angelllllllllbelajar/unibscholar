@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import SearchBar from "../components/shared/SearchBar";
 import {
@@ -34,7 +34,7 @@ const FILTER_INITIAL_COUNT = 4;
 
 const UNIB_FACULTIES = ["FMIPA", "Teknik", "FKIP", "FEB", "FP", "Hukum", "FISIP", "FKIK"];
 
-function mapSimilarPublication(item) {
+function mapSimilarPublication(item, sdgsByPublication = new Map()) {
   const authors = String(item.authors_text || "")
     .split(",")
     .map((author) => author.trim())
@@ -53,6 +53,7 @@ function mapSimilarPublication(item) {
     citations: Number(item.citation_count) || 0,
     publicationType: item.publication_type || "",
     topics: Array.isArray(item.topics) ? item.topics : [],
+    sdgs: Array.isArray(item.sdgs) ? item.sdgs : (sdgsByPublication.get(String(item.id)) || []),
     similarity_percent: Number(item.similarity_percent) || 0,
   };
 }
@@ -60,14 +61,15 @@ function mapSimilarPublication(item) {
 export default function PublicationsPage() {
   const [searchParams] = useSearchParams();
   const filterName = searchParams.get("name");
+  const initialQuery = searchParams.get("q") || "";
   const navigate = useNavigate();
 
   const [publications, setPublications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sdgError, setSdgError] = useState("");
 
-  const [searchInput, setSearchInput] = useState(""); 
-  const [query, setQuery] = useState(""); 
+  const [searchInput, setSearchInput] = useState(initialQuery);
+  const [query, setQuery] = useState(initialQuery);
   const [sortBy, setSortBy] = useState("Most Recent");
   const [viewMode, setViewMode] = useState("grid");
   const [page, setPage] = useState(1);
@@ -100,6 +102,7 @@ export default function PublicationsPage() {
   const [similarPublications, setSimilarPublications] = useState([]);
   const [similarPublicationsLoading, setSimilarPublicationsLoading] = useState(false);
   const [similarPublicationsError, setSimilarPublicationsError] = useState("");
+  const sdgsByPublicationRef = useRef(new Map());
 
   const selectedPubId = selectedPub?.id;
 
@@ -130,7 +133,9 @@ export default function PublicationsPage() {
         if (!response.ok) throw new Error(`Server mengembalikan status ${response.status}.`);
         const result = await response.json();
         if (!Array.isArray(result.data)) throw new Error("Format publikasi serupa tidak valid.");
-        setSimilarPublications(result.data.map(mapSimilarPublication));
+        setSimilarPublications(
+          result.data.map((item) => mapSimilarPublication(item, sdgsByPublicationRef.current))
+        );
       } catch (error) {
         if (error.name === "AbortError") return;
         console.error("Gagal mengambil publikasi serupa:", error);
@@ -186,6 +191,7 @@ export default function PublicationsPage() {
           });
           sdgsByPublication.set(publicationKey, publicationSdgs);
         });
+        sdgsByPublicationRef.current = sdgsByPublication;
 
         const formatted = rawData.map((item, idx) => {
           let authorArray = [];

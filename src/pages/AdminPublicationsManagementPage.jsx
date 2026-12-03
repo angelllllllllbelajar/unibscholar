@@ -5,6 +5,7 @@ import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import PublicationFormModal from "../components/admin/PublicationFormModal";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
 import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
+import ScrollableTableWrap from "../components/shared/ScrollableTableWrap";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import {
@@ -293,7 +294,7 @@ export default function AdminPublicationsManagementPage() {
 
             {/* Table card */}
             <div className="ad-tablecard">
-              <div className="ad-tablewrap">
+              <ScrollableTableWrap>
                 <table className="ap-table">
                   <thead>
                     <tr>
@@ -401,7 +402,7 @@ export default function AdminPublicationsManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </ScrollableTableWrap>
             </div>
 
             {/* Footer card */}

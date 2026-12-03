@@ -1,11 +1,6 @@
 export function getResearcherHIndex(researcher) {
-  const hIndex = [
-    researcher.scopus_h_index,
-    researcher.google_scholar_h_index,
-    researcher.h_index,
-  ]
-    .map(Number)
-    .find((value) => Number.isFinite(value) && value > 0);
-
-  return hIndex ?? null;
+  const raw = researcher?.scopus_h_index;
+  if (raw === null || raw === undefined || raw === "") return null;
+  const value = Number(raw);
+  return Number.isFinite(value) && value >= 0 ? value : null;
 }

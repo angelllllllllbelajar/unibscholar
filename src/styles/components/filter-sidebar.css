@@ -221,3 +221,40 @@
 .filter-link:hover {
   color: #1d4ed8;
 }
+
+.filter-mobile-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.625rem;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+}
+
+.filter-header__title--desktop {
+  display: none;
+}
+
+.filter-body {
+  display: none;
+}
+
+.filter-body--open {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .filter-mobile-toggle {
+    display: none;
+  }
+
+  .filter-header__title--desktop {
+    display: flex;
+  }
+
+  .filter-body {
+    display: block;
+  }
+}

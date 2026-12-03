@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Footer from "../components/Footer";
 import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminTopbar from "../components/admin/AdminTopbar";
 import PendingTable from "../components/admin/PendingTable";
-import { adminUser } from "../data/adminData";
 import "../styles/pages/admin-dashboard.css";
 
 const API_URL = "http://localhost:3000";
@@ -46,12 +46,6 @@ function downloadCsvReport(summary) {
 const UploadIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-  </svg>
-);
-
-const ChevronDown = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
   </svg>
 );
 
@@ -137,19 +131,7 @@ export default function AdminDashboardPage() {
         <AdminSidebar />
 
         <div className="ad-main">
-          {/* Top bar */}
-          <div className="ad-topbar">
-            <div className="ad-topbar__user">
-              <img src={adminUser.photo} alt={adminUser.name} />
-              <div className="ad-topbar__meta">
-                <p className="ad-topbar__name">{adminUser.name}</p>
-                <p className="ad-topbar__role">{adminUser.role}</p>
-              </div>
-              <span className="ad-topbar__chev">
-                <ChevronDown />
-              </span>
-            </div>
-          </div>
+          <AdminTopbar />
 
           {/* Content */}
           <div className="ad-content">

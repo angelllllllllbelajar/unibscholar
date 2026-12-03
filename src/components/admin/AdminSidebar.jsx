@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useAdminAuth } from "../../context/adminAuthContext";
 
@@ -46,53 +46,75 @@ const LogoutIcon = () => (
 
 export default function AdminSidebar() {
   const { isAdmin, isOperator } = useAdminAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   const basePath = isOperator ? "/operator" : "/admin";
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <aside className="ad-sidebar">
-      <div className="ad-sidebar__brand">
-        <img src="/logo-unib.png" alt="UNIB Logo" className="ad-sidebar__logo" />
-        <span className="ad-brandtext">
-          <span className="ad-brandtext__univ">UNIVERSITAS</span>
-          <br />
-          <span className="ad-brandtext__name">BENGKULU</span>
-        </span>
+      <div className="ad-sidebar__top">
+        <div className="ad-sidebar__brand">
+          <img src="/logo-unib.png" alt="UNIB Logo" className="ad-sidebar__logo" />
+          <span className="ad-brandtext">
+            <span className="ad-brandtext__univ">UNIVERSITAS</span>
+            <br />
+            <span className="ad-brandtext__name">BENGKULU</span>
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="ad-sidebar__toggle"
+          aria-expanded={menuOpen}
+          aria-label="Toggle admin menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            {menuOpen ? (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+        </button>
       </div>
 
-      <p className="ad-menu-label">Main Menu</p>
+      <div className={`ad-sidebar__nav${menuOpen ? " ad-sidebar__nav--open" : ""}`}>
+        <p className="ad-menu-label">Main Menu</p>
 
-      <nav className="ad-menu">
-        {isAdmin && (
-          <NavLink to={basePath} end className="ad-menu__item">
-            <DashboardIcon />
-            Dashboard
+        <nav className="ad-menu">
+          {isAdmin && (
+            <NavLink to={basePath} end onClick={closeMenu} className="ad-menu__item">
+              <DashboardIcon />
+              Dashboard
+            </NavLink>
+          )}
+          <NavLink to={`${basePath}/researchers`} onClick={closeMenu} className="ad-menu__item">
+            <ResearchersIcon />
+            Researchers
           </NavLink>
-        )}
-        <NavLink to={`${basePath}/researchers`} className="ad-menu__item">
-          <ResearchersIcon />
-          Researchers
-        </NavLink>
-        <NavLink to={`${basePath}/publications`} className="ad-menu__item">
-          <PublicationsIcon />
-          Publications
-        </NavLink>
-        <NavLink to={`${basePath}/projects`} className="ad-menu__item">
-          <ProjectsIcon />
-          Projects
-        </NavLink>
-        <NavLink to={`${basePath}/ipr`} className="ad-menu__item">
-          <IprIcon />
-          IPR
-        </NavLink>
-        <Link to={`${basePath}/change-password`} className="ad-menu__item">
-          <KeyIcon />
-          Change Password
-        </Link>
-        <Link to={`${basePath}/sign-out`} className="ad-menu__item">
-          <LogoutIcon />
-          Log Out
-        </Link>
-      </nav>
+          <NavLink to={`${basePath}/publications`} onClick={closeMenu} className="ad-menu__item">
+            <PublicationsIcon />
+            Publications
+          </NavLink>
+          <NavLink to={`${basePath}/projects`} onClick={closeMenu} className="ad-menu__item">
+            <ProjectsIcon />
+            Projects
+          </NavLink>
+          <NavLink to={`${basePath}/ipr`} onClick={closeMenu} className="ad-menu__item">
+            <IprIcon />
+            IPR
+          </NavLink>
+          <Link to={`${basePath}/change-password`} onClick={closeMenu} className="ad-menu__item">
+            <KeyIcon />
+            Change Password
+          </Link>
+          <Link to={`${basePath}/sign-out`} onClick={closeMenu} className="ad-menu__item">
+            <LogoutIcon />
+            Log Out
+          </Link>
+        </nav>
+      </div>
     </aside>
   );
 }

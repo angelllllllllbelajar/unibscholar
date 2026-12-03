@@ -2,6 +2,8 @@ import React, { useMemo, useState } from "react";
 import AdminSidebar from "./AdminSidebar";
 import AdminTopbar from "./AdminTopbar";
 import ConfirmDialog from "./ConfirmDialog";
+import RequestReviewModal from "./RequestReviewModal";
+import ScrollableTableWrap from "../shared/ScrollableTableWrap";
 import { useAdminData } from "../../context/adminDataContext";
 import "../../styles/pages/admin-dashboard.css";
 
@@ -82,6 +84,13 @@ const CheckIcon = () => (
 const XIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+const EyeIcon = () => (
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
   </svg>
 );
 
@@ -200,10 +209,30 @@ const StatusPill = ({ status }) => (
   </span>
 );
 
-const ActionsCell = ({ vm, onApprove, onReject, onDelete, busy, disabled }) => {
-  if (vm.status === "pending") {
-    return (
-      <div className="ad-actions">
+const StatusCell = ({ status, note }) => (
+  <div>
+    <StatusPill status={status} />
+    {status === "rejected" && note && (
+      <p className="ad-decision-note" title={note}>
+        {note}
+      </p>
+    )}
+  </div>
+);
+
+const ActionsCell = ({ vm, onViewDetail, onApprove, onOpenReject, onDelete, busy, disabled }) => (
+  <div className="ad-actions">
+    <button
+      type="button"
+      className="ad-detail"
+      disabled={disabled}
+      onClick={() => onViewDetail(vm)}
+    >
+      <EyeIcon />
+      Detail
+    </button>
+    {vm.status === "pending" ? (
+      <>
         <button
           type="button"
           className="ad-approve"
@@ -217,27 +246,26 @@ const ActionsCell = ({ vm, onApprove, onReject, onDelete, busy, disabled }) => {
           type="button"
           className="ad-reject"
           disabled={disabled}
-          onClick={() => onReject(vm.id)}
+          onClick={() => onOpenReject(vm)}
         >
           <XIcon />
           {busy ? "Processing…" : "Reject"}
         </button>
-      </div>
-    );
-  }
-  return (
-    <button
-      type="button"
-      className="ad-reject ad-history-delete"
-      title="Delete approval history"
-      aria-label="Delete approval history"
-      disabled={disabled}
-      onClick={() => onDelete(vm.id)}
-    >
-      <TrashIcon />
-    </button>
-  );
-};
+      </>
+    ) : (
+      <button
+        type="button"
+        className="ad-reject ad-history-delete"
+        title="Delete approval history"
+        aria-label="Delete approval history"
+        disabled={disabled}
+        onClick={() => onDelete(vm.id)}
+      >
+        <TrashIcon />
+      </button>
+    )}
+  </div>
+);
 
 const RequestTypeCell = ({ display }) => (
   <td>
@@ -247,7 +275,7 @@ const RequestTypeCell = ({ display }) => (
   </td>
 );
 
-const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled }) => {
+const RowCells = ({ entity, vm, onViewDetail, onApprove, onOpenReject, onDelete, busy, disabled }) => {
   const d = vm.display;
 
   if (entity === "researchers") {
@@ -283,10 +311,10 @@ const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled })
           </div>
         </td>
         <td>
-          <StatusPill status={vm.status} />
+          <StatusCell status={vm.status} note={vm.decisionNote} />
         </td>
         <td>
-          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
+          <ActionsCell vm={vm} onViewDetail={onViewDetail} onApprove={onApprove} onOpenReject={onOpenReject} onDelete={onDelete} busy={busy} disabled={disabled} />
         </td>
       </>
     );
@@ -323,10 +351,10 @@ const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled })
           <span className={`ad-src ad-src--${d.source.tone}`}>{d.source.label}</span>
         </td>
         <td>
-          <StatusPill status={vm.status} />
+          <StatusCell status={vm.status} note={vm.decisionNote} />
         </td>
         <td>
-          <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
+          <ActionsCell vm={vm} onViewDetail={onViewDetail} onApprove={onApprove} onOpenReject={onOpenReject} onDelete={onDelete} busy={busy} disabled={disabled} />
         </td>
       </>
     );
@@ -359,8 +387,8 @@ const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled })
         </td>
         <td>
           <div className="ad-statusactions">
-            <StatusPill status={vm.status} />
-            <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
+            <StatusCell status={vm.status} note={vm.decisionNote} />
+            <ActionsCell vm={vm} onViewDetail={onViewDetail} onApprove={onApprove} onOpenReject={onOpenReject} onDelete={onDelete} busy={busy} disabled={disabled} />
           </div>
         </td>
       </>
@@ -391,10 +419,10 @@ const RowCells = ({ entity, vm, onApprove, onReject, onDelete, busy, disabled })
         <p className="ad-cell-sub ad-cell-sub--wrap">{d.stage.sub}</p>
       </td>
       <td>
-        <StatusPill status={vm.status} />
+        <StatusCell status={vm.status} note={vm.decisionNote} />
       </td>
       <td>
-        <ActionsCell vm={vm} onApprove={onApprove} onReject={onReject} onDelete={onDelete} busy={busy} disabled={disabled} />
+        <ActionsCell vm={vm} onViewDetail={onViewDetail} onApprove={onApprove} onOpenReject={onOpenReject} onDelete={onDelete} busy={busy} disabled={disabled} />
       </td>
     </>
   );
@@ -412,19 +440,34 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
   const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState(null);
   const [historyTarget, setHistoryTarget] = useState(null);
+  const [reviewModal, setReviewModal] = useState(null);
+  const [modalError, setModalError] = useState("");
   const [decisionError, setDecisionError] = useState("");
 
-  const decide = async (requestId, decision) => {
+  const decide = async (requestId, decision, note = "", { fromModal = false } = {}) => {
     if (busyId !== null) return;
     setBusyId(requestId);
     setDecisionError("");
+    if (fromModal) setModalError("");
     try {
-      await (decision === "approved" ? approve(requestId) : reject(requestId));
+      await (decision === "approved" ? approve(requestId, note) : reject(requestId, note));
+      if (fromModal) setReviewModal(null);
     } catch (error) {
-      setDecisionError(error instanceof Error ? error.message : String(error));
+      const msg = error instanceof Error ? error.message : String(error);
+      if (fromModal) setModalError(msg);
+      else setDecisionError(msg);
     } finally {
       setBusyId(null);
     }
+  };
+
+  const openReviewModal = (vm, initialMode) => {
+    setModalError("");
+    setReviewModal({
+      request: vm.raw,
+      status: vm.status,
+      initialMode,
+    });
   };
 
   const removeHistory = async () => {
@@ -448,6 +491,8 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
         .map((request) => ({
           id: request.id,
           status: "pending",
+          decisionNote: "",
+          raw: request,
           display: request.display ?? deriveDisplay(entity, request),
         })),
       ...resolved
@@ -455,6 +500,8 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
         .map((request) => ({
           id: request.id,
           status: request.decision,
+          decisionNote: request.decisionNote ?? "",
+          raw: request,
           display: request.display ?? deriveDisplay(entity, request),
         })),
     ],
@@ -579,7 +626,7 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
                 </div>
               </div>
 
-              <div className="ad-tablewrap">
+              <ScrollableTableWrap>
                 <table className="ad-table">
                   <thead>
                     <tr>
@@ -594,8 +641,9 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
                         <RowCells
                           entity={entity}
                           vm={vm}
+                          onViewDetail={(row) => openReviewModal(row, "detail")}
                           onApprove={(id) => decide(id, "approved")}
-                          onReject={(id) => decide(id, "rejected")}
+                          onOpenReject={(row) => openReviewModal(row, "reject")}
                           onDelete={(id) => {
                             const target = pageRows.find((row) => row.id === id);
                             if (target) setHistoryTarget(target);
@@ -620,7 +668,7 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
                     )}
                   </tbody>
                 </table>
-              </div>
+              </ScrollableTableWrap>
 
               <div className="ad-tablefoot">
                 <p className="ad-tablefoot__info">
@@ -662,6 +710,23 @@ export default function ApprovalDashboard({ entity, title, tableTitle, searchPla
           </div>
         </div>
       </div>
+      {reviewModal && (
+        <RequestReviewModal
+          request={reviewModal.request}
+          status={reviewModal.status}
+          initialMode={reviewModal.initialMode}
+          busy={busyId === reviewModal.request.id}
+          error={modalError}
+          onApprove={(id) => decide(id, "approved", "", { fromModal: true })}
+          onReject={(id, note) => decide(id, "rejected", note, { fromModal: true })}
+          onClose={() => {
+            if (busyId === null) {
+              setReviewModal(null);
+              setModalError("");
+            }
+          }}
+        />
+      )}
       {historyTarget && (
         <ConfirmDialog
           tone="delete"

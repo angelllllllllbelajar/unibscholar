@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import ConfirmDialog from "./ConfirmDialog";
+import RequestReviewModal from "./RequestReviewModal";
+import ScrollableTableWrap from "../shared/ScrollableTableWrap";
 import { useAdminData } from "../../context/adminDataContext";
 
 const FunnelIcon = () => (
@@ -42,6 +44,13 @@ const ChevronRight = () => (
 const SearchIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+  </svg>
+);
+
+const EyeIcon = () => (
+  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
   </svg>
 );
 
@@ -133,6 +142,8 @@ function toDashboardRow(request, status = "pending") {
       icon: isProject ? "node" : "scholar",
     },
     status,
+    decisionNote: request.decisionNote ?? "",
+    raw: request,
   };
 }
 
@@ -144,6 +155,8 @@ export default function PendingTable() {
   const [page, setPage] = useState(1);
   const [busyId, setBusyId] = useState(null);
   const [historyTarget, setHistoryTarget] = useState(null);
+  const [reviewModal, setReviewModal] = useState(null);
+  const [modalError, setModalError] = useState("");
   const [decisionError, setDecisionError] = useState("");
 
   const needle = query.trim().toLowerCase();
@@ -174,17 +187,30 @@ export default function PendingTable() {
   const lastResult = Math.min(currentPage * PAGE_SIZE, filteredRows.length);
   const visibleRows = filteredRows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const handleDecision = async (requestId, decision) => {
+  const handleDecision = async (requestId, decision, note = "", { fromModal = false } = {}) => {
     if (busyId !== null) return;
     setBusyId(requestId);
     setDecisionError("");
+    if (fromModal) setModalError("");
     try {
-      await (decision === "approved" ? approve(requestId) : reject(requestId));
+      await (decision === "approved" ? approve(requestId, note) : reject(requestId, note));
+      if (fromModal) setReviewModal(null);
     } catch (error) {
-      setDecisionError(error instanceof Error ? error.message : String(error));
+      const msg = error instanceof Error ? error.message : String(error);
+      if (fromModal) setModalError(msg);
+      else setDecisionError(msg);
     } finally {
       setBusyId(null);
     }
+  };
+
+  const openReviewModal = (row, initialMode) => {
+    setModalError("");
+    setReviewModal({
+      request: row.raw,
+      status: row.status,
+      initialMode,
+    });
   };
 
   const handleDeleteHistory = async () => {
@@ -265,7 +291,7 @@ export default function PendingTable() {
         </p>
       )}
 
-      <div className="ad-tablewrap">
+      <ScrollableTableWrap>
         <table className="ad-table">
           <thead>
             <tr>
@@ -306,41 +332,57 @@ export default function PendingTable() {
                     <i className="ad-status__dot" />
                     {STATUS_LABEL[row.status]}
                   </span>
+                  {row.status === "rejected" && row.decisionNote && (
+                    <p className="ad-decision-note" title={row.decisionNote}>
+                      {row.decisionNote}
+                    </p>
+                  )}
                 </td>
                 <td>
-                  {row.status === "pending" ? (
-                    <div className="ad-actions">
-                      <button
-                        type="button"
-                        className="ad-approve"
-                        disabled={busyId !== null}
-                        onClick={() => handleDecision(row.id, "approved")}
-                      >
-                        <CheckIcon />
-                        {busyId === row.id ? "Processing…" : "Approve"}
-                      </button>
-                      <button
-                        type="button"
-                        className="ad-reject"
-                        disabled={busyId !== null}
-                        onClick={() => handleDecision(row.id, "rejected")}
-                      >
-                        <XIcon />
-                        {busyId === row.id ? "Processing…" : "Reject"}
-                      </button>
-                    </div>
-                  ) : (
+                  <div className="ad-actions">
                     <button
                       type="button"
-                      className="ad-reject ad-history-delete"
-                      title="Delete approval history"
-                      aria-label="Delete approval history"
+                      className="ad-detail"
                       disabled={busyId !== null}
-                      onClick={() => setHistoryTarget(row)}
+                      onClick={() => openReviewModal(row, "detail")}
                     >
-                      <TrashIcon />
+                      <EyeIcon />
+                      Detail
                     </button>
-                  )}
+                    {row.status === "pending" ? (
+                      <>
+                        <button
+                          type="button"
+                          className="ad-approve"
+                          disabled={busyId !== null}
+                          onClick={() => handleDecision(row.id, "approved")}
+                        >
+                          <CheckIcon />
+                          {busyId === row.id ? "Processing…" : "Approve"}
+                        </button>
+                        <button
+                          type="button"
+                          className="ad-reject"
+                          disabled={busyId !== null}
+                          onClick={() => openReviewModal(row, "reject")}
+                        >
+                          <XIcon />
+                          {busyId === row.id ? "Processing…" : "Reject"}
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        className="ad-reject ad-history-delete"
+                        title="Delete approval history"
+                        aria-label="Delete approval history"
+                        disabled={busyId !== null}
+                        onClick={() => setHistoryTarget(row)}
+                      >
+                        <TrashIcon />
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -364,7 +406,25 @@ export default function PendingTable() {
             )}
           </tbody>
         </table>
-      </div>
+      </ScrollableTableWrap>
+
+      {reviewModal && (
+        <RequestReviewModal
+          request={reviewModal.request}
+          status={reviewModal.status}
+          initialMode={reviewModal.initialMode}
+          busy={busyId === reviewModal.request.id}
+          error={modalError}
+          onApprove={(id) => handleDecision(id, "approved", "", { fromModal: true })}
+          onReject={(id, note) => handleDecision(id, "rejected", note, { fromModal: true })}
+          onClose={() => {
+            if (busyId === null) {
+              setReviewModal(null);
+              setModalError("");
+            }
+          }}
+        />
+      )}
 
       {historyTarget && (
         <ConfirmDialog

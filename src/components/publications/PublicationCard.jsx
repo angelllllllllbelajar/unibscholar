@@ -16,15 +16,6 @@ const CalendarIcon = () => (
   </svg>
 );
 
-function getDynamicCitedBy(pubId) {
-  const seed = Number(pubId) || 1;
-  return [
-    { title: `Advanced Analytics in Sustainable Systems and Frameworks #${seed}`, year: 2025, authors: "Eleanor Vance, Marcus Chen" },
-    { title: `Empirical Validation of Decentralized Methodologies`, year: 2024, authors: "Dr. Sarah Al-Mansoor, dkk." },
-    { title: `Performance Optimization in Regional Case Studies`, year: 2024, authors: "David K. Lindqvist, Elena Rostova" },
-  ];
-}
-
 // ── Grid Card ────────────────────────────────────────────────────────────────
 function GridCard({ pub, onOpen }) {
   const handleViewClick = (e) => {
@@ -99,7 +90,6 @@ function GridCard({ pub, onOpen }) {
 
 // ── List Card ────────────────────────────────────────────────────────────────
 function ListCard({ pub, onOpen }) {
-  const refs = getDynamicCitedBy(pub.id);
   const handleViewClick = (e) => {
     e.stopPropagation();
     if (onOpen) onOpen(pub);
@@ -107,8 +97,10 @@ function ListCard({ pub, onOpen }) {
 
   const pubTitle = pub.title || "Judul Publikasi Tidak Tersedia";
   const pubYear = pub.year || "-";
+  const pubJournal = pub.journal || "-";
   const pubDoi = pub.doi || "-";
   const pubAbstract = pub.abstract || "";
+  const publicationType = String(pub.publicationType || pub.source || "Publication").replace(/_/g, " ");
   
   const rawAuthors = pub.authors || "Penulis Tidak Diketahui";
   const authorsText = Array.isArray(rawAuthors) 
@@ -120,14 +112,14 @@ function ListCard({ pub, onOpen }) {
       onClick={() => onOpen && onOpen(pub)}
       className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden cursor-pointer"
     >
-      <div className="p-5 grid grid-cols-1 md:grid-cols-[1fr_280px] gap-6">
-        <div className="flex flex-col">
+      <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[1fr_280px] gap-5 sm:gap-6">
+        <div className="flex flex-col min-w-0">
           <div className="flex items-center gap-2 mb-2 flex-wrap">
             <div className="flex items-center gap-1 text-gray-500 text-xs">
               <CalendarIcon />
               <span className="font-medium">{pubYear}</span>
             </div>
-            <span className="text-gray-400 text-xs ml-auto font-mono">DOI: {pubDoi}</span>
+            <span className="text-gray-400 text-xs sm:ml-auto font-mono break-all">DOI: {pubDoi}</span>
           </div>
 
           <h3 className="text-slate-800 font-extrabold text-base sm:text-lg leading-snug mb-1.5 hover:text-blue-600 transition-colors">
@@ -156,19 +148,18 @@ function ListCard({ pub, onOpen }) {
           </div>
         </div>
 
-        <div className="border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-6">
-          <h4 className="text-slate-800 font-bold text-sm mb-3">Cited By</h4>
-          <div className="space-y-3">
-            {refs.map((ref, i) => (
-              <div key={i} className="group cursor-pointer">
-                <p className="text-gray-700 text-xs font-medium leading-snug group-hover:text-blue-600 transition-colors line-clamp-2">
-                  {ref.title}
-                </p>
-                <p className="text-gray-400 text-[11px] mt-0.5">
-                  [{ref.year}] • {ref.authors}
-                </p>
-              </div>
-            ))}
+        <div className="border-t md:border-t-0 md:border-l border-gray-100 pt-4 md:pt-0 md:pl-6 space-y-3 text-xs">
+          <div>
+            <p className="font-semibold uppercase tracking-wide text-gray-400">Type</p>
+            <p className="mt-0.5 font-semibold capitalize text-blue-800">{publicationType}</p>
+          </div>
+          <div>
+            <p className="font-semibold uppercase tracking-wide text-gray-400">Journal / Publisher</p>
+            <p className="mt-0.5 text-gray-700 line-clamp-2">{pubJournal}</p>
+          </div>
+          <div>
+            <p className="font-semibold uppercase tracking-wide text-gray-400">Faculty</p>
+            <p className="mt-0.5 text-gray-700">{pub.faculty || "—"}</p>
           </div>
         </div>
       </div>

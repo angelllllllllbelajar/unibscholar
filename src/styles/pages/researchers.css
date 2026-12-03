@@ -181,3 +181,15 @@
   margin-bottom: 1rem;
   padding-top: 0.75rem;
 }
+
+@media (max-width: 639px) {
+  .results-header__sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sort-select {
+    flex: 1;
+    min-width: 0;
+  }
+}

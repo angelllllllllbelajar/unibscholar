@@ -1,23 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/admin/AdminSidebar";
+import AdminTopbar from "../components/admin/AdminTopbar";
 import ResearcherCreateForm from "../components/admin/ResearcherCreateForm";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import "../styles/pages/admin-dashboard.css";
 import "../styles/pages/admin-researcher.css";
-
-const SearchIcon = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-  </svg>
-);
-
-const ChevronDown = () => (
-  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-  </svg>
-);
 
 const ArrowLeftIcon = () => (
   <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,25 +54,7 @@ export default function AdminResearcherCreatePage() {
         <AdminSidebar />
 
         <div className="ad-main">
-          {/* Top bar */}
-          <div className="ad-topbar">
-            <div className="ad-topbar__search">
-              <div className="ad-searchfield">
-                <SearchIcon />
-                <input type="text" placeholder="Search researchers..." />
-              </div>
-              <button type="button" className="ad-searchbtn">Search</button>
-            </div>
-
-            <div className="ad-topbar__user">
-              <img src={user?.photo} alt={user?.name} />
-              <div className="ad-topbar__meta">
-                <p className="ad-topbar__name">{user?.name}</p>
-                <p className="ad-topbar__role">{user?.role}</p>
-              </div>
-              <span className="ad-topbar__chev"><ChevronDown /></span>
-            </div>
-          </div>
+          <AdminTopbar />
 
           {/* Content */}
           <div className="ad-content">

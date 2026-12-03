@@ -1,3 +1,9 @@
-﻿__entity,code,title,type,regNo,year,creator,faculty,sdgs,status
-ipr,EC002026CONTOH001,Aplikasi Monitoring Kualitas Air Berbasis Web UNIB-Aqua,Hak Cipta,EC002026CONTOH001,2026,"{""name"":""Dr. Contoh Peneliti Pertama, M.Kom.; Anggota Contoh 1""}",,[],Not recorded
-ipr,P002026CONTOH002,Alat Pengering Biji Kopi Tenaga Surya Hibrida Otomatis,Paten,P002026CONTOH002,2025,"{""name"":""Prof. Dr. Contoh Peneliti Kedua, M.Si.""}",,[],Not recorded
+__entity,code,title,type,regNo,year,creator,faculty,sdgs,status
+ipr,EC002026CONTOH001,Aplikasi Monitoring Kualitas Air Berbasis Web UNIB-Aqua,Hak Cipta,EC002026CONTOH001,2026,"{""name"":""Dr. Contoh Peneliti Pertama, M.Kom.; Anggota Contoh 1""}",FT,"[6,9]",Not recorded
+ipr,P002026CONTOH002,Alat Pengering Biji Kopi Tenaga Surya Hibrida Otomatis,Paten,P002026CONTOH002,2025,"{""name"":""Prof. Dr. Contoh Peneliti Kedua, M.Si.""}",FP,"[7,9]",Not recorded
+ipr,EC002026CONTOH003,Modul Digital Pembelajaran Aksara Kaganga Interaktif,Hak Cipta,EC002026CONTOH003,2026,"{""name"":""Dr. Contoh Peneliti Ketiga, M.Pd.""}",FKIP,"[4,11]",Not recorded
+ipr,S002025CONTOH004,Formula Membran Filter Air Berbasis Karbon Aktif Cangkang Sawit,Paten Sederhana,S002025CONTOH004,2025,"{""name"":""Dr. Contoh Peneliti Keempat, M.Si.""}",FMIPA,"[6,12]",Not recorded
+ipr,J002026CONTOH005,Merek Dagang Produk Olahan Ikan Asap Pesisir Rafflesia,Merek,J002026CONTOH005,2026,"{""name"":""Dr. Contoh Peneliti Kelima, M.E.""}",FEB,"[8,14]",Not recorded
+ipr,EC002024CONTOH006,Buku Pedoman Penyusunan Peraturan Desa Konservasi Pesisir,Hak Cipta,EC002024CONTOH006,2024,"{""name"":""Dr. Contoh Peneliti Keenam, S.H., M.H.""}",FH,"[14,16]",Not recorded
+ipr,A002025CONTOH007,Desain Kemasan Ramah Lingkungan Kopi Petik Merah Rejang,Desain Industri,A002025CONTOH007,2025,"{""name"":""Dr. Contoh Peneliti Ketujuh, M.Si.""}",FISIP,"[8,12]",Not recorded
+ipr,EC002026CONTOH008,Aplikasi Skrining Gizi Balita dan Ibu Hamil Pesisir Bengkulu,Hak Cipta,EC002026CONTOH008,2026,"{""name"":""dr. Contoh Peneliti Kedelapan, M.Kes.""}",FKIK,"[2,3]",Not recorded

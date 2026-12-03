@@ -5,13 +5,11 @@ import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import IprFormModal from "../components/admin/IprFormModal";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
 import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
+import ScrollableTableWrap from "../components/shared/ScrollableTableWrap";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import { SDG_LABELS, SDG_STYLES } from "../data/adminPublicationsData";
 import { facultyAbbrev } from "../data/adminProjectsData";
-import {
-  iprStats,
-} from "../data/adminIprData";
 import "../styles/pages/admin-dashboard.css";
 import "../styles/pages/admin-projects.css";
 
@@ -133,6 +131,39 @@ export default function AdminIprManagementPage() {
   const typeOptions = [...new Set(rows.map((row) => row.type).filter(Boolean))].sort();
   const statusOptions = [...new Set(rows.map((row) => row.status).filter(Boolean))].sort();
 
+  const stats = useMemo(
+    () => {
+      const copyrightCount = rows.filter((row) => /cipta|copyright/i.test(String(row.type || ""))).length;
+      return [
+        {
+          label: "Total IP Assets",
+          value: rows.length.toLocaleString("en-US"),
+          unit: "Records",
+          stacked: false,
+          icon: "doc",
+          tint: "blue",
+        },
+        {
+          label: "Copyright / Hak Cipta",
+          value: copyrightCount.toLocaleString("en-US"),
+          unit: "Records",
+          stacked: false,
+          icon: "card",
+          tint: "green",
+        },
+        {
+          label: "Patents & Others",
+          value: (rows.length - copyrightCount).toLocaleString("en-US"),
+          unit: "Records",
+          stacked: false,
+          icon: "flask",
+          tint: "amber",
+        },
+      ];
+    },
+    [rows]
+  );
+
   const resetFilters = () => {
     setQuery("");
     setYear("All");
@@ -251,7 +282,7 @@ export default function AdminIprManagementPage() {
             )}
 
             <div className="rp-stats">
-              {iprStats.map((stat) => {
+              {stats.map((stat) => {
                 const Icon = STAT_ICONS[stat.icon];
                 return (
                   <div className="rp-stat" key={stat.label}>
@@ -349,7 +380,7 @@ export default function AdminIprManagementPage() {
             </div>
 
             <div className="ad-tablecard">
-              <div className="ad-tablewrap">
+              <ScrollableTableWrap>
                 <table className="rp-table">
                   <thead>
                     <tr>
@@ -451,7 +482,7 @@ export default function AdminIprManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </ScrollableTableWrap>
             </div>
 
             <div className="rp-footcard">

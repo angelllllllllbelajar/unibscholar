@@ -94,7 +94,7 @@ export default function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6"
       onClick={onClose}
     >
       <div
@@ -118,8 +118,8 @@ export default function ProjectModal({
           <CloseIcon />
         </button>
 
-        <div className="p-6 md:p-8">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="p-4 sm:p-6 md:p-8">
+          <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <div className="min-w-0">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <span
@@ -134,7 +134,7 @@ export default function ProjectModal({
                 </span>
               </div>
 
-              <h2 className="text-navy font-bold text-2xl leading-snug mb-3 pr-8">{project.title}</h2>
+              <h2 className="text-navy font-bold text-xl sm:text-2xl leading-snug mb-3 pr-8 break-words">{project.title}</h2>
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-gray-500 mb-5">
                 <span className="bg-gray-100 text-gray-600 font-mono px-2 py-0.5 rounded">{project.code}</span>

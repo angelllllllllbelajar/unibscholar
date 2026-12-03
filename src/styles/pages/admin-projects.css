@@ -1,6 +1,6 @@
 /* ─── Admin Projects Management (rp-*) ─────────────────────────────────────── */
 
-.rp-headactions { display: flex; align-items: center; gap: 0.75rem; }
+.rp-headactions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
 
 .rp-add {
   display: inline-flex;
@@ -150,11 +150,11 @@
   pointer-events: none;
 }
 
-/* Table — wide enough that STATUS & ACTIONS need a horizontal scroll */
+/* Table — compact enough for desktops while keeping horizontal scroll for smaller viewports */
 .rp-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 90rem;
+  min-width: 66rem;
 }
 
 .rp-table thead th {
@@ -682,3 +682,40 @@
 }
 
 .pjm-save svg { width: 0.875rem; height: 0.875rem; }
+
+@media (max-width: 639px) {
+  .rp-add {
+    max-width: none;
+  }
+
+  .rp-filtercard {
+    padding: 1rem;
+    gap: 0.875rem;
+  }
+
+  .rp-searchfield,
+  .rp-selectwrap {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .pjm-backdrop {
+    padding: 0.75rem;
+  }
+
+  .pjm-head,
+  .pjm-foot {
+    padding: 1rem 1.25rem;
+  }
+
+  .pjm-grid2,
+  .pjm-durrow {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .pjm-addsdgrow {
+    flex-wrap: wrap;
+  }
+}

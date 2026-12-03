@@ -10,34 +10,34 @@ import {
 } from "../../data/adminIprData";
 import { UNIB_FACULTY_FULL_OPTIONS, facultyFullName } from "../../data/adminProjectsData";
 
-const SAMPLE = {
-  code: "PT-UNIB-2026-014",
-  title: "Hierarchical Porous Metal-Organic Framework for High-Sensitivity Gas Detection",
+const EMPTY_FORM = {
+  code: "",
+  title: "",
   type: "Patent",
-  regNo: "P00202610431",
-  year: "2026",
-  creator: "Prof. Dr. Brian Yuliarto (FMIPA - Advanced Materials)",
-  faculty: "Faculty of Mathematics & Natural Sciences (FMIPA)",
-  status: "Granted",
-  sdgs: [7, 9],
+  regNo: "",
+  year: String(new Date().getFullYear()),
+  creator: "",
+  faculty: "",
+  status: "Pending Examination",
+  sdgs: [],
 };
 
 function initialForm(mode, ipr) {
   if (mode === "edit" && ipr) {
     return {
-      ...SAMPLE,
-      code: ipr.code,
-      title: ipr.title,
-      type: ipr.type,
-      regNo: ipr.regNo,
-      year: String(ipr.year),
-      creator: ipr.creator.name,
-      faculty: facultyFullName(ipr.faculty),
-      status: ipr.status,
-      sdgs: [...ipr.sdgs],
+      ...EMPTY_FORM,
+      code: ipr.code ?? "",
+      title: ipr.title ?? "",
+      type: ipr.type ?? EMPTY_FORM.type,
+      regNo: ipr.regNo ?? "",
+      year: String(ipr.year ?? EMPTY_FORM.year),
+      creator: ipr.creator?.name ?? "",
+      faculty: ipr.faculty ? facultyFullName(ipr.faculty) : "",
+      status: ipr.status ?? EMPTY_FORM.status,
+      sdgs: Array.isArray(ipr.sdgs) ? [...ipr.sdgs] : [],
     };
   }
-  return { ...SAMPLE, sdgs: [...SAMPLE.sdgs] };
+  return { ...EMPTY_FORM, sdgs: [] };
 }
 
 const CloseIcon = () => (

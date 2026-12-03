@@ -10,40 +10,40 @@ import {
   TOPIC_OPTIONS,
 } from "../../data/adminPublicationsData";
 
-const SAMPLE = {
-  doi: "10.1016/j.nucengdes.2026.15421",
+const EMPTY_FORM = {
+  doi: "",
   type: "Journal Article",
-  year: "2026",
-  title: "Hierarchical Porous Metal-Organic Frameworks for High-Sensitivity Gas Detection",
-  authors: "Prof. Dr. Brian Yuliarto, Dr. Eleanor Vance",
-  journal: "ACS Applied Materials & Interfaces",
-  topics: "Nuclear & Reactor Physics, Operator Algebras",
-  volume: "Vol. 18, Issue 4",
-  pages: "pp. 1420-1435",
-  faculty: "FMIPA",
+  year: String(new Date().getFullYear()),
+  title: "",
+  authors: "",
+  journal: "",
+  topics: "",
+  volume: "",
+  pages: "",
+  faculty: "",
   status: "Pending Review",
-  sdgs: [7, 9, 11],
+  sdgs: [],
 };
 
 function initialForm(mode, pub) {
   if (mode === "edit" && pub) {
     return {
-      ...SAMPLE,
-      doi: pub.doi,
-      title: pub.title,
-      authors: pub.author,
-      journal: pub.journal,
-      year: String(pub.year),
-      faculty: pub.faculty,
-      type: pub.type ?? SAMPLE.type,
-      topics: pub.topics ?? SAMPLE.topics,
-      volume: pub.volume ?? SAMPLE.volume,
-      pages: pub.pages ?? SAMPLE.pages,
+      ...EMPTY_FORM,
+      doi: pub.doi ?? "",
+      title: pub.title ?? "",
+      authors: pub.author ?? "",
+      journal: pub.journal ?? "",
+      year: String(pub.year ?? EMPTY_FORM.year),
+      faculty: pub.faculty ?? "",
+      type: pub.type ?? EMPTY_FORM.type,
+      topics: pub.topics ?? "",
+      volume: pub.volume ?? "",
+      pages: pub.pages ?? "",
       status: pub.status === "Verified" ? "Verified" : "Pending Review",
-      sdgs: [...pub.sdgs],
+      sdgs: Array.isArray(pub.sdgs) ? [...pub.sdgs] : [],
     };
   }
-  return { ...SAMPLE, sdgs: [...SAMPLE.sdgs] };
+  return { ...EMPTY_FORM, sdgs: [] };
 }
 
 const CloseIcon = () => (

@@ -41,8 +41,12 @@ async function researcherNetworkApi(researcherId, params = new URLSearchParams()
   if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
   return data;
 }
-async function researcherNetworkEvidenceApi(researcherId, coauthorId) {
-  const params = new URLSearchParams({coauthor_id: coauthorId});
+async function researcherNetworkEvidenceApi(researcherId, coauthor) {
+  const params = new URLSearchParams(
+    coauthor?.external_key
+      ? {external_key: coauthor.external_key}
+      : {coauthor_id: coauthor?.portal_researcher_id || ""}
+  );
   const response = await fetch(
     `http://localhost:3000/researchers/${encodeURIComponent(researcherId)}/collaboration-network/evidence?${params}`
   );
@@ -112,11 +116,16 @@ function buildResearcherFacultyGraph() {
 function syncLevelFilters() {
   const researcherFacultyMode = $("level").value === "researcher_faculty";
   const portalProfileMode = Boolean(profileNetworkId && $("level").value === "author");
+  const externalScope = portalProfileMode && $("scope")?.value === "external";
   const restrictedNetworkMode = researcherFacultyMode || portalProfileMode;
   for (const id of ["kind", "topic", "sdg", "evidenceScope"]) {
     const control = $(id);
     control.closest("label").hidden = true;
     control.disabled = researcherFacultyMode;
+  }
+  if ($("scope")) {
+    $("scope").closest("label").hidden = !portalProfileMode;
+    $("scope").disabled = !portalProfileMode;
   }
   $("focal").closest("label").hidden = true;
   $("depth").closest("label").hidden = true;
@@ -129,17 +138,20 @@ function syncLevelFilters() {
   if (researcherFacultyMode) $("search").value = "";
   $("pathPanel").hidden = restrictedNetworkMode;
   $("legendFocal").textContent = researcherFacultyMode ? "Dosen pada profil" : "Pusat jejaring";
-  $("legendNeighbor").textContent = researcherFacultyMode ? "Fakultas" : "Kolaborator";
+  $("legendNeighbor").textContent = researcherFacultyMode ? "Fakultas" :
+    externalScope ? "Dosen luar UNIB" : "Dosen UNIB";
   $("legendEdge").textContent = researcherFacultyMode ? "Program studi pada profil" : "Ketebalan = karya bersama";
   $("graphHelp").textContent = researcherFacultyMode ?
     "Relasi menunjukkan pemetaan program studi profil ke fakultas." :
     portalProfileMode ?
-      "Graf menampilkan kolaborator langsung dari publikasi profil; klik garis untuk melihat bukti." :
+      externalScope ?
+        "Graf menampilkan kolaborator eksternal (di luar UNIB) dari publikasi profil; klik garis untuk melihat bukti." :
+        "Graf menampilkan kolaborator internal (sesama dosen UNIB) dari publikasi profil; klik garis untuk melihat bukti." :
       "Geser simpul untuk mengatur posisi · Gulir untuk zoom · Klik garis untuk bukti karya";
   canvas.textContent = researcherFacultyMode ?
     "Relasi dosen pada profil dengan fakultas berdasarkan program studi." :
     portalProfileMode ?
-      "Graf kolaborasi dari publikasi profil dan alias byline yang cocok unik." :
+      "Graf kolaborasi dari publikasi profil." :
       "Gunakan daftar kolaborator untuk menelusuri jejaring.";
   canvas.setAttribute("aria-label", researcherFacultyMode ?
     "Graf hubungan dosen pada profil yang dibuka dengan fakultas berdasarkan program studi." :
@@ -219,7 +231,8 @@ async function loadNetwork() {
     } else if (profileNetworkId) {
       const liveParams = new URLSearchParams({
         min_weight: $("minWeight").value,
-        max_nodes: $("maxNodes").value
+        max_nodes: $("maxNodes").value,
+        scope: $("scope")?.value === "external" ? "external" : "internal"
       });
       data = await researcherNetworkApi(profileNetworkId, liveParams);
     } else {
@@ -253,11 +266,17 @@ async function loadNetwork() {
         `Relasi dosen–fakultas diturunkan dari program studi ${graph.metadata.department} yang tercatat pada profil saat ini; ini bukan verifikasi afiliasi historis. Sumber pemetaan: daftar program studi resmi UNIB.` :
         "Program studi profil ini belum dapat dipetakan ke fakultas; tidak ada fakultas yang ditebak. Data profil perlu dilengkapi agar relasi dapat ditampilkan.";
     } else if (graph.metadata?.source === "portal_publication_byline_aliases") {
-      $("dataset").textContent = graph.displayed_edges ?
-        "JEJARING PROFIL · RELASI KANDIDAT" : "PUBLIKASI PROFIL · BELUM ADA RELASI";
-      $("note").textContent = graph.displayed_edges ?
-        `Jejaring dibentuk dari ${graph.metadata.publication_count} publikasi (${graph.metadata.publication_record_count} rekaman sumber) pada profil. Duplikat judul/tahun dengan penulis yang sama digabung; byline ambigu tidak dipetakan dan relasi belum terverifikasi.` :
-        `Tidak ada kolaborator yang dapat dipasangkan secara unik dari ${graph.metadata.publication_count} publikasi profil. Nama ambigu tidak ditebak.`;
+      const isExternalScope = graph.metadata?.scope === "external";
+      $("dataset").textContent = isExternalScope ?
+        (graph.displayed_edges ? "EKSTERNAL · DOSEN LUAR UNIB" : "PUBLIKASI PROFIL · BELUM ADA KOLABORATOR EKSTERNAL") :
+        (graph.displayed_edges ? "INTERNAL · DOSEN UNIB" : "PUBLIKASI PROFIL · BELUM ADA KOLABORATOR INTERNAL");
+      $("note").textContent = isExternalScope ?
+        (graph.displayed_edges ?
+          `Menampilkan kolaborator di luar UNIB dari ${graph.metadata.publication_count} publikasi profil. Klik garis untuk melihat publikasi bersama.` :
+          `Belum ditemukan kolaborator eksternal (di luar UNIB) dari ${graph.metadata.publication_count} publikasi profil.`) :
+        (graph.displayed_edges ?
+          `Menampilkan kolaborator sesama dosen UNIB dari ${graph.metadata.publication_count} publikasi profil. Klik garis untuk melihat publikasi bersama.` :
+          `Belum ditemukan kolaborator sesama dosen UNIB dari ${graph.metadata.publication_count} publikasi profil.`);
     } else {
       $("dataset").textContent = defaultDatasetLabel;
       $("note").textContent = defaultDatasetNote;
@@ -326,7 +345,9 @@ function draw() {
     ctx.shadowColor = "#223e5538"; ctx.shadowBlur = 7; ctx.shadowOffsetY = 2;
     circle(n.x, n.y, radius); ctx.fillStyle = "#fff"; ctx.fill();
     ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.strokeStyle = n.is_focal ? "#f1555e" : "#1682eb"; ctx.lineWidth = n.is_focal ? 2.4 : 1.6; ctx.stroke();
+    ctx.strokeStyle = n.is_focal ? "#f1555e" :
+      n.affiliation_scope === "external" ? "#d97706" : "#1682eb";
+    ctx.lineWidth = n.is_focal ? 2.4 : 1.6; ctx.stroke();
     // Simple avatar glyph, echoing the supplied reference.
     ctx.lineWidth = 1.7;
     if (graph.level === "institution" ||
@@ -367,9 +388,11 @@ function selectNode(n) {
     n.type === "faculty" ? "Fakultas dari program studi profil" : "Dosen pada profil yang dibuka" :
     graph.metadata?.source === "portal_publication_byline_aliases" ?
     n.is_focal ? "Profil dosen dari ID UNIB Scholar" :
+      n.identity_status === "external_byline_collaborator" ?
+        "Kolaborator eksternal (di luar UNIB)" :
       n.identity_status === "verified_portal_researcher" ?
-        "Profil dari relasi publication_researchers; kolaborasi belum diverifikasi" :
-        `Kandidat profil dari kecocokan byline unik${n.matched_byline_labels?.length ? `: ${n.matched_byline_labels.join(", ")}` : ""}` :
+        "Dosen UNIB · relasi publication_researchers" :
+        `Dosen UNIB · kecocokan nama${n.matched_byline_labels?.length ? `: ${n.matched_byline_labels.join(", ")}` : ""}` :
     isMappedProfile ?
     profileMapping.confirmation === "user_confirmed" ?
       `Profil terkonfirmasi via SINTA ID ${profileMapping.sinta_id} · label sumber: ${profileMapping.source_label}` :
@@ -434,7 +457,9 @@ function renderNeighbors() {
       "Tidak ada program studi terpetakan untuk profil ini." :
       graph.metadata?.source === "portal_publication_byline_aliases" ?
         selected.is_focal ?
-          "Tidak ditemukan kolaborator yang dapat dipasangkan secara unik dari byline publikasi profil." :
+          (graph.metadata?.scope === "external" ?
+            "Tidak ditemukan kolaborator eksternal (di luar UNIB) pada publikasi profil ini." :
+            "Tidak ditemukan kolaborator internal (sesama dosen UNIB) pada publikasi profil ini.") :
           "Tampilan ini memuat kolaborator langsung dari profil; relasi lanjutan belum dimuat." :
       term ? "Nama tidak ditemukan pada relasi yang tampil." : "Belum ada relasi pada filter dan batas tampilan ini.";
     $("neighbors").append(p);
@@ -448,7 +473,7 @@ async function showEvidence(edge) {
     let data;
     if (graph.metadata?.source === "portal_publication_byline_aliases" && profileNetworkId) {
       const coauthor = edge.a.id === graph.focal_id ? edge.b : edge.a;
-      data = await researcherNetworkEvidenceApi(profileNetworkId, coauthor.portal_researcher_id);
+      data = await researcherNetworkEvidenceApi(profileNetworkId, coauthor);
     } else {
       data = await api("evidence", p);
     }
@@ -618,12 +643,15 @@ $("zoomIn").onclick = () => zoom(1.2); $("zoomOut").onclick = () => zoom(1 / 1.2
 $("reset").onclick = () => { view = {x: 0, y: 0, scale: 1}; layout(); draw(); };
 $("refocus").onclick = () => { if (selected) { $("focal").value = selected.id; loadNetwork(); } };
 $("level").onchange = () => {
-  if (profileNetworkId) showUnmappedProfile(
-    profileNetworkId,
-    $("level").value === "researcher_faculty" ? "faculty" : "portal"
-  );
+  $("profileUnmapped").hidden = true;
   syncLevelFilters(); populatePeople(); loadNetwork();
 };
+if ($("scope")) {
+  $("scope").onchange = () => {
+    syncLevelFilters();
+    loadNetwork();
+  };
+}
 for (const id of ["focal", "yearFrom", "yearTo", "depth", "kind", "topic", "sdg", "minWeight", "maxNodes", "evidenceScope"]) $(id).onchange = loadNetwork;
 $("search").oninput = renderNeighbors;
 $("advanced").onclick = () => { $("filters").hidden = !$("filters").hidden; $("advanced").setAttribute("aria-expanded", !$("filters").hidden); };
@@ -685,21 +713,14 @@ async function init() {
     defaultDatasetLabel = $("dataset").textContent;
     defaultDatasetNote = $("note").textContent;
     if (researcherId) {
-      const links = await api("researcher-mappings");
-      researcherMappings = links.researchers || {};
-      profileMapping = researcherMappings[researcherId];
-      if (!profileMapping) {
-        profileNetworkId = researcherId;
-        researcherOption.disabled = false;
-        researcherOption.textContent = "Antar-peneliti · data publikasi profil";
-        showUnmappedProfile(researcherId);
-      } else {
-        const author = catalog.authors.find(item => item.author_id === profileMapping.author_id);
-        if (!author) throw new Error(`Author ID untuk profil ${researcherId} tidak ditemukan di katalog model.`);
-        if (profileMapping.source_label && author.name !== profileMapping.source_label) {
-          throw new Error(`Label sumber untuk profil ${researcherId} tidak sesuai dengan katalog model.`);
-        }
+      profileNetworkId = researcherId;
+      const requestedScope = new URLSearchParams(location.search).get("scope");
+      if ($("scope")) {
+        $("scope").value = requestedScope === "external" ? "external" : "internal";
       }
+      researcherOption.disabled = false;
+      researcherOption.textContent = "Antar-peneliti · data publikasi profil";
+      $("profileUnmapped").hidden = true;
     }
     for (const year of catalog.years) { option($("yearFrom"), year, year); option($("yearTo"), year, year); }
     for (const topic of catalog.topics) option($("topic"), topic, topic);

@@ -1018,6 +1018,8 @@ function registerAdminWorkflow(app, pool, options = {}) {
     if (!Number.isSafeInteger(requestId) || requestId <= 0) {
       return res.status(400).json({ error: 'Request ID is invalid.' });
     }
+    const rawNote = toString(req.body?.note ?? req.body?.decisionNote ?? '');
+    const decisionNote = rawNote ? rawNote.slice(0, 1000) : null;
 
     const connection = await pool.getConnection();
     try {
@@ -1043,12 +1045,12 @@ function registerAdminWorkflow(app, pool, options = {}) {
       }
       await connection.query(
         `UPDATE admin_change_requests
-         SET status = ?, decided_by = ?, decided_at = NOW()
+         SET status = ?, decision_note = ?, decided_by = ?, decided_at = NOW()
          WHERE id = ?`,
-        [decision, req.authUser.id, requestId]
+        [decision, decisionNote, req.authUser.id, requestId]
       );
       await connection.commit();
-      res.json({ ok: true, decision });
+      res.json({ ok: true, decision, decisionNote });
     } catch (error) {
       await connection.rollback();
       console.error('Admin request decision failed:', error);

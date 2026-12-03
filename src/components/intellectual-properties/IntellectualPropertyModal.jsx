@@ -47,7 +47,7 @@ export default function IntellectualPropertyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 sm:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6"
       onClick={onClose}
     >
       <div
@@ -71,8 +71,8 @@ export default function IntellectualPropertyModal({
           <CloseIcon />
         </button>
 
-        <div className="p-6 md:p-8">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="p-4 sm:p-6 md:p-8">
+          <div className="grid gap-6 md:gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <main className="min-w-0">
               <div className="mb-3 flex items-start justify-between gap-3">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-800">
@@ -85,7 +85,7 @@ export default function IntellectualPropertyModal({
                 )}
               </div>
 
-              <h2 className="mb-3 pr-8 text-2xl font-bold leading-snug text-navy">{record.title}</h2>
+              <h2 className="mb-3 pr-8 text-xl sm:text-2xl font-bold leading-snug text-navy break-words">{record.title}</h2>
               <p className="mb-5 text-xs text-gray-500">
                 <span className="rounded bg-gray-100 px-2 py-0.5 font-mono text-gray-600">
                   Record #{record.id}

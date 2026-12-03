@@ -5,11 +5,11 @@ import ApprovalDashboard from "../components/admin/ApprovalDashboard";
 import ProjectFormModal from "../components/admin/ProjectFormModal";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
 import OperatorDataTransfer from "../components/admin/OperatorDataTransfer";
+import ScrollableTableWrap from "../components/shared/ScrollableTableWrap";
 import { useAdminAuth } from "../context/adminAuthContext";
 import { useAdminData } from "../context/adminDataContext";
 import { SDG_LABELS, SDG_STYLES } from "../data/adminPublicationsData";
 import {
-  projectStats,
   PROJECT_SCHEME_OPTIONS,
   facultyAbbrev,
 } from "../data/adminProjectsData";
@@ -155,6 +155,36 @@ export default function AdminProjectsManagementPage() {
   const schemeOptions = [...new Set(rows.map((row) => row.scheme).filter(Boolean))].sort();
   const statusOptions = [...new Set(rows.map((row) => row.status).filter(Boolean))].sort();
 
+  const stats = useMemo(
+    () => [
+      {
+        label: "Total Projects",
+        value: rows.length.toLocaleString("en-US"),
+        unit: "Records",
+        stacked: false,
+        icon: "flask",
+        tint: "blue",
+      },
+      {
+        label: "Research Grants",
+        value: rows.filter((row) => row.sourceType === "research").length.toLocaleString("en-US"),
+        unit: "Records",
+        stacked: false,
+        icon: "card",
+        tint: "blue",
+      },
+      {
+        label: "Community Service",
+        value: rows.filter((row) => row.sourceType === "community_service").length.toLocaleString("en-US"),
+        unit: "Records",
+        stacked: false,
+        icon: "doc",
+        tint: "amber",
+      },
+    ],
+    [rows]
+  );
+
   const requestDelete = (row) => setConfirm({ type: "delete", row });
   const requestSave = (form) => setConfirm({ type: "save", form });
 
@@ -281,7 +311,7 @@ export default function AdminProjectsManagementPage() {
 
             {/* Stat cards */}
             <div className="rp-stats">
-              {projectStats.map((stat) => {
+              {stats.map((stat) => {
                 const Icon = STAT_ICONS[stat.icon];
                 return (
                   <div className="rp-stat" key={stat.label}>
@@ -345,7 +375,7 @@ export default function AdminProjectsManagementPage() {
                       }}
                       aria-label="Filter by scheme"
                     >
-                      <option value="All">All Schemes (iTB PPMI, Kemdiktisaintek, LPDP)</option>
+                      <option value="All">All Schemes</option>
                       {schemeOptions.map((s) => (
                         <option key={s} value={s}>{s}</option>
                       ))}
@@ -378,7 +408,7 @@ export default function AdminProjectsManagementPage() {
 
             {/* Table card */}
             <div className="ad-tablecard">
-              <div className="ad-tablewrap">
+              <ScrollableTableWrap>
                 <table className="rp-table">
                   <thead>
                     <tr>
@@ -482,7 +512,7 @@ export default function AdminProjectsManagementPage() {
                     )}
                   </tbody>
                 </table>
-              </div>
+              </ScrollableTableWrap>
             </div>
 
             {/* Footer card */}
