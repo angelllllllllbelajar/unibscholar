@@ -37,7 +37,7 @@
 
 <a id="tentang"></a>
 
-## Tentang UNIB Scholar
+## 🌊 Tentang UNIB Scholar
 
 Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanjang **garis pantai ±525 km** Samudra Hindia hingga kawasan **hutan hujan tropis Bukit Barisan dan Taman Nasional Kerinci Seblat (TNKS)**. Selama ini, karya ilmiah, proyek pengabdian, dan inovasi dosen Universitas Bengkulu masih tersebar di berbagai platform terpisah seperti SINTA, Google Scholar, Scopus, Web of Science, dan Garuda.
 
@@ -51,7 +51,7 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="angka"></a>
 
-## UNIB Scholar dalam Angka
+## 📊 UNIB Scholar dalam Angka
 
 <table width="100%">
   <tr>
@@ -87,7 +87,7 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="fitur"></a>
 
-## Fitur Unggulan
+## ✨ Fitur Unggulan
 
 <table width="100%">
   <tr>
@@ -126,7 +126,7 @@ Provinsi Bengkulu memiliki kekayaan alam yang luar biasa—membentang di sepanja
 
 <a id="sdgs"></a>
 
-## Mendukung 17 Tujuan SDGs
+## 🌍 Mendukung 17 Tujuan SDGs
 
 Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangunan Berkelanjutan (SDGs)** sehingga kontribusi Universitas Bengkulu terhadap isu lingkungan, sosial, ekonomi, pesisir, dan hutan hujan tropis terlihat jelas:
 
@@ -158,7 +158,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="peran"></a>
 
-## Peran Pengguna
+## 🧭 Peran Pengguna
 
 <table width="100%">
   <tr>
@@ -196,7 +196,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="jalankan"></a>
 
-## Mulai Menjalankan
+## 🚀 Mulai Menjalankan
 
 1. **Pasang dependensi** di folder utama dan folder backend:
    ```bash
@@ -213,7 +213,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
    Lalu buka `http://localhost:5173` di browser Anda.
 
 <details>
-<summary><b>Tips Pengguna Windows PowerShell & Template Impor CSV</b></summary>
+<summary>💡 <b>Tips Pengguna Windows PowerShell & Template Impor CSV</b></summary>
 
 - Jika Windows PowerShell memblokir perintah `npm`, gunakan `npm.cmd install` dan `npm.cmd run dev`.
 - Untuk mencoba fitur impor data di dashboard Operator, tersedia contoh berkas CSV siap pakai di [contoh csv import/README.md](contoh%20csv%20import/README.md).
@@ -224,7 +224,7 @@ Setiap karya riset di UNIB Scholar dapat dipetakan ke dalam **17 Tujuan Pembangu
 
 <a id="tim"></a>
 
-## Tim Pengembang Capstone
+## 👥 Tim Pengembang Capstone
 
 <div align="center">
 
@@ -233,33 +233,14 @@ Dikembangkan sebagai **Capstone Project — Program Studi Informatika, Fakultas 
 
 </div>
 
-<br />
-
-<table width="100%">
-  <tr>
-    <td width="33%" valign="top">
-      <h4>Frontend</h4>
-      1. <b>Nayla Viona Azahra</b><br />
-      <sub><code>G1A024045</code> · Kelompok 3A</sub><br /><br />
-      2. <b>Angelita Rahmatun Annisa</b><br />
-      <sub><code>G1A024067</code> · Kelompok 4A</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h4>Backend</h4>
-      1. <b>Muhammad Arif Rahman Hakim</b><br />
-      <sub><code>G1A024109</code> · Kelompok 3A</sub><br /><br />
-      2. <b>Muhammad Fikran Al Farizi</b><br />
-      <sub><code>G1A024025</code> · Kelompok 4A</sub>
-    </td>
-    <td width="33%" valign="top">
-      <h4>Data</h4>
-      1. <b>Rofid Fadhil</b><br />
-      <sub><code>G1A024065</code> · Kelompok 3A</sub><br /><br />
-      2. <b>Gusti Revalion Putrada</b><br />
-      <sub><code>G1A024081</code> · Kelompok 4A</sub>
-    </td>
-  </tr>
-</table>
+| Divisi | Nama Anggota | NPM | Kelompok |
+| :--- | :--- | :---: | :---: |
+| **Frontend** | **Nayla Viona Azahra** | `G1A024045` | `3A` |
+| **Frontend** | **Angelita Rahmatun Annisa** | `G1A024067` | `4A` |
+| **Backend** | **Muhammad Arif Rahman Hakim** | `G1A024109` | `3A` |
+| **Backend** | **Muhammad Fikran Al Farizi** | `G1A024025` | `4A` |
+| **Data** | **Rofid Fadhil** | `G1A024065` | `3A` |
+| **Data** | **Gusti Revalion Putrada** | `G1A024081` | `4A` |
 
 ---
 
