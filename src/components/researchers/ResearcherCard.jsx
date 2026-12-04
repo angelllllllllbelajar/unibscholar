@@ -24,6 +24,8 @@ export default function ResearcherCard({ researcher }) {
 
   const activeBadges = getResearcherSourceBadges(researcher);
   const hIndex = getResearcherHIndex(researcher);
+  const sintaScore = Number(researcher.sinta_score) || 0;
+  const sintaScore3Yr = Number(researcher.sinta_score_3yr) || 0;
   const pubsCount = Number(researcher.publications_count) || 0;
   const projectsCount = Number(researcher.projects_count) || 0;
   const citations = Number(researcher.citations_count) || 0;
@@ -98,6 +100,14 @@ export default function ResearcherCard({ researcher }) {
 
       {/* Statistik Peneliti */}
       <div>
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          <span className="rounded-md bg-orange-50 px-2 py-1 text-[10px] font-bold text-orange-700 border border-orange-100">
+            SINTA Overall: {sintaScore.toLocaleString("id-ID")}
+          </span>
+          <span className="rounded-md bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-800 border border-amber-100">
+            SINTA 3Yr: {sintaScore3Yr.toLocaleString("id-ID")}
+          </span>
+        </div>
         <div className="grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 mb-4 text-center">
           <div>
             <p className="text-base font-extrabold text-slate-800 leading-none">

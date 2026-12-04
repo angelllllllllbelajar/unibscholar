@@ -7,6 +7,10 @@ const {
   isValidPasswordHash,
   verifyPassword,
 } = require('./password-utils');
+const {
+  cleanIprNumber,
+  normalizeIprTypeFromNumber,
+} = require('./ipr-type-utils');
 
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const ENTITIES = new Set(['researchers', 'publications', 'projects', 'ipr']);
@@ -587,12 +591,17 @@ async function applyIpr(connection, request) {
   }
   const title = toString(payload.title);
   if (!title) throw new Error('IP title is required.');
+  const applicationNumber = cleanIprNumber(payload.regNo ?? payload.application_number);
+  const iprType = normalizeIprTypeFromNumber(
+    applicationNumber,
+    toString(payload.type ?? payload.ipr_type) || null
+  );
   const values = [
     title,
     toString(payload.creator?.name ?? payload.creator ?? payload.inventor_names) || null,
     toYear(payload.year ?? payload.registration_year),
-    toString(payload.regNo ?? payload.application_number) || null,
-    toString(payload.type ?? payload.ipr_type) || null,
+    applicationNumber,
+    iprType,
   ];
   if (request.action === 'add') {
     await connection.query(

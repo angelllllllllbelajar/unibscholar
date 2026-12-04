@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const db = require('./db');
 const { readSheet } = require('read-excel-file/node');
 const importResearchers = require('./import-researchers');
+const { cleanIprNumber, normalizeIprTypeFromNumber } = require('./ipr-type-utils');
 
 const dataDirectory = path.join(__dirname, 'DATA BARU');
 const isDryRun = process.argv.includes('--dry-run');
@@ -261,16 +262,20 @@ const trackedDatasets = [
     legacyFiles: ['sinta_ipr_402.xlsx'],
     sheet: 'SINTA IPR',
     required: ['Judul', 'Inventor'],
-    map: (row) => ({
-      title: text(row.Judul, 1000),
-      inventor_names: text(row.Inventor, 60000),
-      holder_description: text(row['Pemegang / Keterangan'], 60000),
-      registration_year: year(row.Tahun),
-      application_number: text(row['Nomor Permohonan'], 100),
-      ipr_type: text(row['Jenis IPR'], 150),
-      source_page: null,
-      source_url: text(row['Halaman Sumber'], 1000),
-    }),
+    map: (row) => {
+      const applicationNumber = cleanIprNumber(text(row['Nomor Permohonan'], 100));
+      const iprType = text(normalizeIprTypeFromNumber(applicationNumber, text(row['Jenis IPR'], 150)), 150);
+      return {
+        title: text(row.Judul, 1000),
+        inventor_names: text(row.Inventor, 60000),
+        holder_description: text(row['Pemegang / Keterangan'], 60000),
+        registration_year: year(row.Tahun),
+        application_number: applicationNumber,
+        ipr_type: iprType,
+        source_page: null,
+        source_url: text(row['Halaman Sumber'], 1000),
+      };
+    },
   },
 ];
 

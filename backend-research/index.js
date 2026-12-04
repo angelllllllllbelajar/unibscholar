@@ -1002,10 +1002,74 @@ app.get('/health', async (req, res) => {
   }
 });
 
+const SINTA_AFFILIATION_URL = process.env.SINTA_AFFILIATION_URL || 'https://sinta.kemdiktisaintek.go.id/affiliations/profile/402';
+const SINTA_AFFILIATION_FALLBACK_SCORE = Number(process.env.SINTA_AFFILIATION_SCORE || 673903);
+const SINTA_AFFILIATION_FALLBACK_3YR = 253318;
+const SINTA_SCORE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
+let officialSintaCache = null;
+let officialSintaInflight = null;
+
+function parseSintaInteger(value) {
+  const digits = String(value || '').replace(/[^\d]/g, '');
+  if (!digits) return null;
+  const parsed = Number(digits);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+async function getOfficialUnibSintaScore() {
+  if (officialSintaCache && (Date.now() - officialSintaCache.fetchedAt) < SINTA_SCORE_CACHE_TTL_MS) {
+    return officialSintaCache.value;
+  }
+  if (officialSintaInflight) return officialSintaInflight;
+
+  officialSintaInflight = (async () => {
+    try {
+      const response = await fetch(SINTA_AFFILIATION_URL, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; UNIBScholar/1.0)' },
+        signal: AbortSignal.timeout(4000)
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const html = await response.text();
+      let overall = null;
+      let threeYear = null;
+      const matches = html.matchAll(/<div[^>]*class="pr-num"[^>]*>([\s\S]*?)<\/div>\s*<div[^>]*class="pr-txt"[^>]*>([\s\S]*?)<\/div>/gi);
+      for (const match of matches) {
+        const label = match[2].replace(/<[^>]+>/g, '').trim();
+        const num = parseSintaInteger(match[1].replace(/<[^>]+>/g, ''));
+        if (/^SINTA Score Overall$/i.test(label) && num) overall = num;
+        else if (/^SINTA Score 3Yr$/i.test(label) && num) threeYear = num;
+      }
+      if (!overall) throw new Error('SINTA Score Overall metric not found in response HTML');
+
+      const value = {
+        overall,
+        threeYear: threeYear ?? SINTA_AFFILIATION_FALLBACK_3YR,
+        source: 'sinta_official'
+      };
+      officialSintaCache = { value, fetchedAt: Date.now() };
+      return value;
+    } catch (err) {
+      if (officialSintaCache) return officialSintaCache.value;
+      return {
+        overall: Number.isFinite(SINTA_AFFILIATION_FALLBACK_SCORE) && SINTA_AFFILIATION_FALLBACK_SCORE > 0
+          ? SINTA_AFFILIATION_FALLBACK_SCORE
+          : 673903,
+        threeYear: SINTA_AFFILIATION_FALLBACK_3YR,
+        source: 'sinta_fallback'
+      };
+    } finally {
+      officialSintaInflight = null;
+    }
+  })();
+
+  return officialSintaInflight;
+}
+
 app.get('/home/summary', async (req, res) => {
   try {
     const reportYear = new Date().getFullYear();
-    const [[summaryRows], [projectRows], [dashboardRows], [projectColumns]] = await Promise.all([
+    const [[summaryRows], [projectRows], [dashboardRows], [projectColumns], officialSinta] = await Promise.all([
       pool.query(`
         SELECT
           (SELECT COUNT(*) FROM researchers) AS researcher_count,
@@ -1025,7 +1089,8 @@ app.get('/home/summary', async (req, res) => {
        WHERE TABLE_SCHEMA = DATABASE()
          AND TABLE_NAME = 'projects'
          AND COLUMN_NAME IN ('budget_idr', 'budget_usd')
-      `)
+      `),
+      getOfficialUnibSintaScore()
     ]);
     const summary = summaryRows[0];
     const dashboard = dashboardRows[0];
@@ -1044,7 +1109,10 @@ app.get('/home/summary', async (req, res) => {
     res.json({
       data: {
         researcher_count: Number(summary.researcher_count),
-        sinta_score_total: Number(summary.sinta_score_total),
+        sinta_score_total: officialSinta.overall,
+        sinta_score_3yr: officialSinta.threeYear,
+        sinta_score_source: officialSinta.source,
+        sinta_score_researchers_sum: Number(summary.sinta_score_total),
         publication_count: Number(summary.publication_count),
         project_count: Number(projectRows[0].project_count),
         dashboard: {

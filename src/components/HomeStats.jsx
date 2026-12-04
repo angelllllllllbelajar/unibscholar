@@ -18,7 +18,7 @@ const metricCards = [
   {
     key: "sinta_score_total",
     label: "SINTA Score",
-    detail: "Combined institutional score",
+    detail: "UNIB SINTA Score Overall",
     icon: (
       <svg className="h-full w-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"

@@ -13,3 +13,4 @@
 .neighbor-row.researcher-faculty-row{align-items:stretch;flex-direction:column;gap:2px;min-width:0;padding:6px 0}
 .neighbor-row.researcher-faculty-row>button:first-child{flex:0 1 auto;width:100%;overflow-wrap:break-word;word-break:normal;line-height:1.5}
 .neighbor-row.researcher-faculty-row>small{display:block;width:100%;min-width:0;max-width:100%;padding:0 3px 8px;color:#6b809b;font-size:11px;line-height:1.5;overflow-wrap:break-word;word-break:normal;white-space:normal}
+@media(min-width:741px){main{max-width:100%}.graph-area,canvas{height:clamp(620px,calc(100vh - 150px),1400px)}}

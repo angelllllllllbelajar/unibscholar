@@ -265,6 +265,14 @@ export default function ResearchersPage() {
         const hIndexDifference = (getResearcherHIndex(b) ?? -1) - (getResearcherHIndex(a) ?? -1);
         if (hIndexDifference !== 0) return hIndexDifference;
         return (a.full_name || a.name || "").localeCompare(b.full_name || b.name || "");
+      } else if (sortBy === "SINTA Score Overall") {
+        const diff = (Number(b.sinta_score) || 0) - (Number(a.sinta_score) || 0);
+        if (diff !== 0) return diff;
+        return String(a.full_name || a.name || "").localeCompare(String(b.full_name || b.name || ""), "id", { sensitivity: "base" });
+      } else if (sortBy === "SINTA Score 3Yr") {
+        const diff = (Number(b.sinta_score_3yr) || 0) - (Number(a.sinta_score_3yr) || 0);
+        if (diff !== 0) return diff;
+        return String(a.full_name || a.name || "").localeCompare(String(b.full_name || b.name || ""), "id", { sensitivity: "base" });
       }
       return 0;
     });
@@ -371,6 +379,8 @@ export default function ResearchersPage() {
                 className="sort-select"
               >
                 <option value="Most Cited">Most Cited</option>
+                <option value="SINTA Score Overall">SINTA Score (Overall)</option>
+                <option value="SINTA Score 3Yr">SINTA Score (Last 3 Years)</option>
                 <option value="Alphabetical">Alphabetical</option>
                 <option value="H-Index">H-Index</option>
               </select>

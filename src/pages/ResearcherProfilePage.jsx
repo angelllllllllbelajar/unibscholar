@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getResearcherSourceBadges } from "../data/researchersData";
 import { getResearcherHIndex } from "../utils/researcherMetrics";
+import { lockScroll, unlockScroll } from "../utils/scrollLock";
 import ResearcherAvatar from "../components/researchers/ResearcherAvatar";
 import ContactResearcherModal from "../components/researchers/ContactResearcherModal";
 
@@ -117,7 +118,7 @@ function TrendSparkline({ series, color, label, error = "" }) {
 }
 
 // ─── Collaboration Network ────────────────────────────────────────────────
-function CollaborationNetwork({ researcher, scope = "internal" }) {
+function CollaborationNetwork({ researcher, scope = "internal", isFullscreen = false }) {
   const params = new URLSearchParams({
     researcher_id: String(researcher.id),
     scope,
@@ -125,16 +126,21 @@ function CollaborationNetwork({ researcher, scope = "internal" }) {
   const researcherName = researcher.full_name || researcher.name;
   if (researcherName) params.set("researcher_name", researcherName);
   if (researcher.sinta_id) params.set("sinta_id", String(researcher.sinta_id));
-  params.set("ui_revision", "profile-network-scope-20261203");
+  params.set("ui_revision", "profile-network-fs-20261204");
   const src = `http://127.0.0.1:8768/?${params.toString()}`;
   return (
-    <div className="space-y-3">
+    <div className={isFullscreen ? "flex-1 min-h-0 flex flex-col" : "space-y-3"}>
       <iframe
         title={`Collaboration Network (${scope === "external" ? "External" : "Internal"})`}
         src={src}
+        allowFullScreen
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
-        className="block w-full h-[520px] sm:h-[680px] lg:h-[820px] rounded-xl border border-slate-200 bg-white"
+        className={
+          isFullscreen
+            ? "block w-full flex-1 min-h-0 h-full rounded-xl border border-slate-200 bg-white"
+            : "block w-full h-[520px] sm:h-[680px] lg:h-[820px] rounded-xl border border-slate-200 bg-white"
+        }
       />
     </div>
   );
@@ -156,6 +162,8 @@ export default function ResearcherProfilePage() {
   const [projectTimelineError, setProjectTimelineError] = useState("");
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [networkScope, setNetworkScope] = useState("internal");
+  const [networkFullscreen, setNetworkFullscreen] = useState(false);
+  const networkSectionRef = useRef(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -165,6 +173,7 @@ export default function ResearcherProfilePage() {
       setSimilarResearchersLoading(true);
       setSimilarResearchersError("");
       setNetworkScope("internal");
+      setNetworkFullscreen(false);
       try {
         // Ambil detail peneliti
         const resDetail = await fetch(`http://localhost:3000/researchers/${id}`);
@@ -281,6 +290,40 @@ export default function ResearcherProfilePage() {
     [projectRecords]
   );
 
+  useEffect(() => {
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        setNetworkFullscreen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape" && networkFullscreen && !document.fullscreenElement) {
+        setNetworkFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    window.addEventListener("keydown", onKeyDown);
+    if (networkFullscreen) lockScroll();
+    return () => {
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      window.removeEventListener("keydown", onKeyDown);
+      if (networkFullscreen) unlockScroll();
+    };
+  }, [networkFullscreen]);
+
+  const toggleNetworkFullscreen = () => {
+    const target = networkSectionRef.current;
+    if (!networkFullscreen) {
+      setNetworkFullscreen(true);
+      target?.requestFullscreen?.().catch(() => {});
+    } else {
+      setNetworkFullscreen(false);
+      if (document.fullscreenElement === target) {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+  };
+
   if (loading) {
     return <div className="text-center py-24 font-bold text-slate-600 text-lg">Memuat profil dari Database MySQL...</div>;
   }
@@ -365,7 +408,10 @@ export default function ResearcherProfilePage() {
                   SINTA ID: {researcher.sinta_id || "-"}
                 </span>
                 <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-700">
-                  SINTA Score: {researcher.sinta_score ?? 0}
+                  SINTA Score: {(Number(researcher.sinta_score) || 0).toLocaleString("id-ID")}
+                </span>
+                <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800">
+                  SINTA 3Yr: {(Number(researcher.sinta_score_3yr) || 0).toLocaleString("id-ID")}
                 </span>
               </div>
             </div>
@@ -557,8 +603,15 @@ export default function ResearcherProfilePage() {
             </div>
 
             {/* Collaboration Network */}
-            <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div
+              ref={networkSectionRef}
+              className={
+                networkFullscreen
+                  ? "fixed inset-0 z-50 flex flex-col bg-white p-3 sm:p-5 h-[100dvh] w-screen overflow-hidden"
+                  : "bg-white rounded-2xl border border-slate-100 shadow-sm p-4 sm:p-6"
+              }
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-5 shrink-0">
                 <div className="flex items-center gap-2.5">
                   <svg className="w-5 h-5" fill="none" stroke={ACCENT} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
@@ -598,13 +651,35 @@ export default function ResearcherProfilePage() {
                       External (Dosen Luar UNIB)
                     </button>
                   </div>
+                  <button
+                    type="button"
+                    onClick={toggleNetworkFullscreen}
+                    aria-pressed={networkFullscreen}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer"
+                  >
+                    {networkFullscreen ? (
+                      <>
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 9V4H4m11 5V4h5M9 15v5H4m11-5v5h5" />
+                        </svg>
+                        Exit Full Screen
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4" />
+                        </svg>
+                        Full Screen
+                      </>
+                    )}
+                  </button>
                   <span className="flex items-center gap-1.5 bg-blue-50 rounded-full px-3 py-1.5">
                     <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: ACCENT }} />
                     <span className="text-[11px] font-bold" style={{ color: ACCENT }}>Model Relasi</span>
                   </span>
                 </div>
               </div>
-              <CollaborationNetwork researcher={researcher} scope={networkScope} />
+              <CollaborationNetwork researcher={researcher} scope={networkScope} isFullscreen={networkFullscreen} />
             </div>
           </div>
         </div>
